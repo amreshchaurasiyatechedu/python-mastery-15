@@ -1,0 +1,29 @@
+{
+  "name": "python-mastery",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client",
+    "packages/contracts"
+  ],
+  "overrides": {
+    "dompurify": "3.4.17"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev --workspace @python-mastery/api",
+    "dev:client": "npm run dev --workspace @python-mastery/web",
+    "start:server": "npm run start --workspace @python-mastery/api",
+    "seed:curriculum": "npm run seed:curriculum --workspace @python-mastery/api",
+    "build": "npm run build --workspace @python-mastery/contracts && npm run build --workspace @python-mastery/api && npm run build --workspace @python-mastery/web",
+    "typecheck": "npm run build --workspace @python-mastery/contracts && npm run typecheck --workspace @python-mastery/api && npm run typecheck --workspace @python-mastery/web",
+    "test": "npm run test --workspace @python-mastery/api",
+    "test:e2e": "npm run test:e2e --workspace @python-mastery/api"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,4 @@
+project_id = "python-mastery"
+
+[db]
+major_version = 15

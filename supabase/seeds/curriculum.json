@@ -1,0 +1,481 @@
+{
+  "version": 1,
+  "days": [
+    {
+      "dayNumber": 1,
+      "title": "Python Foundations",
+      "summary": "Run Python, use print and comments, and work with variables and basic types.",
+      "objectives": ["Run a Python script and explain what an interpreter does.", "Use print(), comments, variables, and meaningful names.", "Recognize str, int, float, and bool values."],
+      "theory": [
+        {"title": "How Python runs and readable syntax", "body": "Python executes statements from top to bottom. A source file contains instructions; the Python interpreter parses and runs them. Indentation becomes important for blocks later, so use four spaces consistently. A comment begins with # and is ignored by Python. Keep code readable: names should explain purpose, and each statement should do one clear thing.\n\nExample:\n# Show a welcome message\nprint(\"Welcome to Python!\")\nprint(\"One statement per line keeps scripts easy to follow.\")"},
+        {"title": "Variables and core data types", "body": "A variable is a name bound to a value; assignment uses =. Names are case-sensitive, cannot start with a digit, and should use snake_case. Text is str, whole numbers are int, decimal numbers are float, and truth values are bool. Python is dynamically typed: the value determines the type, and a name can later be rebound to another value.\n\nExample:\nlearner_name = \"Mina\"  # str\nlessons_finished = 3    # int\nstudy_hours = 1.5       # float\nis_enrolled = True      # bool\nprint(learner_name, lessons_finished, study_hours, is_enrolled)\nprint(type(study_hours))\n\nUse type(value) while learning or debugging; do not rely on a variable's name to determine its type."},
+        {"title": "Real-world use and practice", "body": "A welcome screen, receipt, or status message combines fixed text with changing values. For example, a library kiosk can store a member name and number of borrowed books, then print a personalized reminder. Use f-strings to interpolate values: f\"Hello, {learner_name}!\".\n\nPractice questions:\n1. Write a script that prints your name and one reason you are learning Python.\n2. Create variables for a product name, quantity, and unit price; print them.\n3. What is the difference between the value 7 and the value \"7\"?\n4. Add a comment explaining one line of a short script.\n5. Choose a descriptive snake_case name for a user's birth year and explain why it is better than x."}
+      ],
+      "quiz": [
+        ["Which built-in function displays text in a terminal?", ["show()", "print()", "write_line()", "echo()"], 1, "easy", "print() writes values to standard output; the other names are not Python built-ins."],
+        ["What does a line beginning with # represent?", ["A comment", "A string", "A variable declaration", "A loop"], 0, "easy", "Python ignores the remainder of a line after # outside a string."],
+        ["Which value has type int?", ["\"12\"", "12", "12.0", "True"], 1, "easy", "12 is a whole-number literal, so its type is int."],
+        ["Which is a valid Python variable name?", ["2nd_place", "user-name", "user_name", "class"], 2, "easy", "user_name follows identifier rules and snake_case; class is a reserved keyword."],
+        ["What is the value of type(3.5).__name__?", ["int", "float", "str", "decimal"], 1, "medium", "A decimal numeric literal such as 3.5 is a float."],
+        ["What does assignment in total = 4 do?", ["Compares total with 4", "Binds the name total to 4", "Prints 4", "Creates a function"], 1, "easy", "The assignment operator = binds the left-hand name to the right-hand value."],
+        ["What is the type of the literal False?", ["str", "int", "bool", "NoneType"], 2, "easy", "False is one of Python's two Boolean values and has type bool."],
+        ["Which f-string prints the value in name?", ["f\"Hello, {name}\"", "\"Hello, name\"", "format(name)", "f\"Hello, name\""], 0, "medium", "An f-string evaluates expressions inside braces."],
+        ["Which statement about Python variables is correct?", ["A variable must be declared with a type first", "A name can be rebound to a value of another type", "Names are not case-sensitive", "Every value is text"], 1, "medium", "Python is dynamically typed, so names can be rebound to values of other types."],
+        ["Which change most improves this code: a=2; b=5; print(a*b)?", ["Rename a and b to describe their meaning", "Replace * with +", "Add more comments to every token", "Convert the values to strings"], 0, "hard", "Descriptive names communicate intent and make correct code easier to maintain." ]
+      ],
+      "dayTest": [
+        ["Which order does a basic Python script follow?", ["Top to bottom", "Right to left", "Alphabetically", "Randomly"], 0, "easy", "Python runs ordinary top-level statements in source order."],
+        ["Which type represents a true/false value?", ["float", "str", "bool", "int"], 2, "easy", "bool represents True and False."],
+        ["What does # do in ordinary Python code?", ["Starts a comment", "Starts a variable", "Ends the program", "Converts a value"], 0, "easy", "A hash begins a comment that continues to the end of the line."],
+        ["What is type(\"8\")?", ["int", "str", "float", "bool"], 1, "medium", "Quotes make 8 text, so the value is a string."],
+        ["Why prefer item_count over x?", ["It uses fewer characters", "It communicates the value's purpose", "It changes the data type", "It makes Python faster"], 1, "medium", "Meaningful names make code easier to understand and revise."]
+      ],
+      "codingChallenges": [
+        {"title": "Personal greeting", "prompt": "Read one line containing a person's name and print Hello, NAME! exactly. Preserve the name as entered.", "starterCode": "name = input()\n# Print the greeting", "testCases": [{"stdin": "Ari\n", "expectedStdout": "Hello, Ari!"}, {"stdin": "Sam Lee\n", "expectedStdout": "Hello, Sam Lee!"}, {"stdin": "Python\n", "expectedStdout": "Hello, Python!"}]},
+        {"title": "Two-number total", "prompt": "Read two integer lines and print their sum as an integer.", "starterCode": "first = int(input())\n# Read the second integer and print the sum", "testCases": [{"stdin": "2\n3\n", "expectedStdout": "5"}, {"stdin": "-4\n9\n", "expectedStdout": "5"}, {"stdin": "0\n0\n", "expectedStdout": "0"}]}
+      ]
+    },
+    {
+      "dayNumber": 2,
+      "title": "Input, Conversion, and Expressions",
+      "summary": "Read user input, convert types, format output, and calculate with operators.",
+      "objectives": ["Read text with input() and convert it intentionally.", "Use arithmetic, comparison, and logical operators.", "Format values with f-strings and rounding."],
+      "theory": [
+        {"title": "Input and explicit conversion", "body": "input(prompt) displays an optional prompt and returns a string. Convert at the boundary where text becomes data: int(\"12\") creates an integer and float(\"2.5\") creates a float. Invalid text raises ValueError, which you will learn to handle later. Do not concatenate numeric values with strings without converting or formatting them.\n\nExample:\nname = input(\"Name: \")\nage = int(input(\"Age: \"))\nprint(f\"{name} will be {age + 1} next year.\")"},
+        {"title": "Operators and expression order", "body": "Arithmetic operators include +, -, *, /, //, %, and **. / produces a float; // floors division; % gives the remainder; ** raises a power. Parentheses make intended order explicit. Comparisons such as >= and == produce bool values. and, or, and not combine Boolean expressions and short-circuit when the result is already determined.\n\nExample:\nsubtotal = 3 * 4.50\nhas_coupon = True\ntotal = subtotal * 0.9 if has_coupon else subtotal\nprint(f\"${total:.2f}\")\n\nThe conditional expression is a compact form; ordinary if/else blocks are clearer when logic grows."},
+        {"title": "Real-world use and practice", "body": "Forms and command-line tools receive text, validate or convert it, then calculate a result. A checkout converts a quantity to int, a price to float, multiplies them, and formats currency to two decimal places. Store unrounded values for calculations and round only when presenting money.\n\nPractice questions:\n1. Read a temperature as text and convert it to float.\n2. What is the difference between / and // for 7 and 2?\n3. Write an expression for a 15% discount on price.\n4. Why does input(\"Age: \") need int() before age + 1?\n5. Format a variable amount as dollars with exactly two decimal places."}
+      ],
+      "quiz": [
+        ["What type does input() return?", ["int", "str", "bool", "float"], 1, "easy", "input() always returns text; convert it when numeric data is required."],
+        ["What is int(\"14\")?", ["The string \"14\"", "The integer 14", "The float 14.0", "An error"], 1, "easy", "int converts a string containing a whole-number representation to an integer."],
+        ["What is 9 // 2?", ["4", "4.5", "1", "5"], 0, "easy", "Floor division returns the quotient rounded down to an integer for these operands."],
+        ["What is 9 % 2?", ["4", "1", "0", "2"], 1, "easy", "% returns the remainder after division."],
+        ["Which format specifier displays 3.5 as 3.50?", ["{value:.2f}", "{value:d}", "{value:s}", "{value:%}"], 0, "medium", ".2f formats a number with two digits after the decimal point."],
+        ["What does 2 ** 3 evaluate to?", ["6", "8", "9", "5"], 1, "easy", "** is exponentiation: two raised to the third power is eight."],
+        ["Which expression tests whether age is at least 18?", ["age => 18", "age >= 18", "age = 18", "age <> 18"], 1, "easy", ">= means greater than or equal to."],
+        ["What is the result type of 7 / 2?", ["int", "float", "str", "bool"], 1, "medium", "True division / produces a float, even when the division is exact."],
+        ["Why convert input text before adding 1?", ["input returns a string", "Python forbids addition", "int always rounds", "input returns None"], 0, "medium", "The returned text must be converted to a number to perform numeric addition."],
+        ["Which is the clearest way to calculate a 15% discount?", ["price - price * 0.15", "price - 15", "price / 15", "price * 15"], 0, "hard", "Subtracting 15 percent of the price expresses the discount correctly."]
+      ],
+      "dayTest": [
+        ["If raw is the result of input(), what is its type?", ["str", "int", "float", "bool"], 0, "easy", "input() returns str."],
+        ["What does % compute?", ["A power", "A remainder", "A quotient rounded up", "A string conversion"], 1, "easy", "% computes the remainder."],
+        ["Which conversion is suited to \"2.75\"?", ["int()", "float()", "bool()", "list()"], 1, "easy", "float parses decimal numeric text."],
+        ["What is 10 // 3?", ["3", "3.33", "1", "4"], 0, "medium", "Floor division discards the fractional portion for positive operands."],
+        ["How should a currency value be displayed to cents?", ["f\"{amount:.2f}\"", "str(amount)", "f\"{amount:d}\"", "round(amount, 0)"], 0, "medium", "The .2f format presents two fractional digits."]
+      ],
+      "codingChallenges": [
+        {"title": "Checkout total", "prompt": "Read a unit price (decimal) then a quantity (integer), one per line. Print the total with exactly two decimal places.", "starterCode": "price = float(input())\nquantity = int(input())\n# Calculate and format the total", "testCases": [{"stdin": "2.5\n4\n", "expectedStdout": "10.00"}, {"stdin": "0.99\n3\n", "expectedStdout": "2.97"}, {"stdin": "12.75\n0\n", "expectedStdout": "0.00"}]},
+        {"title": "Temperature conversion", "prompt": "Read Celsius as a decimal and print Fahrenheit using the formula F = C * 9 / 5 + 32, rounded to one decimal place.", "starterCode": "celsius = float(input())\n# Convert and print one decimal place", "testCases": [{"stdin": "0\n", "expectedStdout": "32.0"}, {"stdin": "100\n", "expectedStdout": "212.0"}, {"stdin": "-40\n", "expectedStdout": "-40.0"}]}
+      ]
+    },
+    {
+      "dayNumber": 3,
+      "title": "Decisions and Boolean Logic",
+      "summary": "Choose behavior with if/elif/else, comparisons, and combined Boolean conditions.",
+      "objectives": ["Write mutually exclusive branches with if, elif, and else.", "Combine comparisons using and, or, and not.", "Use truthiness and avoid confusing assignment with equality."],
+      "theory": [
+        {"title": "Conditional flow", "body": "An if statement runs its indented block when its condition is truthy. elif checks another condition only if earlier branches failed; else handles all remaining cases. Conditions may compare numbers, strings, or Boolean expressions. Keep branch order deliberate: a broad condition placed first can make a later branch unreachable.\n\nExample:\nscore = int(input())\nif score >= 90:\n    grade = \"A\"\nelif score >= 80:\n    grade = \"B\"\nelse:\n    grade = \"Keep practicing\"\nprint(grade)"},
+        {"title": "Boolean operators and truthiness", "body": "Comparisons return True or False. and requires both sides to be true; or requires at least one; not reverses truth. Python treats nonempty strings and collections and nonzero numbers as truthy, while empty collections, 0, and None are falsey. Prefer explicit comparisons when they make business rules easier to understand. Use == to compare values and = to assign names.\n\nExample:\nage = int(input())\nhas_ticket = input() == \"yes\"\nif age >= 18 and has_ticket:\n    print(\"Enter\")\nelse:\n    print(\"Check requirements\")"},
+        {"title": "Real-world use and practice", "body": "Eligibility checks, shipping rules, and access control are decision problems. A store might offer free shipping when the cart is over a threshold or the customer has a membership. Translate the rule into words first, then connect each word to a comparison and Boolean operator. Test boundary values such as exactly the threshold.\n\nPractice questions:\n1. Write an if/else that labels an integer as even or odd.\n2. What does elif add compared with a second independent if?\n3. Express: a user may enter when age is at least 18 and has_ticket is true.\n4. Why should a score >= 90 branch appear before score >= 80?\n5. Name two falsey Python values and two truthy ones."}
+      ],
+      "quiz": [
+        ["Which keyword starts a conditional branch?", ["when", "if", "choose", "case"], 1, "easy", "if begins a conditional statement."],
+        ["What does elif mean in a conditional chain?", ["Run always", "Check another condition if prior branches failed", "End the function", "Repeat the condition"], 1, "easy", "elif checks the next condition only when preceding conditions were false."],
+        ["Which operator tests equality?", ["=", "==", "=>", "equals"], 1, "easy", "== compares values; = assigns a value to a name."],
+        ["When is A and B true?", ["When either is true", "Only when both are true", "Only when both are false", "Always"], 1, "easy", "and requires both operands to be truthy."],
+        ["Which value is falsey?", ["\"hello\"", "[0]", "0", "1"], 2, "easy", "Numeric zero is falsey; nonempty strings and lists are truthy."],
+        ["What does not True evaluate to?", ["True", "False", "None", "0.5"], 1, "easy", "not reverses a Boolean value."],
+        ["Which ordering avoids an unreachable high-score branch?", ["Check >= 80 before >= 90", "Check >= 90 before >= 80", "Use else before if", "Ordering never matters"], 1, "medium", "A score of 95 also satisfies >= 80, so the more specific high threshold must come first."],
+        ["What does or require?", ["Both operands true", "At least one operand true", "Both false", "Exactly one string"], 1, "easy", "or is true when at least one operand is truthy."],
+        ["What is the result of bool(\"\")?", ["True", "False", "None", "An error"], 1, "medium", "An empty string is falsey."],
+        ["A member gets free shipping OR a cart is at least 50. Which condition matches?", ["member and total >= 50", "member or total >= 50", "not member and total < 50", "member == total"], 1, "hard", "The rule offers shipping when either independent condition is satisfied."]
+      ],
+      "dayTest": [
+        ["Which block handles cases not matched by if or elif?", ["finally", "else", "except", "default"], 1, "easy", "else runs when no earlier branch was selected."],
+        ["Which expression checks that x is not 5?", ["x =! 5", "x != 5", "x <> 5", "not x = 5"], 1, "easy", "!= is Python's not-equal comparison operator."],
+        ["What is bool([])?", ["True", "False", "None", "Error"], 1, "medium", "An empty list is falsey."],
+        ["For a rule requiring both conditions, which operator is appropriate?", ["or", "and", "not", "is"], 1, "easy", "and requires both conditions to be true."],
+        ["Why test values right at a boundary?", ["To verify inclusive comparisons", "To speed up Python", "To change types", "To skip branches"], 0, "hard", "Boundary tests catch mistakes such as using > where >= is intended."]
+      ],
+      "codingChallenges": [
+        {"title": "Sign classifier", "prompt": "Read an integer and print positive, negative, or zero in lowercase.", "starterCode": "number = int(input())\n# Choose and print the correct label", "testCases": [{"stdin": "7\n", "expectedStdout": "positive"}, {"stdin": "-2\n", "expectedStdout": "negative"}, {"stdin": "0\n", "expectedStdout": "zero"}]},
+        {"title": "Even or odd", "prompt": "Read an integer and print even if divisible by 2, otherwise print odd.", "starterCode": "number = int(input())\n# Use a remainder check", "testCases": [{"stdin": "8\n", "expectedStdout": "even"}, {"stdin": "3\n", "expectedStdout": "odd"}, {"stdin": "-4\n", "expectedStdout": "even"}]}
+      ]
+    },
+    {
+      "dayNumber": 4,
+      "title": "Loops and Repetition",
+      "summary": "Automate repeated work using for loops, while loops, range, and loop control.",
+      "objectives": ["Choose between for and while loops.", "Use range() and accumulate results safely.", "Control repetition with break and continue."],
+      "theory": [
+        {"title": "For loops and range", "body": "A for loop visits each item in an iterable. range(stop) produces integers starting at zero and stopping before stop; range(start, stop, step) controls the sequence. Use for when the number of items or the collection is known. The loop variable receives the next item on each iteration.\n\nExample:\ntotal = 0\nfor number in range(1, 6):\n    total += number\nprint(total)  # 15"},
+        {"title": "While loops and loop control", "body": "A while loop repeats as long as its condition is true. Update the state that controls the condition or the loop may never end. break exits the nearest loop; continue skips to its next iteration. For accumulations, initialize the total before looping and update it consistently. Avoid changing a list while iterating over it unless the behavior is intentional.\n\nExample:\nremaining = int(input())\nwhile remaining > 0:\n    print(remaining)\n    remaining -= 1\nprint(\"Go!\")"},
+        {"title": "Real-world use and practice", "body": "Loops process a queue of jobs, compute totals across transactions, or retry a task until a condition changes. A report can visit every daily temperature and keep a running sum. Think about empty input, the first iteration, and the final iteration; these are common places for off-by-one errors.\n\nPractice questions:\n1. What values are produced by range(2, 7, 2)?\n2. Write a for loop that sums integers from 1 through 10.\n3. What must change in a while loop to prevent an infinite loop?\n4. How do break and continue differ?\n5. When would a while loop be a better fit than a for loop?"}
+      ],
+      "quiz": [
+        ["What does range(4) produce?", ["0, 1, 2, 3", "1, 2, 3, 4", "0, 1, 2, 3, 4", "4"], 0, "easy", "range starts at zero and excludes its stop value."],
+        ["Which loop visits each item in a list?", ["for", "if", "def", "with"], 0, "easy", "A for loop iterates over items in an iterable."],
+        ["What does break do?", ["Skips one iteration", "Exits the nearest loop", "Restarts the program", "Pauses the loop"], 1, "easy", "break immediately exits its nearest enclosing loop."],
+        ["What does continue do?", ["Exits all loops", "Skips to the next iteration", "Ends the script", "Repeats the previous item"], 1, "easy", "continue moves to the next loop iteration."],
+        ["What is the output of sum(range(1, 4))?", ["6", "10", "3", "4"], 0, "medium", "range(1, 4) yields 1, 2, and 3; their sum is 6."],
+        ["What is a common cause of an infinite while loop?", ["The loop condition's state never changes", "Using a variable", "Printing output", "Using parentheses"], 0, "medium", "If the condition remains true forever, the loop cannot terminate naturally."],
+        ["Which is a good choice when processing every item in a known collection?", ["for loop", "while True without break", "if statement", "recursive import"], 0, "easy", "for expresses iteration over a collection directly."],
+        ["What does range(2, 8, 2) yield?", ["2, 4, 6", "2, 4, 6, 8", "0, 2, 4, 6", "2, 8"], 0, "medium", "The stop 8 is excluded and the step is 2."],
+        ["Where should an accumulator usually be initialized?", ["Before the loop", "Only after the loop", "Inside every iteration", "In the loop condition"], 0, "medium", "Initialize once before iteration so each pass can add to the existing result."],
+        ["A loop should skip negative values but continue processing later values. Which keyword fits?", ["break", "continue", "return", "pass"], 1, "hard", "continue skips the current iteration without ending the loop."]
+      ],
+      "dayTest": [
+        ["Does range(3) include 3?", ["Yes", "No", "Only in a while loop", "It includes 3 twice"], 1, "easy", "range excludes its stop value."],
+        ["Which statement immediately exits a loop?", ["continue", "break", "next", "skip"], 1, "easy", "break exits the nearest loop."],
+        ["What is essential for a terminating counter-based while loop?", ["Update its counter", "Use a tuple", "Call print", "Add an else block"], 0, "medium", "The condition must eventually become false, typically by updating a counter."],
+        ["Which range gives 1, 2, 3, 4?", ["range(1, 5)", "range(1, 4)", "range(5)", "range(1, 5, 2)"], 0, "medium", "The stop is exclusive, so range(1, 5) yields 1 through 4."],
+        ["What should a sum accumulator start at?", ["0", "1", "None", "The first total"], 0, "easy", "Zero is the additive identity and is the standard initial sum."]
+      ],
+      "codingChallenges": [
+        {"title": "Count-up sum", "prompt": "Read n and print the sum of all integers from 1 through n. For n=0 print 0.", "starterCode": "n = int(input())\ntotal = 0\n# Accumulate the inclusive range", "testCases": [{"stdin": "5\n", "expectedStdout": "15"}, {"stdin": "1\n", "expectedStdout": "1"}, {"stdin": "0\n", "expectedStdout": "0"}]},
+        {"title": "Average of readings", "prompt": "Read an integer n, then a line containing n space-separated integers. Print their arithmetic mean to two decimal places. If n is 0, print 0.00.", "starterCode": "n = int(input())\nvalues = list(map(int, input().split())) if n else []\n# Calculate and format the average", "testCases": [{"stdin": "3\n2 4 6\n", "expectedStdout": "4.00"}, {"stdin": "1\n-3\n", "expectedStdout": "-3.00"}, {"stdin": "0\n\n", "expectedStdout": "0.00"}]}
+      ]
+    },
+    {
+      "dayNumber": 5,
+      "title": "Strings and Text Processing",
+      "summary": "Inspect, slice, normalize, and build strings while respecting immutability.",
+      "objectives": ["Index and slice strings safely.", "Use common string methods and understand immutability.", "Build normalized text with f-strings and join()."],
+      "theory": [
+        {"title": "String indexing and slicing", "body": "A string is an ordered, immutable sequence of Unicode characters. Indexing starts at 0; negative indices count from the end. Slicing text[start:stop:step] excludes stop and creates a new string. An invalid single-character index raises IndexError, while an out-of-range slice is safely clipped.\n\nExample:\nword = \"python\"\nprint(word[0])      # p\nprint(word[-1])     # n\nprint(word[1:4])    # yth\nprint(word[::-1])   # nohtyp"},
+        {"title": "Methods, normalization, and construction", "body": "Methods such as lower(), upper(), strip(), replace(), split(), and join() return new strings; they do not mutate the original. Normalize user input before comparing it, for example answer.strip().lower(). Use join() to combine pieces efficiently and f-strings to insert values. Be deliberate about whitespace and Unicode when processing real user text.\n\nExample:\nraw = \"  Python, DATA  \"\nclean = raw.strip().lower()\nparts = clean.split(\", \")\nprint(\" | \".join(parts))"},
+        {"title": "Real-world use and practice", "body": "Text processing powers search boxes, usernames, log parsing, and form validation. A registration page might strip surrounding whitespace and compare a normalized email without changing the displayed form of a person's name. Keep raw input when it is needed for audit or display, and use a separate normalized value for matching.\n\nPractice questions:\n1. What does text[-1] select?\n2. What is the result of \"abcdef\"[1:4]?\n3. Why does name.strip().lower() not change name itself?\n4. Split a comma-separated line into a list of parts.\n5. Write an expression to reverse a string using slicing."}
+      ],
+      "quiz": [
+        ["What is the first index of a string?", ["-1", "0", "1", "Depends on its length"], 1, "easy", "Python sequence indexing begins at zero."],
+        ["What does text[-1] select?", ["The first character", "The last character", "The second-to-last character", "An error always"], 1, "easy", "Negative index -1 addresses the final element."],
+        ["What does \"python\"[1:4] return?", ["pyt", "yth", "ytho", "tho"], 1, "medium", "The slice includes index 1 and excludes index 4."],
+        ["Are Python strings mutable?", ["Yes, any character can be assigned", "No, methods return new strings", "Only when lowercase", "Only inside a loop"], 1, "easy", "Strings are immutable; operations produce new string values."],
+        ["What does strip() commonly remove?", ["All vowels", "Leading and trailing whitespace", "Every space", "Punctuation only"], 1, "easy", "strip() removes whitespace from both ends by default."],
+        ["Which method separates a string into pieces?", ["join()", "split()", "slice()", "divide()"], 1, "easy", "split() returns a list of substrings."],
+        ["What does \"-\".join([\"a\", \"b\"]) return?", ["ab", "a-b", "a, b", "-ab"], 1, "medium", "join inserts the separator between sequence elements."],
+        ["Which slice reverses a string s?", ["s[0:-1]", "s[::-1]", "s[-1:0]", "reverse(s)"], 1, "medium", "A step of -1 traverses the string from end to start."],
+        ["Why normalize input before comparing case-insensitive answers?", ["To compare a consistent representation", "To make strings mutable", "To remove all letters", "To convert to int"], 0, "hard", "Normalizing case and whitespace reduces accidental mismatches."],
+        ["What happens when s[99:120] is used on a short string?", ["Usually an IndexError", "An empty string", "The last character", "A float"], 1, "hard", "Slices clip to sequence bounds and return an empty string when the range has no characters."]
+      ],
+      "dayTest": [
+        ["Which expression selects the final character?", ["s[0]", "s[-1]", "s[len(s)]", "s[1]"], 1, "easy", "Negative index -1 selects the last character."],
+        ["Which part of a slice is excluded?", ["Start", "Stop", "Step", "All parts"], 1, "medium", "The stop index is not included."],
+        ["Does lower() mutate the original string?", ["Yes", "No", "Only for ASCII", "Only for variables"], 1, "medium", "Strings are immutable; lower() returns a new string."],
+        ["Which method turns comma-separated text into a list?", ["split(\",\")", "join(\",\")", "strip(\",\")", "replace(list)"], 0, "easy", "split with a comma separator returns the separated fields."],
+        ["Which expression reverses text?", ["text[::-1]", "text[1:]", "text[-1]", "text[::0]"], 0, "hard", "A negative slice step visits characters in reverse order."]
+      ],
+      "codingChallenges": [
+        {"title": "Reverse a line", "prompt": "Read one line of text and print its characters in reverse order.", "starterCode": "text = input()\n# Reverse with a slice", "testCases": [{"stdin": "python\n", "expectedStdout": "nohtyp"}, {"stdin": "A b!\n", "expectedStdout": "!b A"}, {"stdin": "x\n", "expectedStdout": "x"}]},
+        {"title": "Count vowels", "prompt": "Read a line and print the number of English vowels (a, e, i, o, u), ignoring case.", "starterCode": "text = input().lower()\n# Count vowel characters", "testCases": [{"stdin": "Education\n", "expectedStdout": "5"}, {"stdin": "rhythm\n", "expectedStdout": "0"}, {"stdin": "AEIOU\n", "expectedStdout": "5"}]}
+      ]
+    },
+    {
+      "dayNumber": 6,
+      "title": "Lists and Mutable Sequences",
+      "summary": "Store ordered collections, update them safely, and use common list operations.",
+      "objectives": ["Create, index, slice, and update lists.", "Use append, extend, remove, and sort appropriately.", "Recognize aliasing and choose a copy when needed."],
+      "theory": [
+        {"title": "List structure and operations", "body": "A list is an ordered, mutable sequence that can contain values of different types. Use [] to create one, indexing to access an item, and slicing to create a shallow copy of a range. append adds one item, extend adds each item from an iterable, and insert adds at an index. remove deletes by value; pop deletes and returns an item.\n\nExample:\nprices = [3.5, 2.0]\nprices.append(4.25)\nprices[0] = 3.75\nprint(prices)"},
+        {"title": "Mutation, copying, and iteration", "body": "Assignment copies a reference, not the list: second = first makes both names refer to the same mutable object. Use first.copy() or first[:] for a shallow copy. sort() changes a list in place and returns None; sorted(values) returns a new sorted list. Avoid removing items from a list while iterating over that same list; build a filtered result instead.\n\nExample:\noriginal = [4, 1, 3]\nordered = sorted(original)\nprint(original)  # [4, 1, 3]\nprint(ordered)   # [1, 3, 4]"},
+        {"title": "Real-world use and practice", "body": "Lists represent shopping-cart lines, quiz scores, or temperatures over time. A cart can append a new line item, calculate totals by iterating over prices, and sort a copy for a report. Keep a single list when order matters; choose a set or dictionary for other lookup needs covered tomorrow.\n\nPractice questions:\n1. How does append differ from extend?\n2. What does pop() return?\n3. Why can changing a list through one alias affect another name?\n4. How do sort() and sorted() differ?\n5. Create a new list containing only positive numbers from values."}
+      ],
+      "quiz": [
+        ["Which syntax creates an empty list?", ["{}", "()", "[]", "set()"], 2, "easy", "Square brackets create an empty list; {} creates an empty dictionary."],
+        ["What does items.append(x) do?", ["Adds x as one item at the end", "Adds each character of x", "Sorts the list", "Removes x"], 0, "easy", "append adds its argument as a single element."],
+        ["What does items.pop() return by default?", ["The first item", "The last item removed", "The new list", "None always"], 1, "easy", "pop removes and returns the last item by default."],
+        ["Which expression creates a shallow list copy?", ["copy = values", "copy = values.copy()", "copy = id(values)", "copy = values.append"], 1, "medium", "copy() creates a new outer list with the same element references."],
+        ["What does list.sort() return?", ["A new sorted list", "The sorted list itself", "None", "The number of items"], 2, "medium", "sort mutates the list in place and returns None."],
+        ["Which operation adds every item from another iterable?", ["append()", "extend()", "remove()", "pop()"], 1, "easy", "extend iterates over its argument and adds each item."],
+        ["What happens after b = a when a is a list?", ["b is a separate copy", "a and b reference the same list", "b is immutable", "a is converted to tuple"], 1, "medium", "Assignment binds another name to the same object; it does not copy a list."],
+        ["Which built-in returns a sorted new list?", ["sort(values)", "sorted(values)", "values.order()", "order(values)"], 1, "easy", "sorted returns a new list and leaves the input iterable unchanged."],
+        ["Why avoid removing elements while iterating over the same list?", ["Indices shift and items may be skipped", "Lists become tuples", "It disables append", "Python forbids loops on lists"], 0, "hard", "Removing shifts later indices, which can make an iteration skip elements."],
+        ["Which is a list slice that selects the first three values?", ["values[0:3]", "values[1:3]", "values[:4]", "values[-3:]"], 0, "hard", "The slice begins at index 0 and excludes stop index 3."]
+      ],
+      "dayTest": [
+        ["Which method adds one object to a list?", ["extend", "append", "join", "merge"], 1, "easy", "append adds one object as an element."],
+        ["Does sorted(values) mutate values?", ["Yes", "No", "Only if numbers", "Only if empty"], 1, "medium", "sorted returns a new sorted list."],
+        ["What is the default value removed by pop()?", ["First", "Last", "Middle", "All"], 1, "easy", "pop() without an index removes the last element."],
+        ["What does a = b do for mutable lists?", ["Copies b", "Makes a and b refer to the same list", "Freezes b", "Converts b to text"], 1, "medium", "Assignment copies a reference to the same mutable object."],
+        ["Which operation adds all elements from another list?", ["append(other)", "extend(other)", "pop(other)", "remove(other)"], 1, "medium", "extend adds each element from its iterable."]
+      ],
+      "codingChallenges": [
+        {"title": "List range report", "prompt": "Read one line of space-separated integers. Print the smallest and largest values separated by one space.", "starterCode": "values = list(map(int, input().split()))\n# Find and print the minimum and maximum", "testCases": [{"stdin": "4 1 9 -2\n", "expectedStdout": "-2 9"}, {"stdin": "5\n", "expectedStdout": "5 5"}, {"stdin": "0 -1 0\n", "expectedStdout": "-1 0"}]},
+        {"title": "Sorted unique values", "prompt": "Read a line of space-separated integers. Print the unique values in ascending order separated by one space.", "starterCode": "values = list(map(int, input().split()))\n# Remove duplicates and sort", "testCases": [{"stdin": "3 1 3 2 1\n", "expectedStdout": "1 2 3"}, {"stdin": "8 8 8\n", "expectedStdout": "8"}, {"stdin": "-2 0 -2\n", "expectedStdout": "-2 0"}]}
+      ]
+    },
+    {
+      "dayNumber": 7,
+      "title": "Tuples, Sets, and Dictionaries",
+      "summary": "Choose the right collection for fixed records, uniqueness, and keyed lookup.",
+      "objectives": ["Explain when tuples, sets, and dictionaries are appropriate.", "Use dictionary keys and set operations.", "Count and group data with a dictionary."],
+      "theory": [
+        {"title": "Tuples and sets", "body": "A tuple is an ordered, immutable sequence, useful for fixed records such as coordinates. A one-item tuple needs a trailing comma: (5,). A set stores unique hashable values and supports fast membership checks and union, intersection, and difference. Sets are unordered; do not rely on display order.\n\nExample:\npoint = (4, 7)\nunique_tags = {\"python\", \"data\", \"python\"}\nprint(point[0])\nprint(len(unique_tags))  # 2"},
+        {"title": "Dictionaries and frequency counting", "body": "A dictionary maps unique hashable keys to values. Use mapping[key] when the key must exist, or mapping.get(key, default) when it may be absent. Assigning an existing key updates its value. A common pattern counts occurrences with counts[item] = counts.get(item, 0) + 1. Keys preserve insertion order in modern Python, but sorted(keys) is useful for deterministic reports.\n\nExample:\ncounts = {}\nfor word in \"red blue red\".split():\n    counts[word] = counts.get(word, 0) + 1\nprint(counts)"},
+        {"title": "Real-world use and practice", "body": "A product catalog maps SKU to product data; tags naturally form a set; a fixed latitude-longitude pair can be a tuple. Dictionaries make repeated lookup clearer than scanning parallel lists. Ensure user-provided keys are normalized consistently and check whether missing values should default, prompt, or raise an error.\n\nPractice questions:\n1. Which collection removes duplicates automatically?\n2. Why is a tuple useful for a fixed coordinate?\n3. What does mapping.get(\"unknown\", 0) return when the key is absent?\n4. Write the dictionary update used to increment counts[word].\n5. Explain the difference between set union and intersection."}
+      ],
+      "quiz": [
+        ["Which collection is immutable and ordered?", ["list", "tuple", "set", "dict"], 1, "easy", "Tuples are ordered sequences that cannot be changed after creation."],
+        ["Which structure stores unique elements?", ["list", "tuple", "set", "string"], 2, "easy", "A set contains unique hashable values."],
+        ["What does dictionary.get(key, 0) do for a missing key?", ["Returns 0", "Raises KeyError", "Adds key automatically", "Deletes a key"], 0, "easy", "get returns the provided default when the key is absent."],
+        ["Which value can be used as a dictionary key?", ["[1, 2]", "{1, 2}", "(1, 2)", "A dictionary"], 2, "medium", "A tuple containing hashable values is hashable and can be a key."],
+        ["What does set([1, 1, 2]) contain?", ["1, 1, 2", "1, 2", "2 only", "An error"], 1, "easy", "Sets remove duplicate values."],
+        ["Which operator computes set intersection?", ["|", "&", "-", "+="], 1, "medium", "& returns values present in both sets."],
+        ["What is a good pattern for counting each item?", ["counts[x] = counts.get(x, 0) + 1", "counts.append(x)", "counts = x + 1", "counts.pop(x)"], 0, "medium", "get supplies the initial count when absent; then the count is incremented."],
+        ["What happens when d[key] = value and key already exists?", ["The entry is updated", "A duplicate key is created", "The dictionary is cleared", "An error always"], 0, "easy", "Dictionary keys are unique, so assignment updates the existing value."],
+        ["Which collection is appropriate for fast membership among unique tags?", ["set", "float", "tuple only", "range"], 0, "medium", "Sets are designed for unique values and efficient membership checks."],
+        ["Why use sorted(my_set) for a stable report?", ["Set iteration order should not be relied on", "Sets cannot be iterated", "sorted changes elements to strings", "It removes all values"], 0, "hard", "Sorting produces deterministic presentation order from an unordered collection."]
+      ],
+      "dayTest": [
+        ["Which collection stores key-value mappings?", ["tuple", "set", "dict", "range"], 2, "easy", "Dictionaries map keys to values."],
+        ["What does a set do with duplicates?", ["Keeps all copies", "Stores one of each value", "Raises an error", "Sorts them"], 1, "easy", "Sets contain unique values."],
+        ["How do you make a one-item tuple containing 5?", ["(5)", "[5]", "(5,)", "{5}"], 2, "medium", "The comma makes it a tuple; (5) alone is an integer expression."],
+        ["What does dict.get(k, default) return if k is absent?", ["default", "None always", "KeyError", "k"], 0, "medium", "get returns the supplied default for a missing key."],
+        ["Which operation gives values common to sets a and b?", ["a | b", "a & b", "a - b", "a ^ b"], 1, "hard", "Intersection (&) contains elements shared by both sets."]
+      ],
+      "codingChallenges": [
+        {"title": "Unique word count", "prompt": "Read a line, split it on whitespace, lowercase each word, and print the number of distinct words.", "starterCode": "words = input().lower().split()\n# Count unique words", "testCases": [{"stdin": "red blue red\n", "expectedStdout": "2"}, {"stdin": "Python python PYTHON\n", "expectedStdout": "1"}, {"stdin": "one two three\n", "expectedStdout": "3"}]},
+        {"title": "Word frequency report", "prompt": "Read a line of words, lowercase them, then print each word and count as word:count, one per line, in alphabetical order.", "starterCode": "words = input().lower().split()\ncounts = {}\n# Count words and print sorted entries", "testCases": [{"stdin": "pear apple pear\n", "expectedStdout": "apple:1\npear:2"}, {"stdin": "go go stop\n", "expectedStdout": "go:2\nstop:1"}, {"stdin": "Kiwi\n", "expectedStdout": "kiwi:1"}]}
+      ]
+    },
+    {
+      "dayNumber": 8,
+      "title": "Functions and Reusable Logic",
+      "summary": "Define functions, pass arguments, return values, and build reusable program structure.",
+      "objectives": ["Define and call functions with parameters.", "Return computed results and distinguish return from print.", "Use defaults and avoid mutable default arguments."],
+      "theory": [
+        {"title": "Defining and calling functions", "body": "def creates a function; its indented body runs when called. Parameters are local names that receive arguments. A function should usually have one clear responsibility. Use docstrings for public behavior and descriptive names for both functions and parameters. Defining a function does not execute its body.\n\nExample:\ndef greet(name):\n    \"\"\"Return a friendly greeting.\"\"\"\n    return f\"Hello, {name}!\"\n\nmessage = greet(\"Ari\")\nprint(message)"},
+        {"title": "Return values, defaults, and scope", "body": "return sends a value back and ends the current function. print displays a value but does not provide it to the caller; a function without return returns None. A default parameter is used when the caller omits that argument. Avoid mutable defaults such as items=[] because that list is shared across calls; use None and create a fresh list inside. Local assignments normally create local names.\n\nExample:\ndef add_tax(price, rate=0.08):\n    return price * (1 + rate)\n\nprint(f\"{add_tax(10):.2f}\")"},
+        {"title": "Real-world use and practice", "body": "A function can validate an email, calculate a shipping fee, or format a report row. Reuse one implementation instead of copying logic across event handlers. Small pure functions (same input, same output, no hidden side effects) are easy to test and combine.\n\nPractice questions:\n1. Define a function square(number) that returns its square.\n2. How is return different from print?\n3. What value does a function return if it reaches its end without return?\n4. Why is results=[] a risky default parameter?\n5. Break a long checkout calculation into two single-purpose function names."}
+      ],
+      "quiz": [
+        ["Which keyword defines a function?", ["func", "def", "function", "lambda:"], 1, "easy", "def introduces a named function definition."],
+        ["When does a function body run?", ["When def is parsed", "When the function is called", "When the file is saved", "Only at program exit"], 1, "easy", "A function body executes when the function is invoked."],
+        ["What does return do?", ["Displays output", "Sends a result to the caller and exits the function", "Repeats the function", "Defines a parameter"], 1, "easy", "return provides the function result and ends that invocation."],
+        ["What does a function without an explicit return give back?", ["0", "False", "None", "An empty string"], 2, "medium", "Python returns None when execution reaches the end without a return statement."],
+        ["What is a parameter?", ["A name in the function definition receiving an argument", "A printed value", "A module", "A loop condition"], 0, "easy", "Parameters are names declared in the function signature."],
+        ["What does rate=0.08 represent in a function signature?", ["A required global", "A default argument value", "A return type", "A keyword"], 1, "medium", "The caller may omit that argument to use the default."],
+        ["Why avoid a mutable list default?", ["It is copied on every call", "The same object can persist across calls", "Lists cannot be parameters", "It makes return illegal"], 1, "hard", "Default objects are created once, so a mutated list may be shared across calls."],
+        ["Which call supplies a keyword argument?", ["tax(10, .1)", "tax(price=10, rate=.1)", "tax[10]", "tax{10}"], 1, "medium", "Keyword arguments identify parameters by name."],
+        ["What is the best reason to keep a function focused?", ["Easier reuse and testing", "It prevents arguments", "It removes all variables", "It guarantees no errors"], 0, "medium", "Single-purpose functions are easier to understand, test, and reuse."],
+        ["A function prints 5 but has no return statement. What does result = f() store?", ["5", "None", "True", "The printed text"], 1, "hard", "Printing is a side effect; without return, the call evaluates to None."]
+      ],
+      "dayTest": [
+        ["Which keyword starts a function definition?", ["def", "return", "yield", "call"], 0, "easy", "def defines a function."],
+        ["Which action sends a value back to the caller?", ["print", "return", "input", "pass"], 1, "easy", "return supplies a result to the caller."],
+        ["What is the implicit result if no return executes?", ["None", "0", "False", "Empty list"], 0, "medium", "A function with no explicit return evaluates to None."],
+        ["Where is a parameter declared?", ["In the function definition", "Only at the call site", "In a print statement", "In a comment"], 0, "medium", "Parameters are names in the function signature."],
+        ["What is the safe pattern for a default list?", ["items=[]", "items=None then create a list inside", "items=()", "items=0"], 1, "hard", "Using None and creating a fresh list avoids shared mutable state."]
+      ],
+      "codingChallenges": [
+        {"title": "Factorial function", "prompt": "Read a non-negative integer n and print n factorial. Use a function named factorial; define 0! as 1.", "starterCode": "def factorial(n):\n    # Return the product from 1 through n\n    pass\n\nprint(factorial(int(input())))", "testCases": [{"stdin": "0\n", "expectedStdout": "1"}, {"stdin": "5\n", "expectedStdout": "120"}, {"stdin": "1\n", "expectedStdout": "1"}]},
+        {"title": "Nth Fibonacci value", "prompt": "Read n and print the zero-indexed Fibonacci value (F0=0, F1=1). Implement a function fibonacci(n) that returns the result iteratively.", "starterCode": "def fibonacci(n):\n    # Return the nth value without recursion\n    pass\n\nprint(fibonacci(int(input())))", "testCases": [{"stdin": "0\n", "expectedStdout": "0"}, {"stdin": "1\n", "expectedStdout": "1"}, {"stdin": "8\n", "expectedStdout": "21"}]}
+      ]
+    },
+    {
+      "dayNumber": 9,
+      "title": "Errors, Exceptions, and Modules",
+      "summary": "Diagnose common errors, handle expected failures, and organize code into modules.",
+      "objectives": ["Distinguish syntax, runtime, and logic errors.", "Catch specific exceptions and use else/finally appropriately.", "Import standard-library and project modules."],
+      "theory": [
+        {"title": "Reading errors and debugging", "body": "Syntax errors prevent a program from parsing. Runtime exceptions occur while it runs, such as ValueError during conversion or ZeroDivisionError. Logic errors run but produce the wrong result. Read the traceback from the last line for the exception type and message, then inspect the reported source location and call path. Reproduce the smallest failing case before changing code."},
+        {"title": "Exception handling and modules", "body": "Use try/except around operations that can fail for expected reasons, and catch the narrow exception you can handle. else runs only when the try block succeeds; finally runs whether it succeeds or fails and is useful for cleanup. Do not hide every failure with a bare except. A module is a Python file; import module or from module import name makes its functions available. The standard library provides modules such as math, random, pathlib, and statistics.\n\nExample:\ntry:\n    count = int(input())\nexcept ValueError:\n    print(\"Please enter a whole number\")\nelse:\n    print(count * 2)"},
+        {"title": "Real-world use and practice", "body": "A robust command-line tool reports invalid input instead of crashing with an unexplained traceback. A data import can catch a malformed row, record its location, and continue only if skipping it is safe. Keep exception handling at the boundary where you can provide useful recovery; don't catch an exception merely to suppress it.\n\nPractice questions:\n1. Identify whether a misspelled variable causing NameError is syntax or runtime failure.\n2. Which exception does int(\"five\") raise?\n3. Why is except Exception: pass dangerous?\n4. What is the purpose of finally?\n5. Import sqrt from math and describe how to call it."}
+      ],
+      "quiz": [
+        ["When does a SyntaxError occur?", ["When parsing invalid Python syntax", "Only after a network request", "When a list is empty", "When printing"], 0, "easy", "A SyntaxError prevents the source from being parsed."],
+        ["What exception can int(\"five\") raise?", ["IndexError", "ValueError", "KeyError", "TypeError"], 1, "easy", "The text is not a valid integer representation, so conversion raises ValueError."],
+        ["Which keyword begins exception handling?", ["catch", "try", "error", "handle"], 1, "easy", "try marks code that may raise an exception."],
+        ["When does an except ValueError block run?", ["Only when ValueError is raised in its try block", "For all errors", "Before try", "After every function call"], 0, "medium", "The except handler matches the specified exception type."],
+        ["When does a try/except else block run?", ["When no exception occurred in try", "When any exception occurred", "Always before try", "Only at shutdown"], 0, "medium", "else runs after the try block completes without an exception."],
+        ["What is finally commonly used for?", ["Cleanup that should happen either way", "Suppressing syntax errors", "Defining a function", "Repeating a block"], 0, "medium", "finally is intended for cleanup that should run regardless of success or failure."],
+        ["Why avoid a bare except that silently passes?", ["It hides bugs and unexpected failures", "It is too specific", "It is not Python", "It stops all imports"], 0, "hard", "Suppressing every error makes faults difficult to detect and recover from correctly."],
+        ["What is a Python module?", ["A Python file that can provide reusable names", "A Boolean", "A loop", "An exception only"], 0, "easy", "A module is a file containing Python definitions and statements."],
+        ["Which import makes the standard module name math available?", ["include math", "import math", "using math", "module math"], 1, "easy", "import math binds the module under its name."],
+        ["A program runs but calculates a wrong discount. This is most likely a:", ["Syntax error", "Logic error", "Import error", "Indentation error"], 1, "hard", "Logic errors produce incorrect behavior despite valid syntax and execution."]
+      ],
+      "dayTest": [
+        ["Which exception is expected for int(\"x\")?", ["ValueError", "KeyError", "IndexError", "ImportError"], 0, "easy", "Invalid integer text raises ValueError."],
+        ["What does a traceback help identify?", ["The exception and call path", "Only the Python version", "A variable's type always", "The user password"], 0, "medium", "Tracebacks show the exception and the frames leading to it."],
+        ["When does finally execute?", ["Only after success", "Only after an exception", "Whether try succeeds or fails", "Only if imported"], 2, "medium", "finally is executed whether the try path succeeds or raises."],
+        ["Which is safer to catch for failed integer parsing?", ["BaseException", "ValueError", "Every exception silently", "None"], 1, "hard", "Catch the specific expected conversion failure."],
+        ["What keyword imports a standard module?", ["import", "require", "include", "load"], 0, "easy", "import loads names from a module."]
+      ],
+      "codingChallenges": [
+        {"title": "Safe integer parser", "prompt": "Read one line. Print its integer value when valid; otherwise print Invalid. Catch ValueError specifically.", "starterCode": "text = input()\n# Parse safely and print either the integer or Invalid", "testCases": [{"stdin": "42\n", "expectedStdout": "42"}, {"stdin": "not-a-number\n", "expectedStdout": "Invalid"}, {"stdin": "-7\n", "expectedStdout": "-7"}]},
+        {"title": "Mini calculator", "prompt": "Read one line containing an operator and two numbers separated by spaces (for example: + 2 3). Support +, -, *, /. Print the result; format integral results without a decimal, other results with up to two decimals. For division by zero print Error.", "starterCode": "operator, left_text, right_text = input().split()\n# Parse, calculate, handle division by zero, and format", "testCases": [{"stdin": "+ 2 3\n", "expectedStdout": "5"}, {"stdin": "/ 7 2\n", "expectedStdout": "3.5"}, {"stdin": "/ 4 0\n", "expectedStdout": "Error"}]}
+      ]
+    },
+    {
+      "dayNumber": 10,
+      "title": "Files and Data Formats",
+      "summary": "Work with text files safely and understand paths, CSV, and JSON data.",
+      "objectives": ["Use pathlib and with to open files safely.", "Read and write text with explicit encoding.", "Understand CSV rows and JSON serialization."],
+      "theory": [
+        {"title": "Paths and safe file handling", "body": "Files persist beyond one program run. pathlib.Path represents paths in a platform-aware way. Open files with a context manager so they close even if an error occurs. Use encoding=\"utf-8\" for portable text. Modes include r for read, w for overwrite/create, and a for append. Be careful: w replaces existing contents.\n\nExample:\nfrom pathlib import Path\npath = Path(\"notes.txt\")\nwith path.open(\"w\", encoding=\"utf-8\") as file:\n    file.write(\"Python practice\\n\")"},
+        {"title": "CSV, JSON, and validation", "body": "CSV stores rows and columns as text; use the csv module because quoting and commas inside fields need correct handling. JSON represents objects, arrays, strings, numbers, booleans, and null. Use json.load/dump with file objects or loads/dumps with strings. External data is untrusted: validate required fields and convert types explicitly. Never assume a file exists or is well-formed.\n\nExample:\nimport json\nrecord = {\"name\": \"Ari\", \"score\": 92}\nserialized = json.dumps(record)\nprint(json.loads(serialized)[\"score\"])"},
+        {"title": "Real-world use and practice", "body": "A small application might save user preferences as JSON and export transaction rows as CSV. Use a stable schema, UTF-8, and explicit error messages for missing or malformed files. For data that needs concurrent updates, permissions, or reliable querying, prefer a database over ad hoc files.\n\nPractice questions:\n1. Why use with open(...) instead of manually calling close()?\n2. What does mode \"w\" do to an existing file?\n3. Which module handles CSV quoting correctly?\n4. What does JSON convert a Python dictionary into?\n5. Name two validations to perform on a loaded record."}
+      ],
+      "quiz": [
+        ["Which construct closes a file reliably?", ["with open(...) as file", "print(file)", "try without close", "input(file)"], 0, "easy", "A with statement manages the resource and closes it when the block exits."],
+        ["What does file mode \"w\" do?", ["Reads only", "Creates or overwrites", "Appends only", "Locks the file"], 1, "easy", "w opens for writing and truncates an existing file."],
+        ["Which encoding is a good explicit default for text?", ["ASCII only", "UTF-8", "Binary", "Base64"], 1, "easy", "UTF-8 is a widely interoperable text encoding."],
+        ["Which module should parse CSV fields correctly?", ["csv", "text", "columns", "pathlib"], 0, "medium", "The csv module handles delimiters, quoting, and embedded commas."],
+        ["Which JSON value corresponds to Python True?", ["\"True\"", "true", "TRUE", "1.0"], 1, "medium", "JSON uses lowercase true for the Boolean value."],
+        ["What does pathlib.Path represent?", ["A filesystem path", "A CSV row", "A JSON key", "A file handle"], 0, "easy", "Path objects provide platform-aware filesystem path operations."],
+        ["What is the purpose of encoding=\"utf-8\"?", ["Specifies text encoding", "Encrypts the file", "Compresses rows", "Validates JSON"], 0, "medium", "The encoding controls how text is translated to and from bytes."],
+        ["Which is appropriate for adding content without replacing existing text?", ["\"r\"", "\"w\"", "\"a\"", "\"x\""], 2, "medium", "Append mode adds writes to the end of a file."],
+        ["Why validate loaded JSON fields?", ["External files can be missing or malformed", "JSON always changes types", "It makes files smaller", "It closes the file"], 0, "hard", "Data may be absent, malformed, or incompatible with the expected schema."],
+        ["Which operation converts a JSON string into Python objects?", ["json.dumps", "json.loads", "csv.reader", "Path.open"], 1, "hard", "loads parses a JSON string; dumps serializes Python objects to a JSON string."]
+      ],
+      "dayTest": [
+        ["What does context manager with do for an opened file?", ["Closes it when the block exits", "Deletes it", "Encrypts it", "Changes its extension"], 0, "easy", "The context manager handles closing the file."],
+        ["Which file mode truncates existing content?", ["r", "a", "w", "rb"], 2, "medium", "w creates or overwrites a file."],
+        ["Which module is suited to CSV rows?", ["csv", "random", "math", "sys"], 0, "easy", "csv provides readers and writers for CSV data."],
+        ["What does json.loads(text) do?", ["Parses JSON text", "Writes a file", "Sorts keys", "Opens a path"], 0, "medium", "loads parses a JSON string to Python data."],
+        ["Why specify UTF-8 for text?", ["To make character encoding explicit and portable", "To sort the data", "To avoid context managers", "To guarantee valid schema"], 0, "hard", "Explicit encoding avoids platform-dependent text decoding."]
+      ],
+      "codingChallenges": [
+        {"title": "Line report", "prompt": "Read all standard input lines. Print the number of non-empty lines and then the total number of characters across those non-empty lines (excluding newline characters), each on its own line.", "starterCode": "import sys\nlines = sys.stdin.read().splitlines()\n# Summarize non-empty lines", "testCases": [{"stdin": "red\nblue\n", "expectedStdout": "2\n7"}, {"stdin": "one\n\nthree\n", "expectedStdout": "2\n8"}, {"stdin": "\n\n", "expectedStdout": "0\n0"}]},
+        {"title": "CSV-style score summary", "prompt": "Read lines of name,score until EOF. Print the average score to two decimal places. Ignore the name after separating the final comma. Input always contains at least one valid row.", "starterCode": "import sys\nrows = sys.stdin.read().splitlines()\n# Parse scores and print their average", "testCases": [{"stdin": "Ari,80\nBo,100\n", "expectedStdout": "90.00"}, {"stdin": "Sam,50\n", "expectedStdout": "50.00"}, {"stdin": "Lee,0\nKai,20\nMia,40\n", "expectedStdout": "20.00"}]}
+      ]
+    },
+    {
+      "dayNumber": 11,
+      "title": "Comprehensions and Iteration Tools",
+      "summary": "Transform data concisely with comprehensions and use enumerate, zip, and any/all.",
+      "objectives": ["Write list, set, and dictionary comprehensions.", "Use enumerate and zip to pair related data.", "Select any/all and generator expressions appropriately."],
+      "theory": [
+        {"title": "List, set, and dictionary comprehensions", "body": "A comprehension creates a collection from an iterable, optionally filtering values. The pattern is [expression for item in iterable if condition]. Set comprehensions use braces; dictionary comprehensions use key: value. Keep comprehensions readable: if the transformation needs multiple steps or nested conditions, a normal loop is clearer.\n\nExample:\nsquares = [n * n for n in range(1, 6)]\neven_squares = [n * n for n in range(1, 6) if n % 2 == 0]\nprint(even_squares)"},
+        {"title": "Useful iteration helpers", "body": "enumerate(iterable, start=0) yields index-value pairs without manual counters. zip(a, b) yields corresponding pairs and stops at the shortest input. any(iterable) is true when at least one item is truthy; all(iterable) requires every item to be truthy (and is true for an empty iterable). Generator expressions produce values lazily and can reduce memory when consumed once.\n\nExample:\nnames = [\"Ari\", \"Bo\"]\nscores = [90, 85]\nfor position, (name, score) in enumerate(zip(names, scores), start=1):\n    print(position, name, score)"},
+        {"title": "Real-world use and practice", "body": "Data pipelines filter invalid rows, transform units, and associate labels with measurements. Comprehensions are useful for short, direct transformations; use named intermediate values if a chain becomes hard to scan. Check zip inputs when unequal lengths should be treated as an error rather than silently truncated.\n\nPractice questions:\n1. Build a list of cubes for numbers 1 through 5.\n2. What does enumerate(values, start=1) yield?\n3. How many pairs does zip produce when lengths are 4 and 3?\n4. Express whether any score is below zero.\n5. Rewrite a multi-step nested comprehension as a readable loop."}
+      ],
+      "quiz": [
+        ["Which syntax is a list comprehension?", ["[x * 2 for x in values]", "{x * 2}", "(x * 2 for x)", "list x * 2"], 0, "easy", "Square brackets with an expression and for clause create a list comprehension."],
+        ["What does enumerate(items, start=1) provide?", ["One-based index and item pairs", "Only values", "Sorted items", "A dictionary"], 0, "easy", "enumerate yields index-value pairs beginning at the chosen start."],
+        ["How many pairs does zip make for lengths 5 and 3?", ["5", "3", "8", "0"], 1, "medium", "zip stops when the shortest iterable is exhausted."],
+        ["When is any(values) true?", ["At least one item is truthy", "Every item is truthy", "Only when empty", "Only for numbers"], 0, "easy", "any returns true if at least one element is truthy."],
+        ["When is all(values) false?", ["When any item is falsey", "Only for empty values", "When all are true", "Never"], 0, "medium", "all requires every item to be truthy."],
+        ["Which syntax creates a set comprehension?", ["{x for x in values}", "[x for x in values]", "(x for x in values)", "set x for values"], 0, "medium", "Braces with a for clause create a set comprehension when no key:value colon is present."],
+        ["What does a generator expression generally provide?", ["Values lazily as consumed", "A sorted tuple", "Only strings", "A deep copy"], 0, "medium", "Generators yield values on demand rather than building the entire collection immediately."],
+        ["What is a readability warning sign in a comprehension?", ["A simple filter", "Many nested conditions and transformations", "One variable", "Using range"], 1, "hard", "Complex transformations are usually clearer in a normal loop."],
+        ["Which dictionary comprehension maps names to lengths?", ["{name: len(name) for name in names}", "[name: len(name)]", "{len(name) for name}", "dict(name, len)"], 0, "medium", "A dictionary comprehension uses key: value expressions."],
+        ["What happens with zip([1,2], [\"a\"])?", ["Produces two pairs", "Produces one pair", "Raises ValueError", "Pads with None"], 1, "hard", "zip truncates to the shortest iterable by default."]
+      ],
+      "dayTest": [
+        ["Which built-in yields index-value pairs?", ["zip", "enumerate", "any", "iter"], 1, "easy", "enumerate pairs an index with each value."],
+        ["What is zip's default behavior for unequal lengths?", ["Raises an error", "Stops at the shortest", "Pads with zeros", "Repeats values"], 1, "medium", "zip truncates when the shortest input is exhausted."],
+        ["Which comprehension creates a dictionary?", ["{x for x in xs}", "{x: x*x for x in xs}", "[x:x for x]", "(x for x in xs)"], 1, "medium", "Key:value syntax in braces makes a dictionary comprehension."],
+        ["What does any([False, True]) return?", ["True", "False", "None", "Error"], 0, "easy", "At least one item is truthy."],
+        ["When is a generator expression useful?", ["When lazy iteration avoids building a large list", "When values must be mutated", "When sorting is mandatory", "When an index is invalid"], 0, "hard", "Generators produce values lazily and can save memory."]
+      ],
+      "codingChallenges": [
+        {"title": "Even values", "prompt": "Read a line of space-separated integers. Print the even values in ascending order, separated by spaces. Print an empty line if none exist.", "starterCode": "values = list(map(int, input().split()))\n# Filter and sort even values", "testCases": [{"stdin": "5 2 8 3\n", "expectedStdout": "2 8"}, {"stdin": "1 3 5\n", "expectedStdout": ""}, {"stdin": "-4 0 7\n", "expectedStdout": "-4 0"}]},
+        {"title": "Squares up to a limit", "prompt": "Read space-separated integers. Print the square of each non-negative integer in the same order.", "starterCode": "values = list(map(int, input().split()))\n# Transform non-negative values", "testCases": [{"stdin": "2 -1 4\n", "expectedStdout": "4 16"}, {"stdin": "0 3\n", "expectedStdout": "0 9"}, {"stdin": "-5 -2\n", "expectedStdout": ""}]}
+      ]
+    },
+    {
+      "dayNumber": 12,
+      "title": "Object-Oriented Programming",
+      "summary": "Model state and behavior with classes, instances, methods, and composition.",
+      "objectives": ["Define classes and create instances.", "Use __init__, self, attributes, and methods.", "Prefer simple composition and encapsulated behavior."],
+      "theory": [
+        {"title": "Classes, instances, and initialization", "body": "A class describes a kind of object; an instance is one concrete object. __init__ initializes each instance after it is created. self refers to the current instance and must be the first parameter of instance methods. Attributes store state, while methods express behavior. Use class names in CapWords and methods/attributes in snake_case.\n\nExample:\nclass Counter:\n    def __init__(self):\n        self.value = 0\n\n    def increment(self):\n        self.value += 1"},
+        {"title": "Encapsulation, composition, and design", "body": "Encapsulation groups data with operations that preserve its rules. A BankAccount can expose deposit and withdraw methods that validate amounts rather than letting every caller manipulate a balance arbitrarily. Composition means an object contains or uses other objects; it is often simpler than deep inheritance. Python conventions use a leading underscore for internal implementation details, not strict privacy.\n\nExample:\nclass Cart:\n    def __init__(self):\n        self.prices = []\n\n    def add(self, price):\n        if price < 0:\n            raise ValueError(\"price cannot be negative\")\n        self.prices.append(price)"},
+        {"title": "Real-world use and practice", "body": "A help-desk application might represent a Ticket with an identifier, status, and methods to resolve or reopen it. Start with a class only when state and behavior belong together; a simple function or dictionary may be enough for a tiny script. Keep invariants explicit and test both valid and invalid state changes.\n\nPractice questions:\n1. What is the difference between a class and an instance?\n2. Why does an instance method receive self?\n3. Add a method that returns a counter's current value.\n4. What invariant should a bank account maintain for deposits?\n5. Give one reason composition may be simpler than inheritance."}
+      ],
+      "quiz": [
+        ["What does a class define?", ["A blueprint for instances", "A file mode", "An exception", "A loop"], 0, "easy", "A class defines attributes and behavior shared by its instances."],
+        ["What does self refer to in an instance method?", ["The current instance", "The class file", "The parent module", "The next argument"], 0, "easy", "self is the conventional reference to the object receiving the method call."],
+        ["Which method commonly initializes a new instance?", ["__start__", "__init__", "initialize", "new"], 1, "easy", "__init__ sets initial instance state."],
+        ["Where should an instance attribute normally be assigned?", ["self.attribute", "class.attribute only", "global.attribute", "return.attribute"], 0, "easy", "Assigning self.attribute stores state on the current instance."],
+        ["What does composition describe?", ["An object using or containing other objects", "A class with no methods", "A syntax error", "A special loop"], 0, "medium", "Composition builds behavior by combining collaborating objects."],
+        ["Which style is conventional for a Python class name?", ["snake_case", "CapWords", "lowercase only", "kebab-case"], 1, "easy", "Class names conventionally use CapWords."],
+        ["Why validate inside a deposit method?", ["To preserve account invariants", "To make the method static", "To create a module", "To print a traceback"], 0, "medium", "Encapsulated validation protects the object's state rules."],
+        ["Does a leading underscore make a Python attribute strictly private?", ["Yes, access is impossible", "No, it is a convention", "Only on classes", "Only with __init__"], 1, "hard", "A leading underscore signals internal use but does not enforce access control."],
+        ["When is a class most useful?", ["When related state and behavior form a meaningful model", "For every integer", "Only for file paths", "Whenever a function exists"], 0, "medium", "Classes are useful when objects with related state and behavior clarify the design."],
+        ["What is the benefit of a method enforcing valid state changes?", ["Callers cannot accidentally bypass the intended rule", "It removes all testing", "It makes values immutable", "It prevents instances"], 0, "hard", "Encapsulating updates centralizes validation and helps preserve invariants."]
+      ],
+      "dayTest": [
+        ["What is an instance?", ["A concrete object created from a class", "A Python comment", "A parameter name", "A module import"], 0, "easy", "An instance is an object constructed from a class."],
+        ["What does self.balance represent?", ["An attribute on the current object", "A global variable", "A class keyword", "A return value"], 0, "medium", "self.balance refers to state stored on the current instance."],
+        ["Which naming style is conventional for classes?", ["CapWords", "snake_case only", "kebab-case", "ALL CAPS"], 0, "easy", "Python class names conventionally use CapWords."],
+        ["What is composition?", ["Objects collaborating by containing/using other objects", "Changing a variable's type", "Sorting a class", "A loop inside a function"], 0, "medium", "Composition assembles behavior from collaborating objects."],
+        ["What does a leading underscore communicate?", ["Internal-use convention", "Guaranteed encryption", "No access possible", "A global constant"], 0, "hard", "It signals intended non-public use but is not strict privacy."]
+      ],
+      "codingChallenges": [
+        {"title": "Account ledger", "prompt": "Read a starting balance, then an integer n, then n lines of DEPOSIT amount or WITHDRAW amount. Use a class to apply each operation. Print the final balance to two decimals. Withdrawals never exceed the balance.", "starterCode": "class Account:\n    def __init__(self, balance):\n        self.balance = balance\n    # Add a method to apply an operation\n\n# Parse commands and print the resulting balance", "testCases": [{"stdin": "10\n2\nDEPOSIT 5\nWITHDRAW 3\n", "expectedStdout": "12.00"}, {"stdin": "0\n1\nDEPOSIT 2.5\n", "expectedStdout": "2.50"}, {"stdin": "20\n2\nWITHDRAW 5\nWITHDRAW 1\n", "expectedStdout": "14.00"}]},
+        {"title": "Grade summary", "prompt": "Read three integer scores on separate lines. Create a Student class that stores the scores and computes their average. Print the average to one decimal place.", "starterCode": "class Student:\n    def __init__(self, scores):\n        self.scores = scores\n    # Add an average method\n\nscores = [int(input()) for _ in range(3)]\n# Print the average", "testCases": [{"stdin": "80\n90\n100\n", "expectedStdout": "90.0"}, {"stdin": "0\n0\n0\n", "expectedStdout": "0.0"}, {"stdin": "70\n75\n80\n", "expectedStdout": "75.0"}]}
+      ]
+    },
+    {
+      "dayNumber": 13,
+      "title": "Searching, Sorting, and Complexity",
+      "summary": "Search collections, implement sorting logic, and reason about algorithm efficiency.",
+      "objectives": ["Implement linear search and binary search prerequisites.", "Understand sorting and stable deterministic output.", "Compare time complexity at a practical level."],
+      "theory": [
+        {"title": "Searching algorithms", "body": "Linear search checks values one at a time and works on any sequence; its worst-case work grows proportionally with n, written O(n). Binary search repeatedly halves a sorted search range, taking O(log n) comparisons, but requires sorted input and careful boundary updates. Python's value in sequence checks is usually best expressed with in; use a custom search when learning or when a different result is required."},
+        {"title": "Sorting and complexity", "body": "Sorting arranges values according to a comparison rule. Python's sorted() and list.sort() use a highly optimized stable algorithm; use them in applications unless you specifically need a custom algorithm. A simple bubble sort demonstrates nested comparisons and typically takes O(n^2) time. Complexity describes growth as input size increases, not a precise runtime for one machine.\n\nExample:\nvalues = [7, 2, 5]\nprint(sorted(values))\nprint(5 in values)"},
+        {"title": "Real-world use and practice", "body": "Search appears in contact lookup, inventory, and filtering; sorting supports ranked results and reports. Choose data structures and algorithms based on constraints: a tiny list may not need optimization, but a large repeated lookup may benefit from a set or dictionary. Always verify edge cases such as empty input, duplicates, and an item missing from the collection.\n\nPractice questions:\n1. What must be true before ordinary binary search can be used?\n2. How many values can linear search inspect in the worst case?\n3. What does O(n^2) suggest as input size doubles?\n4. Which built-in returns a sorted copy?\n5. Why test an absent target and duplicate values?"}
+      ],
+      "quiz": [
+        ["Which search works without sorted input?", ["Binary search", "Linear search", "B-tree only", "Neither"], 1, "easy", "Linear search checks each element and does not require sorted order."],
+        ["What prerequisite does binary search require?", ["Sorted data", "Unique data", "A dictionary", "Only strings"], 0, "easy", "Binary search eliminates half the range based on ordering, so data must be sorted."],
+        ["What is the worst-case time complexity of linear search?", ["O(1)", "O(log n)", "O(n)", "O(n^2)"], 2, "medium", "In the worst case linear search inspects each of n elements."],
+        ["What does sorted(values) return?", ["A sorted new list", "None", "A dictionary", "A set"], 0, "easy", "sorted returns a new sorted list."],
+        ["What does O(log n) indicate?", ["Work grows logarithmically with input size", "Work is always zero", "Work is quadratic", "Input is unsorted"], 0, "medium", "Logarithmic growth increases slowly as n grows."],
+        ["What is a common operation count for bubble sort in the average/worst case?", ["O(1)", "O(log n)", "O(n)", "O(n^2)"], 3, "medium", "Repeated pairwise passes yield quadratic growth."],
+        ["Which operation checks membership in a list?", ["target in values", "values.find(target) always", "values.has(target)", "contains(values)"], 0, "easy", "The in operator checks membership in a sequence."],
+        ["Why is binary search unsuitable for arbitrary unsorted values?", ["The half-range decision is not valid", "It requires floats", "It deletes values", "It only works for dictionaries"], 0, "hard", "Without sorted order, comparing the midpoint cannot safely eliminate a half."],
+        ["If input doubles, what does O(n^2) roughly imply for dominant work?", ["About twice", "About four times", "No change", "Half"], 1, "hard", "Quadratic growth scales approximately with the square of input size."],
+        ["When should production code usually use Python's built-in sort?", ["For ordinary sorting needs", "Never", "Only for linked lists", "Only for one item"], 0, "medium", "Built-in sorting is optimized, reliable, and clearer than a hand-written sort."]
+      ],
+      "dayTest": [
+        ["Does binary search require sorted input?", ["Yes", "No", "Only for integers", "Only for lists of length 2"], 0, "easy", "Ordering is necessary for binary search's half-range decisions."],
+        ["What is linear search's worst-case complexity?", ["O(log n)", "O(n)", "O(n^2)", "O(1)"], 1, "medium", "It may inspect every item."],
+        ["Which expression creates a sorted copy?", ["values.sort()", "sorted(values)", "sort.copy(values)", "values.order()"], 1, "easy", "sorted returns a new list."],
+        ["What does O(n^2) describe?", ["Quadratic growth", "Constant growth", "Logarithmic growth", "No growth"], 0, "medium", "The dominant work grows roughly with the square of input size."],
+        ["Why test an absent search target?", ["To verify the not-found behavior", "To make input sorted", "To test memory only", "To avoid duplicates"], 0, "hard", "Absent values exercise the algorithm's termination and result convention."]
+      ],
+      "codingChallenges": [
+        {"title": "First matching index", "prompt": "Read a line of space-separated integers, then a target integer on the next line. Print the index of the first matching value or -1 if absent.", "starterCode": "values = list(map(int, input().split()))\ntarget = int(input())\n# Search from left to right", "testCases": [{"stdin": "4 7 2 7\n7\n", "expectedStdout": "1"}, {"stdin": "1 3 5\n2\n", "expectedStdout": "-1"}, {"stdin": "9\n9\n", "expectedStdout": "0"}]},
+        {"title": "Bubble sort practice", "prompt": "Read a line of space-separated integers and print them in ascending order separated by spaces. Implement bubble sort rather than calling sorted().", "starterCode": "values = list(map(int, input().split()))\n# Implement adjacent swaps", "testCases": [{"stdin": "5 1 4 2\n", "expectedStdout": "1 2 4 5"}, {"stdin": "3 3 -1\n", "expectedStdout": "-1 3 3"}, {"stdin": "8\n", "expectedStdout": "8"}]}
+      ]
+    },
+    {
+      "dayNumber": 14,
+      "title": "Integration, Testing, and Capstone",
+      "summary": "Combine Python fundamentals into a tested, maintainable command-line solution.",
+      "objectives": ["Decompose a multi-step problem into functions and data structures.", "Write tests for normal, boundary, and invalid cases.", "Refactor for clarity without changing behavior."],
+      "theory": [
+        {"title": "Plan before coding", "body": "Translate a requirement into inputs, outputs, constraints, and examples. Identify the data model first, then split work into small functions with clear contracts. Prefer names that communicate intent and avoid duplicated rules. A small plan or pseudocode outline helps expose missing cases before implementation.\n\nExample plan for a receipt: parse line items; validate quantities and prices; calculate subtotal; apply tax; format output. Keep calculation logic separate from input/output where practical."},
+        {"title": "Testing and refactoring", "body": "A test compares actual behavior with an expected result. Cover a typical case, boundaries, and failure cases. Unit tests isolate a function; integration tests verify collaborating parts. When a test fails, reproduce it, locate the smallest faulty assumption, fix it, and rerun related tests. Refactoring changes structure while preserving behavior; make one focused change at a time.\n\nExample:\ndef subtotal(prices):\n    return sum(prices)\n\nassert subtotal([2.0, 3.5]) == 5.5\nassert subtotal([]) == 0"},
+        {"title": "Real-world use and practice", "body": "A small command-line inventory report combines strings, dictionaries, loops, functions, and validation. In production, log useful context without exposing secrets, document expected inputs, and keep dependencies minimal. Before delivery, run tests from a clean environment and check edge cases that users may encounter.\n\nPractice questions:\n1. List the inputs and outputs for a simple expense tracker.\n2. Name one normal, one boundary, and one invalid test case.\n3. Why isolate calculations from console input/output?\n4. What does behavior-preserving refactoring mean?\n5. Find one repeated rule in a program and describe how a function could centralize it."}
+      ],
+      "quiz": [
+        ["What should a problem specification identify first?", ["Inputs, outputs, and constraints", "Only variable names", "The color of the editor", "A random algorithm"], 0, "easy", "Inputs, outputs, and constraints define what a solution must accomplish."],
+        ["What is a unit test intended to check?", ["A focused unit of behavior", "The whole internet", "Only startup time", "The user's screen size"], 0, "easy", "A unit test verifies a small isolated behavior such as a function."],
+        ["Which cases should a robust test set include?", ["Typical, boundary, and failure cases", "Only the easiest input", "Only random values", "No expected output"], 0, "medium", "These cases cover ordinary use and common edge conditions."],
+        ["What is refactoring?", ["Changing internal structure while preserving behavior", "Adding unrelated features", "Deleting all tests", "Changing output intentionally"], 0, "medium", "Refactoring improves structure without changing externally observable behavior."],
+        ["Why use small single-purpose functions?", ["They are easier to understand and test", "They prevent all bugs", "They eliminate parameters", "They make scripts run only once"], 0, "easy", "Focused functions make behavior easier to reason about and verify."],
+        ["What should happen after fixing a failing test?", ["Rerun the relevant tests", "Delete the test", "Ignore other results", "Change expected output automatically"], 0, "medium", "Rerunning confirms the fix and detects regressions."],
+        ["Why separate calculation from console input/output?", ["It makes core logic easier to reuse and test", "It makes input impossible", "It hides errors", "It forces global variables"], 0, "hard", "Pure calculation functions can be tested without simulating terminal interaction."],
+        ["Which practice protects sensitive information in logs?", ["Avoid logging secrets", "Print every environment variable", "Log passwords on errors", "Store tokens in output"], 0, "medium", "Logs should provide diagnostic context without exposing credentials or secrets."],
+        ["A test uses an empty list. This is best described as:", ["A boundary/edge case", "A syntax error", "A dependency", "A refactor"], 0, "medium", "Empty input is an important edge case for collection-processing code."],
+        ["What is a good first step when a bug appears?", ["Reproduce it with the smallest failing example", "Rewrite the whole application", "Suppress the exception", "Change random lines"], 0, "hard", "A minimal reproducible case narrows the cause and makes fixes verifiable."]
+      ],
+      "dayTest": [
+        ["What defines the contract of a problem?", ["Inputs, outputs, and constraints", "File names only", "The language version only", "A code editor"], 0, "easy", "These details specify required behavior."],
+        ["What does a unit test target?", ["A focused function or component", "Only the production database", "All users at once", "The operating system"], 0, "easy", "Unit tests isolate a small piece of behavior."],
+        ["Why include boundary cases?", ["To exercise limits and edge behavior", "To remove normal cases", "To optimize font size", "To avoid expected results"], 0, "medium", "Boundary tests catch off-by-one and empty-input errors."],
+        ["Does refactoring intentionally change behavior?", ["No, it preserves behavior while improving structure", "Yes, always", "Only on Windows", "Only when deleting tests"], 0, "medium", "Refactoring restructures code without changing its behavior."],
+        ["After a fix, what confirms the behavior remains correct?", ["Rerunning tests", "Deleting logs", "Renaming the project", "Skipping validation"], 0, "hard", "Tests provide evidence that the fix works and did not break related behavior."]
+      ],
+      "codingChallenges": [
+        {"title": "Tax-inclusive cart total", "prompt": "Read a line of non-negative decimal prices separated by spaces. Add 8% tax to their sum and print the final amount to two decimals. Use a function for the calculation.", "starterCode": "def total_with_tax(prices):\n    # Return the total including 8% tax\n    pass\n\nprices = list(map(float, input().split()))\nprint(f\"{total_with_tax(prices):.2f}\")", "testCases": [{"stdin": "10 5\n", "expectedStdout": "16.20"}, {"stdin": "0\n", "expectedStdout": "0.00"}, {"stdin": "1.25 2.75\n", "expectedStdout": "4.32"}]},
+        {"title": "Text summary", "prompt": "Read a line of text. Print three lines: word count, character count excluding spaces, and lowercase text. Use a function to produce the summary.", "starterCode": "def summarize(text):\n    # Return the three summary values\n    pass\n\ntext = input()\n# Print each value on its own line", "testCases": [{"stdin": "Hello Python World\n", "expectedStdout": "3\n16\nhello python world"}, {"stdin": "one\n", "expectedStdout": "1\n3\none"}, {"stdin": "A B\n", "expectedStdout": "2\n2\na b"}]}
+      ]
+    }
+  ]
+}
