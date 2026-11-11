@@ -553,6 +553,6 @@ Contribution guide: **[Planned — add CONTRIBUTING.md]**.
 
 ## Author
 
-- **Name:** `[Your Name]`
+- **Name:** `[Amresh Chaurasiya]`
 - **Website:** `[Your Website URL]`
-- **GitHub:** `[Your GitHub Profile URL]`
+- **GitHub:** `[https://github.com/amreshchaurasiyatechedu/]`
