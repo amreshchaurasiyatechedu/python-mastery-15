@@ -1,6 +1,7 @@
 import { Router } from "express";
 import PDFDocument from "pdfkit";
 import { z } from "zod";
+import { EXAM_DAY } from "@python-mastery/contracts";
 import { asyncRoute, currentUser, HttpError, requireUser } from "./http.js";
 import { adminClient } from "./supabase.js";
 
@@ -125,7 +126,7 @@ async function createCertificatePdf(certificate: {
     document.fillColor("#a6aec9").font("Helvetica").fontSize(15).text("This certificate is proudly presented to", 0, 228, { align: "center" });
     document.fillColor("#ffffff").font("Helvetica-Bold").fontSize(33).text(certificate.studentName, 75, 270, { align: "center", width: 750, lineBreak: false });
     document.moveTo(260, 320).lineTo(640, 320).lineWidth(1).stroke("#7462ca");
-    document.fillColor("#a6aec9").font("Helvetica").fontSize(14).text("for successfully completing the 15-Day Python Pro Final Examination", 0, 346, { align: "center" });
+    document.fillColor("#a6aec9").font("Helvetica").fontSize(14).text(`for successfully completing the ${EXAM_DAY}-Day Python Pro Final Examination`, 0, 346, { align: "center" });
     document.fillColor("#56d7ff").font("Helvetica-Bold").fontSize(20).text(`FINAL SCORE  ${certificate.score} / 100`, 0, 393, { align: "center" });
     const issuedDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" })
       .format(new Date(certificate.issuedAt));

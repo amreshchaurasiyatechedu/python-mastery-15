@@ -8,3 +8,6 @@ The screenshots below are planned documentation captures and are not included ye
 - `exam.png` — timer and question navigation with synthetic exam content.
 - `result.png` — synthetic section marks and question review.
 - `certificate.png` — generated sample PDF or public verification screen using a test identity.
+- `demo.gif` — short walkthrough of the learning flow using a disposable demo account.
+
+The `.gitkeep` file preserves this directory until the planned screenshots are captured. Do not add images containing real email addresses, access tokens, API keys, or private learner information.

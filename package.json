@@ -11,19 +11,30 @@
     "dompurify": "3.4.17"
   },
   "scripts": {
+    "predev": "npm run build --workspace @python-mastery/contracts",
+    "pretest": "npm run build --workspace @python-mastery/contracts",
     "dev": "concurrently -k -n server,client -c blue,magenta \"npm:dev:server\" \"npm:dev:client\"",
     "dev:server": "npm run dev --workspace @python-mastery/api",
     "dev:client": "npm run dev --workspace @python-mastery/web",
+    "clean:vite": "npm run clean:vite --workspace @python-mastery/web",
     "start:server": "npm run start --workspace @python-mastery/api",
-    "seed:curriculum": "npm run seed:curriculum --workspace @python-mastery/api",
+    "seed:curriculum": "npm run seed:curriculum --workspace @python-mastery/api --",
+    "seed:concepts": "npm run seed:concepts --workspace @python-mastery/api --",
+    "seed:exam-bank": "npm run seed:exam-bank --workspace @python-mastery/api --",
+    "seed:complete-course": "npm run seed:complete-course --workspace @python-mastery/api --",
     "build": "npm run build --workspace @python-mastery/contracts && npm run build --workspace @python-mastery/api && npm run build --workspace @python-mastery/web",
     "typecheck": "npm run build --workspace @python-mastery/contracts && npm run typecheck --workspace @python-mastery/api && npm run typecheck --workspace @python-mastery/web",
-    "test": "npm run test --workspace @python-mastery/api",
+    "lint": "eslint .",
+    "test": "npm run test --workspace @python-mastery/api && npm run test --workspace @python-mastery/web",
     "test:e2e": "npm run test:e2e --workspace @python-mastery/api"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^22.15.30",
     "concurrently": "^9.2.1",
-    "typescript": "^5.9.3"
+    "eslint": "^10.14.0",
+    "globals": "^17.14.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.2"
   }
 }

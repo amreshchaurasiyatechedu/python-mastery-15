@@ -1,0 +1,1562 @@
+{
+  "concepts": [
+    {
+      "slug": "python-overview-install",
+      "dayNumber": 1,
+      "title": "Python and running a script",
+      "difficulty": "Beginner",
+      "category": "Python foundations",
+      "explanation": "Python is a programming language; its interpreter reads a saved source file and executes statements in order. Install Python 3, save code in a .py file, then run it from a terminal.",
+      "realWorldAnalogy": "A script is a recipe and the interpreter is the cook following its steps.",
+      "syntax": "python script.py\nprint(\"Hello\")",
+      "syntaxNotes": [
+        {
+          "part": "python script.py",
+          "explanation": "Runs the named file with Python."
+        },
+        {
+          "part": "print(...)",
+          "explanation": "Displays a value as output."
+        }
+      ],
+      "exampleCode": "print(\"Python is ready\")",
+      "expectedOutput": "Python is ready",
+      "mistakes": [
+        {
+          "wrong": "Expecting the editor itself to run every saved file.",
+          "correct": "Run the file with a Python interpreter.",
+          "explanation": "An editor helps write code; the interpreter executes it."
+        },
+        {
+          "wrong": "Putting several statements on one confusing line.",
+          "correct": "Write clear statements in source order.",
+          "explanation": "Top-level statements normally run from top to bottom."
+        }
+      ],
+      "practiceSlugs": [
+        "d1-run-greeting",
+        "d1-run-two-lines",
+        "d1-run-profile"
+      ],
+      "mcqs": [
+        {
+          "prompt": "What executes Python statements in a .py file?",
+          "options": [
+            "A Python interpreter",
+            "A spreadsheet",
+            "A web address",
+            "A comment"
+          ],
+          "correctIndex": 0,
+          "explanation": "The interpreter parses and runs Python source."
+        },
+        {
+          "prompt": "What is a common Python source extension?",
+          "options": [
+            ".py",
+            ".png",
+            ".mp3",
+            ".html"
+          ],
+          "correctIndex": 0,
+          "explanation": "Python scripts conventionally use .py."
+        },
+        {
+          "prompt": "In what order do ordinary top-level statements run?",
+          "options": [
+            "Top to bottom",
+            "Bottom to top",
+            "Alphabetically",
+            "Randomly"
+          ],
+          "correctIndex": 0,
+          "explanation": "Statements run in their written order."
+        },
+        {
+          "prompt": "Which command form runs app.py?",
+          "options": [
+            "python app.py",
+            "print app.py",
+            "install app.py",
+            "open app.py as text"
+          ],
+          "correctIndex": 0,
+          "explanation": "The Python command followed by a script path runs it."
+        }
+      ]
+    },
+    {
+      "slug": "python-syntax-comments",
+      "dayNumber": 1,
+      "title": "Syntax, indentation, and comments",
+      "difficulty": "Intermediate",
+      "category": "Readable code",
+      "explanation": "Python syntax has rules, and indentation marks a block body. Use consistent four-space indentation. A # begins a comment outside a string; comments explain intent and are ignored by Python.",
+      "realWorldAnalogy": "Indentation is like outline levels in a document: it shows which instructions belong together.",
+      "syntax": "if condition:\n    # Explain the branch\n    do_work()",
+      "syntaxNotes": [
+        {
+          "part": "if condition:",
+          "explanation": "The colon opens a block."
+        },
+        {
+          "part": "    do_work()",
+          "explanation": "Indented statements belong to that block."
+        },
+        {
+          "part": "# ...",
+          "explanation": "Starts a comment outside strings."
+        }
+      ],
+      "exampleCode": "amount = int(input())\nif amount >= 0:\n    # Report valid amount\n    print(\"valid\")\nelse:\n    print(\"check\")",
+      "exampleStdin": "0",
+      "expectedOutput": "valid",
+      "mistakes": [
+        {
+          "wrong": "Indenting a block inconsistently.",
+          "correct": "Indent its body consistently, usually with four spaces.",
+          "explanation": "Python uses indentation to determine block structure."
+        },
+        {
+          "wrong": "Writing if ready then without a colon.",
+          "correct": "Write if ready: followed by an indented body.",
+          "explanation": "A colon is required before a compound statement block."
+        },
+        {
+          "wrong": "Using # inside a quoted string to mark a comment.",
+          "correct": "Place comments outside strings.",
+          "explanation": "A # inside a string is ordinary text."
+        }
+      ],
+      "practiceSlugs": [
+        "d1-syntax-message",
+        "d1-syntax-arithmetic",
+        "d1-syntax-rectangle"
+      ],
+      "mcqs": [
+        {
+          "prompt": "What marks the beginning of an if block?",
+          "options": [
+            "A colon and indented body",
+            "A semicolon",
+            "A comma",
+            "A blank line"
+          ],
+          "correctIndex": 0,
+          "explanation": "A colon introduces the suite; indentation groups its statements."
+        },
+        {
+          "prompt": "What does Python use indentation for?",
+          "options": [
+            "Defining block structure",
+            "Naming files",
+            "Converting numbers",
+            "Ending every expression"
+          ],
+          "correctIndex": 0,
+          "explanation": "Indentation determines which statements belong to a block."
+        },
+        {
+          "prompt": "What does # do outside a string?",
+          "options": [
+            "Starts a comment",
+            "Starts a loop",
+            "Converts text",
+            "Ends the interpreter"
+          ],
+          "correctIndex": 0,
+          "explanation": "Python ignores comment text through the line ending."
+        },
+        {
+          "prompt": "Which indentation style is commonly recommended?",
+          "options": [
+            "Four spaces per level",
+            "Mix tabs and spaces",
+            "No indentation",
+            "Indent comments only"
+          ],
+          "correctIndex": 0,
+          "explanation": "Consistent four-space indentation is conventional."
+        }
+      ]
+    },
+    {
+      "slug": "python-print-variables-types",
+      "dayNumber": 1,
+      "title": "print(), variables, types, and naming rules",
+      "difficulty": "Beginner",
+      "category": "Data and output",
+      "explanation": "print() displays values. Assignment binds a name to a value, whose runtime type may be str, int, float, or bool. Use f-strings to combine values and text. A variable name starts with a letter or underscore, may then contain letters, digits, or underscores, and must not be a Python keyword.",
+      "realWorldAnalogy": "A variable is a labeled box that helps you find the current value stored inside.",
+      "syntax": "# Naming rules\nstudent_name = \"Mina\"\n_count = 3\nprice2 = 2.5\nprint(f\"{student_name}: {_count}\")",
+      "syntaxNotes": [
+        {
+          "part": "name = value",
+          "explanation": "= assigns a value to a name."
+        },
+        {
+          "part": "print(value)",
+          "explanation": "Displays the value."
+        },
+        {
+          "part": "f\"...{name}...\"",
+          "explanation": "Inserts a value into formatted text."
+        },
+        {
+          "part": "student_name / _count / price2",
+          "explanation": "Names may start with a letter or underscore; later characters may also include digits."
+        }
+      ],
+      "exampleCode": "item_name = \"notebook\"\nitem_count = 2\nunit_price = 1.50\nprint(f\"{item_name}: {item_count} at ${unit_price:.2f}\")",
+      "expectedOutput": "notebook: 2 at $1.50",
+      "mistakes": [
+        {
+          "wrong": "Writing a text value without quotes.",
+          "correct": "Use quotes for string literals.",
+          "explanation": "Quotes distinguish text from a variable name."
+        },
+        {
+          "wrong": "Using = to compare two values.",
+          "correct": "Use == for equality comparisons.",
+          "explanation": "= assigns; == compares."
+        },
+        {
+          "wrong": "Assuming 5 and \"5\" have the same type.",
+          "correct": "Convert deliberately between text and numbers.",
+          "explanation": "The first is int and the quoted value is str."
+        }
+      ],
+      "practiceSlugs": [
+        "d1-print-name",
+        "d1-variable-sum",
+        "d1-variable-receipt"
+      ],
+      "mcqs": [
+        {
+          "prompt": "Which call displays x?",
+          "options": [
+            "print(x)",
+            "show[x]",
+            "echo = x",
+            "display == x"
+          ],
+          "correctIndex": 0,
+          "explanation": "print() writes a value to output."
+        },
+        {
+          "prompt": "What type is the literal 12?",
+          "options": [
+            "int",
+            "str",
+            "float",
+            "bool"
+          ],
+          "correctIndex": 0,
+          "explanation": "An unquoted whole-number literal has type int."
+        },
+        {
+          "prompt": "What does an f-string do?",
+          "options": [
+            "Inserts expression values into text",
+            "Makes all values integers",
+            "Runs a loop",
+            "Creates a comment"
+          ],
+          "correctIndex": 0,
+          "explanation": "Expressions inside braces are formatted into the string."
+        },
+        {
+          "prompt": "Which is a valid Python variable name?",
+          "options": [
+            "student_2",
+            "2student",
+            "student-name",
+            "class"
+          ],
+          "correctIndex": 0,
+          "explanation": "A name may contain digits after its first character, but keywords and hyphens are not allowed."
+        }
+      ]
+    },
+    {
+      "slug": "input-conversion",
+      "dayNumber": 2,
+      "title": "Input and type conversion",
+      "difficulty": "Beginner",
+      "category": "Input and conversion",
+      "explanation": "input() reads one line and returns a string. Convert numeric text with int() for whole numbers or float() for decimal numbers before arithmetic.",
+      "realWorldAnalogy": "A form gives text on a label; conversion reads the label as a number a calculator can use.",
+      "syntax": "name = input()\ncount = int(input())\nprice = float(input())",
+      "syntaxNotes": [
+        {
+          "part": "input()",
+          "explanation": "Reads one line and returns str."
+        },
+        {
+          "part": "int(text)",
+          "explanation": "Converts valid whole-number text to int."
+        },
+        {
+          "part": "float(text)",
+          "explanation": "Converts valid decimal text to float."
+        }
+      ],
+      "exampleCode": "quantity = int(input())\nprint(quantity + 1)",
+      "exampleStdin": "4",
+      "expectedOutput": "5",
+      "mistakes": [
+        {
+          "wrong": "Adding 1 directly to input().",
+          "correct": "Convert the returned text to int first.",
+          "explanation": "input() returns str."
+        },
+        {
+          "wrong": "Using int() for a decimal such as 2.5.",
+          "correct": "Use float() for decimal numeric text.",
+          "explanation": "int() does not parse a decimal-point string."
+        },
+        {
+          "wrong": "Forgetting each input() reads one line.",
+          "correct": "Match input calls to the format.",
+          "explanation": "Each call consumes one line."
+        }
+      ],
+      "practiceSlugs": [
+        "d2-input-sum",
+        "d2-input-decimal",
+        "d2-input-seconds"
+      ],
+      "mcqs": [
+        {
+          "prompt": "What type does input() return?",
+          "options": [
+            "str",
+            "int",
+            "float",
+            "bool"
+          ],
+          "correctIndex": 0,
+          "explanation": "input() returns text regardless of what was typed."
+        },
+        {
+          "prompt": "Which converts \"17\" to a whole number?",
+          "options": [
+            "int(\"17\")",
+            "str(17)",
+            "float(\"seventeen\")",
+            "bool(\"17\")"
+          ],
+          "correctIndex": 0,
+          "explanation": "int() parses a valid whole-number string."
+        },
+        {
+          "prompt": "Which conversion parses \"2.75\"?",
+          "options": [
+            "float()",
+            "int()",
+            "list()",
+            "bool()"
+          ],
+          "correctIndex": 0,
+          "explanation": "float() is suitable for decimal numeric text."
+        },
+        {
+          "prompt": "How many lines does one input() call read?",
+          "options": [
+            "One",
+            "Every line",
+            "No lines",
+            "Exactly two"
+          ],
+          "correctIndex": 0,
+          "explanation": "input() reads one line and removes its trailing newline."
+        }
+      ]
+    },
+    {
+      "slug": "operators-expressions",
+      "dayNumber": 2,
+      "title": "Arithmetic, comparison, and bitwise operators",
+      "difficulty": "Intermediate",
+      "category": "Expressions",
+      "explanation": "Arithmetic operators include +, -, *, /, //, %, and **. Comparisons such as < and == produce Boolean results. Integer bitwise operators (&, |, ^, ~, <<, >>) work on binary bits. Parentheses clarify order; / performs true division and // floors the quotient.",
+      "realWorldAnalogy": "Operators are tools: choose the one matching the calculation, such as a tool for measuring or comparing.",
+      "syntax": "# Arithmetic and comparisons\ntotal = price * count\nis_large = total >= 100\n# Bitwise integer operations\nboth = left & right\neither = left | right\ndifferent = left ^ right\nshifted = left << 1",
+      "syntaxNotes": [
+        {
+          "part": "* and +",
+          "explanation": "Multiplication and addition."
+        },
+        {
+          "part": "// and %",
+          "explanation": "Floor quotient and remainder."
+        },
+        {
+          "part": "== and >=",
+          "explanation": "Comparisons that return Boolean values."
+        },
+        {
+          "part": "& | ^ ~ << >>",
+          "explanation": "Bitwise AND, OR, XOR, inversion, and shifts operate on integer bits."
+        }
+      ],
+      "exampleCode": "left = int(input())\nright = int(input())\nprint(left & right)\nprint(left | right)\nprint(left ^ right)",
+      "exampleStdin": "6\n3",
+      "expectedOutput": "2\n7\n5",
+      "mistakes": [
+        {
+          "wrong": "Using / when an integer quotient is required.",
+          "correct": "Use // for floor division.",
+          "explanation": "True division returns a float."
+        },
+        {
+          "wrong": "Using = to test equality.",
+          "correct": "Use == for comparison.",
+          "explanation": "= assigns a value; == compares values."
+        },
+        {
+          "wrong": "Leaving a long expression unclear.",
+          "correct": "Use parentheses to show intended order.",
+          "explanation": "Explicit grouping aids readers."
+        }
+      ],
+      "practiceSlugs": [
+        "d2-operator-perimeter",
+        "d2-operator-division",
+        "d2-operator-discount"
+      ],
+      "mcqs": [
+        {
+          "prompt": "What is 17 % 5?",
+          "options": [
+            "2",
+            "3",
+            "5",
+            "3.4"
+          ],
+          "correctIndex": 0,
+          "explanation": "The remainder after division is 2."
+        },
+        {
+          "prompt": "What is the result type of 7 / 2?",
+          "options": [
+            "float",
+            "int",
+            "str",
+            "bool"
+          ],
+          "correctIndex": 0,
+          "explanation": "The / operator performs true division."
+        },
+        {
+          "prompt": "Which operator compares values for equality?",
+          "options": [
+            "==",
+            "=",
+            "=>",
+            "!="
+          ],
+          "correctIndex": 0,
+          "explanation": "== tests equality; = is assignment."
+        },
+        {
+          "prompt": "What does 6 & 3 evaluate to?",
+          "options": [
+            "2",
+            "7",
+            "5",
+            "9"
+          ],
+          "correctIndex": 0,
+          "explanation": "In binary, 110 & 011 is 010, which is 2."
+        }
+      ]
+    },
+    {
+      "slug": "conditionals",
+      "dayNumber": 2,
+      "title": "Conditional statements",
+      "difficulty": "Intermediate",
+      "category": "Decision making",
+      "explanation": "if runs a block when a condition is true. elif checks another condition if earlier branches failed; else handles remaining cases. Comparisons and Boolean operators express rules and boundaries.",
+      "realWorldAnalogy": "A conditional is a signpost: follow one route when its condition is met and another otherwise.",
+      "syntax": "if score >= 80:\n    print(\"pass\")\nelif score >= 50:\n    print(\"retry\")\nelse:\n    print(\"review\")",
+      "syntaxNotes": [
+        {
+          "part": "if condition:",
+          "explanation": "Tests the first branch."
+        },
+        {
+          "part": "elif condition:",
+          "explanation": "Checks only if prior branches failed."
+        },
+        {
+          "part": "else:",
+          "explanation": "Runs when no earlier branch matched."
+        }
+      ],
+      "exampleCode": "number = int(input())\nif number % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")",
+      "exampleStdin": "2",
+      "expectedOutput": "even",
+      "mistakes": [
+        {
+          "wrong": "Checking a broad threshold before a narrower one.",
+          "correct": "Check higher thresholds first.",
+          "explanation": "An earlier matching branch prevents later branches."
+        },
+        {
+          "wrong": "Writing if x = 3.",
+          "correct": "Write if x == 3.",
+          "explanation": "Conditions compare values with ==."
+        },
+        {
+          "wrong": "Using separate if statements for exclusive categories.",
+          "correct": "Use if/elif/else for one selected branch.",
+          "explanation": "A chain makes alternatives mutually exclusive."
+        }
+      ],
+      "practiceSlugs": [
+        "d2-conditional-sign",
+        "d2-conditional-eligibility",
+        "d2-conditional-grade"
+      ],
+      "mcqs": [
+        {
+          "prompt": "Which keyword begins a conditional?",
+          "options": [
+            "if",
+            "for",
+            "def",
+            "pass"
+          ],
+          "correctIndex": 0,
+          "explanation": "if starts a conditional statement."
+        },
+        {
+          "prompt": "When is elif checked?",
+          "options": [
+            "If earlier branches did not match",
+            "Before if",
+            "After else",
+            "On every loop pass"
+          ],
+          "correctIndex": 0,
+          "explanation": "elif is reached after prior conditions are false."
+        },
+        {
+          "prompt": "Which operator means logical AND?",
+          "options": [
+            "and",
+            "or",
+            "not",
+            "in"
+          ],
+          "correctIndex": 0,
+          "explanation": "and is true only when both sides are true."
+        },
+        {
+          "prompt": "What does else cover?",
+          "options": [
+            "Cases not matched earlier",
+            "Only the first case",
+            "A repeated block",
+            "An assignment"
+          ],
+          "correctIndex": 0,
+          "explanation": "else provides the fallback branch."
+        }
+      ]
+    },
+    {
+      "slug": "for-range",
+      "dayNumber": 4,
+      "title": "for loops and range()",
+      "difficulty": "Beginner",
+      "category": "Iteration",
+      "explanation": "A for loop processes each item from an iterable. range(stop) starts at zero and stops before stop; range(start, stop, step) controls the sequence. Use for when the iteration count is known.",
+      "realWorldAnalogy": "A for loop is like checking every numbered page in a known chapter.",
+      "syntax": "total = 0\nfor number in range(1, n + 1):\n    total += number\nprint(total)",
+      "syntaxNotes": [
+        {
+          "part": "for item in sequence:",
+          "explanation": "Visits each sequence item."
+        },
+        {
+          "part": "range(start, stop)",
+          "explanation": "Produces integers up to but excluding stop."
+        },
+        {
+          "part": "+=",
+          "explanation": "Updates an accumulator."
+        }
+      ],
+      "exampleCode": "total = 0\nfor number in range(1, 5):\n    total += number\nprint(total)",
+      "expectedOutput": "10",
+      "mistakes": [
+        {
+          "wrong": "Expecting range(1, 5) to include 5.",
+          "correct": "Use a stop one greater than the last desired integer.",
+          "explanation": "range excludes stop."
+        },
+        {
+          "wrong": "Resetting total inside the loop.",
+          "correct": "Initialize an accumulator before the loop.",
+          "explanation": "Each iteration must preserve the previous sum."
+        },
+        {
+          "wrong": "Using a loop variable before assigning it.",
+          "correct": "Let for assign each item at iteration start.",
+          "explanation": "The loop binds the variable as it iterates."
+        }
+      ],
+      "practiceSlugs": [
+        "d3-for-sum",
+        "d3-for-table",
+        "d3-for-even-sum"
+      ],
+      "mcqs": [
+        {
+          "prompt": "Which values does range(4) produce?",
+          "options": [
+            "0, 1, 2, 3",
+            "1, 2, 3, 4",
+            "0, 1, 2, 3, 4",
+            "4"
+          ],
+          "correctIndex": 0,
+          "explanation": "range starts at zero and excludes its stop."
+        },
+        {
+          "prompt": "Does range(2, 6) include 6?",
+          "options": [
+            "No",
+            "Yes",
+            "Only on Windows",
+            "Only with for"
+          ],
+          "correctIndex": 0,
+          "explanation": "The stop argument is exclusive."
+        },
+        {
+          "prompt": "What does range(3, 9, 2) produce?",
+          "options": [
+            "3, 5, 7",
+            "3, 5, 7, 9",
+            "0, 2, 4, 6, 8",
+            "3, 9"
+          ],
+          "correctIndex": 0,
+          "explanation": "It starts at 3, adds 2, and stops before 9."
+        },
+        {
+          "prompt": "Where should a sum total be initialized?",
+          "options": [
+            "Before the loop",
+            "At the end of each pass",
+            "After printing",
+            "In range()"
+          ],
+          "correctIndex": 0,
+          "explanation": "Initialize once so additions accumulate."
+        }
+      ]
+    },
+    {
+      "slug": "while-loops",
+      "dayNumber": 4,
+      "title": "while loops",
+      "difficulty": "Intermediate",
+      "category": "Iteration",
+      "explanation": "A while loop repeats as long as its condition is true. Initialize and update the state used by its condition so the loop eventually stops. Use it when repetition depends on a condition, not a known count.",
+      "realWorldAnalogy": "A while loop is like checking a queue while it is not empty: keep working until the condition changes.",
+      "syntax": "remaining = int(input())\nwhile remaining > 0:\n    print(remaining)\n    remaining -= 1",
+      "syntaxNotes": [
+        {
+          "part": "while condition:",
+          "explanation": "Repeats while condition is true."
+        },
+        {
+          "part": "remaining -= 1",
+          "explanation": "Changes the state so the condition can become false."
+        },
+        {
+          "part": "Indented body",
+          "explanation": "Runs during each iteration."
+        }
+      ],
+      "exampleCode": "count = int(input())\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"Done\")",
+      "exampleStdin": "3",
+      "expectedOutput": "3\n2\n1\nDone",
+      "mistakes": [
+        {
+          "wrong": "Never updating a counter in a while loop.",
+          "correct": "Update the condition state.",
+          "explanation": "Otherwise a true condition may remain true forever."
+        },
+        {
+          "wrong": "Using while for a known sequence that is clearer with for.",
+          "correct": "Choose the loop form that matches the task.",
+          "explanation": "range with for expresses known repetitions."
+        },
+        {
+          "wrong": "Updating in the wrong direction.",
+          "correct": "Move state toward the stopping condition.",
+          "explanation": "A positive counter must decrease to reach zero."
+        }
+      ],
+      "practiceSlugs": [
+        "d3-while-countdown",
+        "d3-while-digit-sum",
+        "d3-while-power"
+      ],
+      "mcqs": [
+        {
+          "prompt": "When does a while body run?",
+          "options": [
+            "While its condition is true",
+            "Exactly once",
+            "Only when false",
+            "Only after for"
+          ],
+          "correctIndex": 0,
+          "explanation": "It repeats as long as the condition evaluates true."
+        },
+        {
+          "prompt": "What helps a counter loop terminate?",
+          "options": [
+            "Updating its counter",
+            "Adding a comment",
+            "Renaming the condition",
+            "Calling type()"
+          ],
+          "correctIndex": 0,
+          "explanation": "The condition state must change so it eventually becomes false."
+        },
+        {
+          "prompt": "Which is often clearest for a known repeat count?",
+          "options": [
+            "for",
+            "while True without exit",
+            "if",
+            "try"
+          ],
+          "correctIndex": 0,
+          "explanation": "for with range expresses a known count."
+        },
+        {
+          "prompt": "What if the condition is false initially?",
+          "options": [
+            "The body runs zero times",
+            "The body runs once",
+            "Python errors",
+            "It repeats forever"
+          ],
+          "correctIndex": 0,
+          "explanation": "while checks before entering the body."
+        }
+      ]
+    },
+    {
+      "slug": "loop-controls-nesting",
+      "dayNumber": 5,
+      "title": "Loop controls and nested loops",
+      "difficulty": "Advanced",
+      "category": "Iteration control",
+      "explanation": "break exits the nearest loop; continue skips the current iteration; pass does nothing. Nested loops process combinations. A loop else block runs when that loop finishes without break.",
+      "realWorldAnalogy": "break leaves the work queue, continue skips one item, and nested loops inspect every row-and-column pairing.",
+      "syntax": "for value in values:\n    if value == 0:\n        continue\n    if value < 0:\n        break\n    pass\nelse:\n    print(\"finished without break\")",
+      "syntaxNotes": [
+        {
+          "part": "break",
+          "explanation": "Exits the nearest enclosing loop."
+        },
+        {
+          "part": "continue",
+          "explanation": "Skips to the next iteration."
+        },
+        {
+          "part": "pass",
+          "explanation": "A placeholder with no operation."
+        },
+        {
+          "part": "loop else",
+          "explanation": "Runs after normal completion without break."
+        }
+      ],
+      "exampleCode": "found = False\nfor row in range(2):\n    for col in range(3):\n        if row == col:\n            found = True\n            break\nprint(found)",
+      "expectedOutput": "True",
+      "mistakes": [
+        {
+          "wrong": "Expecting continue to end the whole loop.",
+          "correct": "Use break to exit; continue only skips this pass.",
+          "explanation": "They control iteration differently."
+        },
+        {
+          "wrong": "Assuming loop else runs after break.",
+          "correct": "Loop else runs only after normal completion.",
+          "explanation": "break suppresses that loop else."
+        },
+        {
+          "wrong": "Assuming nested break exits every loop.",
+          "correct": "Remember break exits only its nearest enclosing loop.",
+          "explanation": "An outer loop needs its own stop logic."
+        }
+      ],
+      "practiceSlugs": [
+        "d3-control-skip-zero",
+        "d3-control-first-limit",
+        "d3-control-grid"
+      ],
+      "mcqs": [
+        {
+          "prompt": "What does continue do?",
+          "options": [
+            "Skips to the next iteration",
+            "Exits the program",
+            "Exits the nearest loop",
+            "Does nothing"
+          ],
+          "correctIndex": 0,
+          "explanation": "continue skips the rest of the current iteration."
+        },
+        {
+          "prompt": "What does pass do?",
+          "options": [
+            "Nothing; it is a placeholder",
+            "Exit a loop",
+            "Skip an iteration",
+            "Repeat a loop"
+          ],
+          "correctIndex": 0,
+          "explanation": "pass is a no-operation statement."
+        },
+        {
+          "prompt": "When does loop else run?",
+          "options": [
+            "After loop ends without break",
+            "Before the loop",
+            "Only on continue",
+            "It repeats the loop"
+          ],
+          "correctIndex": 0,
+          "explanation": "Loop else runs after normal termination, not after break."
+        },
+        {
+          "prompt": "What does break exit in nested loops?",
+          "options": [
+            "The nearest enclosing loop",
+            "Every loop",
+            "Only the outermost loop",
+            "The current function"
+          ],
+          "correctIndex": 0,
+          "explanation": "break exits the nearest loop containing it."
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "slug": "d1-run-greeting",
+      "conceptSlug": "python-overview-install",
+      "dayNumber": 1,
+      "title": "Print a Python greeting",
+      "statement": "Read one visitor name, then print the fixed greeting Hello, Python! The greeting must be identical for every visitor.",
+      "inputFormat": "One line containing a visitor name.",
+      "outputFormat": "Print exactly: Hello, Python!",
+      "constraints": "The input is one non-empty line.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": [
+        "Nudge: Read the line with input() even though the greeting is fixed.",
+        "Bigger hint: Store input() in a variable, then call print() with the required text.",
+        "Near-solution: Use name = input() followed by print(\"Hello, Python!\")."
+      ],
+      "referenceSolution": "name = input()\nprint(\"Hello, Python!\")",
+      "testCases": [
+        { "stdin": "Asha", "expectedOutput": "Hello, Python!", "visible": true },
+        { "stdin": "Ravi", "expectedOutput": "Hello, Python!", "visible": true },
+        { "stdin": "Python Learner", "expectedOutput": "Hello, Python!", "visible": true },
+        { "stdin": "Mina", "expectedOutput": "Hello, Python!", "visible": false },
+        { "stdin": "Alex", "expectedOutput": "Hello, Python!", "visible": false },
+        { "stdin": "Sam Lee", "expectedOutput": "Hello, Python!", "visible": false }
+      ]
+    },
+    {
+      "slug": "d1-run-two-lines",
+      "conceptSlug": "python-overview-install",
+      "dayNumber": 1,
+      "title": "Welcome with a start date",
+      "statement": "Read a name and a whole number of days on separate lines. Print: Welcome, NAME! Your first Python program runs in DAYS days.",
+      "inputFormat": "Line 1: a name. Line 2: a non-negative integer number of days.",
+      "outputFormat": "One formatted welcome line matching the statement.",
+      "constraints": "The name contains 1 to 40 characters. Days is from 0 to 365.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": [
+        "Nudge: input() reads one line at a time; convert the second line to int.",
+        "Bigger hint: Keep the name and days in variables and use an f-string.",
+        "Near-solution: Print f\"Welcome, {name}! Your first Python program runs in {days} days.\""
+      ],
+      "referenceSolution": "name = input()\ndays = int(input())\nprint(f\"Welcome, {name}! Your first Python program runs in {days} days.\")",
+      "testCases": [
+        { "stdin": "Asha\n1", "expectedOutput": "Welcome, Asha! Your first Python program runs in 1 days.", "visible": true },
+        { "stdin": "Ravi\n15", "expectedOutput": "Welcome, Ravi! Your first Python program runs in 15 days.", "visible": true },
+        { "stdin": "Mina K\n0", "expectedOutput": "Welcome, Mina K! Your first Python program runs in 0 days.", "visible": true },
+        { "stdin": "Alex\n365", "expectedOutput": "Welcome, Alex! Your first Python program runs in 365 days.", "visible": false },
+        { "stdin": "Sam\n7", "expectedOutput": "Welcome, Sam! Your first Python program runs in 7 days.", "visible": false },
+        { "stdin": "Tara\n42", "expectedOutput": "Welcome, Tara! Your first Python program runs in 42 days.", "visible": false }
+      ]
+    },
+    {
+      "slug": "d1-run-profile",
+      "conceptSlug": "python-overview-install",
+      "dayNumber": 1,
+      "title": "Create a profile report",
+      "statement": "Read a name, city, and age on separate lines. Print a four-line report with the heading Profile Report, then the name, city, and age next year.",
+      "inputFormat": "Line 1: name. Line 2: city. Line 3: integer age.",
+      "outputFormat": "Profile Report, Name: NAME, City: CITY, and Next year: AGE_PLUS_ONE, each on its own line.",
+      "constraints": "Name and city are non-empty lines. Age is an integer from 0 to 120.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": [
+        "Nudge: Read three lines and convert only the age line to int.",
+        "Bigger hint: Build the report from fixed labels and the values you read.",
+        "Near-solution: Print the heading, f\"Name: {name}\", f\"City: {city}\", and f\"Next year: {age + 1}\"."
+      ],
+      "referenceSolution": "name = input()\ncity = input()\nage = int(input())\nprint(\"Profile Report\")\nprint(f\"Name: {name}\")\nprint(f\"City: {city}\")\nprint(f\"Next year: {age + 1}\")",
+      "testCases": [
+        { "stdin": "Asha\nDelhi\n20", "expectedOutput": "Profile Report\nName: Asha\nCity: Delhi\nNext year: 21", "visible": true },
+        { "stdin": "Ravi\nPune\n0", "expectedOutput": "Profile Report\nName: Ravi\nCity: Pune\nNext year: 1", "visible": true },
+        { "stdin": "Mina K\nNew Town\n35", "expectedOutput": "Profile Report\nName: Mina K\nCity: New Town\nNext year: 36", "visible": true },
+        { "stdin": "Alex\nOslo\n120", "expectedOutput": "Profile Report\nName: Alex\nCity: Oslo\nNext year: 121", "visible": false },
+        { "stdin": "Sam\nJaipur\n8", "expectedOutput": "Profile Report\nName: Sam\nCity: Jaipur\nNext year: 9", "visible": false },
+        { "stdin": "Tara\nKochi\n64", "expectedOutput": "Profile Report\nName: Tara\nCity: Kochi\nNext year: 65", "visible": false }
+      ]
+    },
+    {
+      "slug": "d1-syntax-message",
+      "conceptSlug": "python-syntax-comments",
+      "dayNumber": 1,
+      "title": "Format a message",
+      "statement": "Read a line of text and print it as Message: TEXT. Use separate, clearly indented statements.",
+      "inputFormat": "One line of text.",
+      "outputFormat": "One line beginning with Message: followed by the input text.",
+      "constraints": "The input line contains 1 to 80 characters.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": [
+        "Nudge: input() returns the text that was entered.",
+        "Bigger hint: Save the line in a variable and combine it with the label.",
+        "Near-solution: Print f\"Message: {text}\"."
+      ],
+      "referenceSolution": "text = input()\nprint(f\"Message: {text}\")",
+      "testCases": [
+        { "stdin": "Hello", "expectedOutput": "Message: Hello", "visible": true },
+        { "stdin": "Python is fun", "expectedOutput": "Message: Python is fun", "visible": true },
+        { "stdin": "Keep learning!", "expectedOutput": "Message: Keep learning!", "visible": true },
+        { "stdin": "A", "expectedOutput": "Message: A", "visible": false },
+        { "stdin": "Indent each block", "expectedOutput": "Message: Indent each block", "visible": false },
+        { "stdin": "Comments explain intent.", "expectedOutput": "Message: Comments explain intent.", "visible": false }
+      ]
+    },
+    {
+      "slug": "d1-syntax-arithmetic",
+      "conceptSlug": "python-syntax-comments",
+      "dayNumber": 1,
+      "title": "Choose the larger number",
+      "statement": "Read two integers on separate lines and print the larger one. If they are equal, print either value.",
+      "inputFormat": "Two integer lines.",
+      "outputFormat": "The larger integer.",
+      "constraints": "Each integer is between -1,000,000 and 1,000,000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": [
+        "Nudge: Convert both input lines to int.",
+        "Bigger hint: Use an if/else block and indent the print statements consistently.",
+        "Near-solution: If first >= second, print first; otherwise print second."
+      ],
+      "referenceSolution": "first = int(input())\nsecond = int(input())\nif first >= second:\n    print(first)\nelse:\n    print(second)",
+      "testCases": [
+        { "stdin": "3\n8", "expectedOutput": "8", "visible": true },
+        { "stdin": "-4\n-9", "expectedOutput": "-4", "visible": true },
+        { "stdin": "5\n5", "expectedOutput": "5", "visible": true },
+        { "stdin": "100\n-100", "expectedOutput": "100", "visible": false },
+        { "stdin": "0\n1", "expectedOutput": "1", "visible": false },
+        { "stdin": "-1\n-1", "expectedOutput": "-1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d1-syntax-rectangle",
+      "conceptSlug": "python-syntax-comments",
+      "dayNumber": 1,
+      "title": "Report rectangle measurements",
+      "statement": "Read a rectangle's width and height, then print its area and perimeter on separate labeled lines.",
+      "inputFormat": "Two positive integer lines: width, then height.",
+      "outputFormat": "Area: VALUE followed by Perimeter: VALUE.",
+      "constraints": "Width and height are between 1 and 10,000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": [
+        "Nudge: Read and convert width and height before calculating.",
+        "Bigger hint: Area is width times height; perimeter is twice their sum.",
+        "Near-solution: Print f\"Area: {width * height}\" and f\"Perimeter: {2 * (width + height)}\"."
+      ],
+      "referenceSolution": "width = int(input())\nheight = int(input())\narea = width * height\nperimeter = 2 * (width + height)\nprint(f\"Area: {area}\")\nprint(f\"Perimeter: {perimeter}\")",
+      "testCases": [
+        { "stdin": "3\n4", "expectedOutput": "Area: 12\nPerimeter: 14", "visible": true },
+        { "stdin": "1\n9", "expectedOutput": "Area: 9\nPerimeter: 20", "visible": true },
+        { "stdin": "5\n5", "expectedOutput": "Area: 25\nPerimeter: 20", "visible": true },
+        { "stdin": "12\n7", "expectedOutput": "Area: 84\nPerimeter: 38", "visible": false },
+        { "stdin": "100\n30", "expectedOutput": "Area: 3000\nPerimeter: 260", "visible": false },
+        { "stdin": "2\n1000", "expectedOutput": "Area: 2000\nPerimeter: 2004", "visible": false }
+      ]
+    },
+    {
+      "slug": "d1-print-name",
+      "conceptSlug": "python-print-variables-types",
+      "dayNumber": 1,
+      "title": "Greet a named learner",
+      "statement": "Read a name and print Hello, NAME! using a variable and formatted output.",
+      "inputFormat": "One line containing a name.",
+      "outputFormat": "Hello, NAME!",
+      "constraints": "The name contains 1 to 40 characters.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": [
+        "Nudge: Store input() in a variable.",
+        "Bigger hint: Put the variable inside braces in an f-string.",
+        "Near-solution: Print f\"Hello, {name}!\"."
+      ],
+      "referenceSolution": "name = input()\nprint(f\"Hello, {name}!\")",
+      "testCases": [
+        { "stdin": "Asha", "expectedOutput": "Hello, Asha!", "visible": true },
+        { "stdin": "Ravi", "expectedOutput": "Hello, Ravi!", "visible": true },
+        { "stdin": "Mina K", "expectedOutput": "Hello, Mina K!", "visible": true },
+        { "stdin": "Alex", "expectedOutput": "Hello, Alex!", "visible": false },
+        { "stdin": "Sam Lee", "expectedOutput": "Hello, Sam Lee!", "visible": false },
+        { "stdin": "Tara", "expectedOutput": "Hello, Tara!", "visible": false }
+      ]
+    },
+    {
+      "slug": "d1-variable-sum",
+      "conceptSlug": "python-print-variables-types",
+      "dayNumber": 1,
+      "title": "Add two whole numbers",
+      "statement": "Read two integers and print their sum as Sum: VALUE.",
+      "inputFormat": "Two integer lines.",
+      "outputFormat": "Sum: followed by the integer sum.",
+      "constraints": "Each integer is between -1,000,000 and 1,000,000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": [
+        "Nudge: input() gives strings; convert both values with int().",
+        "Bigger hint: Store the converted values, add them, and format the output.",
+        "Near-solution: Print f\"Sum: {first + second}\"."
+      ],
+      "referenceSolution": "first = int(input())\nsecond = int(input())\nprint(f\"Sum: {first + second}\")",
+      "testCases": [
+        { "stdin": "3\n4", "expectedOutput": "Sum: 7", "visible": true },
+        { "stdin": "-5\n2", "expectedOutput": "Sum: -3", "visible": true },
+        { "stdin": "0\n0", "expectedOutput": "Sum: 0", "visible": true },
+        { "stdin": "100\n250", "expectedOutput": "Sum: 350", "visible": false },
+        { "stdin": "-100\n100", "expectedOutput": "Sum: 0", "visible": false },
+        { "stdin": "999999\n1", "expectedOutput": "Sum: 1000000", "visible": false }
+      ]
+    },
+    {
+      "slug": "d1-variable-receipt",
+      "conceptSlug": "python-print-variables-types",
+      "dayNumber": 1,
+      "title": "Print a simple receipt",
+      "statement": "Read an item name, quantity, and unit price in paise. Print the item, quantity, and total price formatted as rupees with exactly two decimal places.",
+      "inputFormat": "Line 1: item name. Line 2: integer quantity. Line 3: integer unit price in paise.",
+      "outputFormat": "Item: NAME, Quantity: COUNT, and Total: Rs RUPEES.PAISE on separate lines; paise always has two digits.",
+      "constraints": "Quantity is 1 to 100. Unit price is 0 to 1,000,000 paise.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": [
+        "Nudge: Multiply quantity by unit price to get the total in paise.",
+        "Bigger hint: Use // 100 for rupees and % 100 for paise.",
+        "Near-solution: Format paise with {total % 100:02d} so a value like 5 becomes 05."
+      ],
+      "referenceSolution": "item = input()\nquantity = int(input())\nunit_price = int(input())\ntotal = quantity * unit_price\nprint(f\"Item: {item}\")\nprint(f\"Quantity: {quantity}\")\nprint(f\"Total: Rs {total // 100}.{total % 100:02d}\")",
+      "testCases": [
+        { "stdin": "Pen\n2\n125", "expectedOutput": "Item: Pen\nQuantity: 2\nTotal: Rs 2.50", "visible": true },
+        { "stdin": "Book\n1\n999", "expectedOutput": "Item: Book\nQuantity: 1\nTotal: Rs 9.99", "visible": true },
+        { "stdin": "Tea\n3\n5", "expectedOutput": "Item: Tea\nQuantity: 3\nTotal: Rs 0.15", "visible": true },
+        { "stdin": "Bag\n4\n25000", "expectedOutput": "Item: Bag\nQuantity: 4\nTotal: Rs 1000.00", "visible": false },
+        { "stdin": "Clip\n1\n0", "expectedOutput": "Item: Clip\nQuantity: 1\nTotal: Rs 0.00", "visible": false },
+        { "stdin": "Notebook\n7\n149", "expectedOutput": "Item: Notebook\nQuantity: 7\nTotal: Rs 10.43", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-input-sum",
+      "conceptSlug": "input-conversion",
+      "dayNumber": 2,
+      "title": "Convert and add input",
+      "statement": "Read two whole numbers and print their sum. Remember that input() returns text.",
+      "inputFormat": "Two integer lines.",
+      "outputFormat": "One integer: the sum.",
+      "constraints": "Each integer is between -1,000,000 and 1,000,000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": [
+        "Nudge: Convert each input line before adding.",
+        "Bigger hint: Use int(input()) twice and add the resulting integers.",
+        "Near-solution: Save a and b as integers, then print(a + b)."
+      ],
+      "referenceSolution": "a = int(input())\nb = int(input())\nprint(a + b)",
+      "testCases": [
+        { "stdin": "2\n3", "expectedOutput": "5", "visible": true },
+        { "stdin": "-7\n2", "expectedOutput": "-5", "visible": true },
+        { "stdin": "0\n0", "expectedOutput": "0", "visible": true },
+        { "stdin": "1000\n2500", "expectedOutput": "3500", "visible": false },
+        { "stdin": "-10\n10", "expectedOutput": "0", "visible": false },
+        { "stdin": "999999\n1", "expectedOutput": "1000000", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-input-decimal",
+      "conceptSlug": "input-conversion",
+      "dayNumber": 2,
+      "title": "Average two decimal values",
+      "statement": "Read two decimal numbers and print their average with exactly two digits after the decimal point.",
+      "inputFormat": "Two lines, each containing a valid decimal number.",
+      "outputFormat": "The average formatted to two decimal places.",
+      "constraints": "Each value is between -1,000,000 and 1,000,000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": [
+        "Nudge: Convert each line with float().",
+        "Bigger hint: Add the values and divide the sum by 2.",
+        "Near-solution: Print f\"{(first + second) / 2:.2f}\"."
+      ],
+      "referenceSolution": "first = float(input())\nsecond = float(input())\naverage = (first + second) / 2\nprint(f\"{average:.2f}\")",
+      "testCases": [
+        { "stdin": "2.5\n3.5", "expectedOutput": "3.00", "visible": true },
+        { "stdin": "-1\n2.5", "expectedOutput": "0.75", "visible": true },
+        { "stdin": "1.1\n2.2", "expectedOutput": "1.65", "visible": true },
+        { "stdin": "0\n0", "expectedOutput": "0.00", "visible": false },
+        { "stdin": "10\n20", "expectedOutput": "15.00", "visible": false },
+        { "stdin": "-3.25\n-1.75", "expectedOutput": "-2.50", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-input-seconds",
+      "conceptSlug": "input-conversion",
+      "dayNumber": 2,
+      "title": "Convert a duration to seconds",
+      "statement": "Read hours, minutes, and seconds on separate lines and print their total number of seconds.",
+      "inputFormat": "Three non-negative integer lines: hours, minutes, seconds.",
+      "outputFormat": "One integer total in seconds.",
+      "constraints": "Hours is 0 to 100,000. Minutes and seconds are each 0 to 59.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": [
+        "Nudge: Convert all three input lines to integers.",
+        "Bigger hint: An hour is 3,600 seconds and a minute is 60 seconds.",
+        "Near-solution: Print hours * 3600 + minutes * 60 + seconds."
+      ],
+      "referenceSolution": "hours = int(input())\nminutes = int(input())\nseconds = int(input())\nprint(hours * 3600 + minutes * 60 + seconds)",
+      "testCases": [
+        { "stdin": "1\n2\n3", "expectedOutput": "3723", "visible": true },
+        { "stdin": "0\n0\n0", "expectedOutput": "0", "visible": true },
+        { "stdin": "2\n0\n5", "expectedOutput": "7205", "visible": true },
+        { "stdin": "0\n59\n59", "expectedOutput": "3599", "visible": false },
+        { "stdin": "24\n1\n1", "expectedOutput": "86461", "visible": false },
+        { "stdin": "100\n30\n45", "expectedOutput": "361845", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-operator-perimeter",
+      "conceptSlug": "operators-expressions",
+      "dayNumber": 2,
+      "title": "Calculate a rectangle perimeter",
+      "statement": "Read the width and height of a rectangle and print its perimeter using arithmetic operators.",
+      "inputFormat": "Two positive integer lines: width and height.",
+      "outputFormat": "One integer perimeter.",
+      "constraints": "Width and height are between 1 and 1,000,000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": [
+        "Nudge: The perimeter includes two widths and two heights.",
+        "Bigger hint: Add width and height, then multiply by 2.",
+        "Near-solution: Print 2 * (width + height)."
+      ],
+      "referenceSolution": "width = int(input())\nheight = int(input())\nprint(2 * (width + height))",
+      "testCases": [
+        { "stdin": "3\n4", "expectedOutput": "14", "visible": true },
+        { "stdin": "1\n9", "expectedOutput": "20", "visible": true },
+        { "stdin": "5\n5", "expectedOutput": "20", "visible": true },
+        { "stdin": "12\n7", "expectedOutput": "38", "visible": false },
+        { "stdin": "100\n30", "expectedOutput": "260", "visible": false },
+        { "stdin": "2\n1000", "expectedOutput": "2004", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-operator-division",
+      "conceptSlug": "operators-expressions",
+      "dayNumber": 2,
+      "title": "Show quotient and remainder",
+      "statement": "Read two integers and print the floor quotient and remainder of the first divided by the second.",
+      "inputFormat": "Two integer lines; the second integer is non-zero.",
+      "outputFormat": "Quotient: VALUE, then Remainder: VALUE on separate lines.",
+      "constraints": "The first integer is between 0 and 1,000,000. The second is between 1 and 1,000,000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": [
+        "Nudge: Python has // for floor division and % for remainder.",
+        "Bigger hint: Compute both expressions using the same two integer variables.",
+        "Near-solution: Print f\"Quotient: {a // b}\" and f\"Remainder: {a % b}\"."
+      ],
+      "referenceSolution": "a = int(input())\nb = int(input())\nprint(f\"Quotient: {a // b}\")\nprint(f\"Remainder: {a % b}\")",
+      "testCases": [
+        { "stdin": "17\n5", "expectedOutput": "Quotient: 3\nRemainder: 2", "visible": true },
+        { "stdin": "20\n4", "expectedOutput": "Quotient: 5\nRemainder: 0", "visible": true },
+        { "stdin": "7\n9", "expectedOutput": "Quotient: 0\nRemainder: 7", "visible": true },
+        { "stdin": "100\n6", "expectedOutput": "Quotient: 16\nRemainder: 4", "visible": false },
+        { "stdin": "1\n1", "expectedOutput": "Quotient: 1\nRemainder: 0", "visible": false },
+        { "stdin": "999999\n10", "expectedOutput": "Quotient: 99999\nRemainder: 9", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-operator-discount",
+      "conceptSlug": "operators-expressions",
+      "dayNumber": 2,
+      "title": "Calculate a discounted total",
+      "statement": "Read unit price in paise, quantity, and discount percentage on separate lines. Apply the discount using integer arithmetic and print the final amount in rupees with two paise digits.",
+      "inputFormat": "Three integer lines: unit price in paise, quantity, discount percentage.",
+      "outputFormat": "Total: Rs RUPEES.PAISE, with exactly two paise digits.",
+      "constraints": "Price is 0 to 1,000,000 paise; quantity is 1 to 100; discount is 0 to 100 percent.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": [
+        "Nudge: Multiply price by quantity to get the subtotal in paise.",
+        "Bigger hint: Discount paise is subtotal * percentage // 100.",
+        "Near-solution: Subtract discount paise, then format total // 100 and total % 100 with two digits."
+      ],
+      "referenceSolution": "price = int(input())\nquantity = int(input())\ndiscount_percent = int(input())\nsubtotal = price * quantity\ndiscount = subtotal * discount_percent // 100\ntotal = subtotal - discount\nprint(f\"Total: Rs {total // 100}.{total % 100:02d}\")",
+      "testCases": [
+        { "stdin": "1000\n2\n10", "expectedOutput": "Total: Rs 18.00", "visible": true },
+        { "stdin": "999\n1\n0", "expectedOutput": "Total: Rs 9.99", "visible": true },
+        { "stdin": "5\n3\n100", "expectedOutput": "Total: Rs 0.00", "visible": true },
+        { "stdin": "125\n4\n20", "expectedOutput": "Total: Rs 4.00", "visible": false },
+        { "stdin": "25000\n2\n50", "expectedOutput": "Total: Rs 250.00", "visible": false },
+        { "stdin": "1\n1\n1", "expectedOutput": "Total: Rs 0.01", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-conditional-sign",
+      "conceptSlug": "conditionals",
+      "dayNumber": 2,
+      "title": "Classify a number's sign",
+      "statement": "Read an integer and print positive, negative, or zero according to its sign.",
+      "inputFormat": "One integer line.",
+      "outputFormat": "Exactly one of: positive, negative, zero.",
+      "constraints": "The integer is between -1,000,000 and 1,000,000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": [
+        "Nudge: Check whether the number is greater than zero first.",
+        "Bigger hint: Use if, elif, and else for the three possible cases.",
+        "Near-solution: Print positive if value > 0, negative if value < 0, otherwise zero."
+      ],
+      "referenceSolution": "value = int(input())\nif value > 0:\n    print(\"positive\")\nelif value < 0:\n    print(\"negative\")\nelse:\n    print(\"zero\")",
+      "testCases": [
+        { "stdin": "8", "expectedOutput": "positive", "visible": true },
+        { "stdin": "-3", "expectedOutput": "negative", "visible": true },
+        { "stdin": "0", "expectedOutput": "zero", "visible": true },
+        { "stdin": "1000000", "expectedOutput": "positive", "visible": false },
+        { "stdin": "-1000000", "expectedOutput": "negative", "visible": false },
+        { "stdin": "1", "expectedOutput": "positive", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-conditional-eligibility",
+      "conceptSlug": "conditionals",
+      "dayNumber": 2,
+      "title": "Check event eligibility",
+      "statement": "An attendee is eligible only when they are at least 18 years old and have an active membership. Read age and membership status, then print eligible or not eligible.",
+      "inputFormat": "Line 1: integer age. Line 2: yes or no for active membership.",
+      "outputFormat": "Print eligible when both rules are true; otherwise print not eligible.",
+      "constraints": "Age is 0 to 120. Membership is lowercase yes or no.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": [
+        "Nudge: Convert age to int; keep membership as text.",
+        "Bigger hint: Both the age check and membership check must be true.",
+        "Near-solution: Use if age >= 18 and member == \"yes\"."
+      ],
+      "referenceSolution": "age = int(input())\nmember = input()\nif age >= 18 and member == \"yes\":\n    print(\"eligible\")\nelse:\n    print(\"not eligible\")",
+      "testCases": [
+        { "stdin": "18\nyes", "expectedOutput": "eligible", "visible": true },
+        { "stdin": "17\nyes", "expectedOutput": "not eligible", "visible": true },
+        { "stdin": "30\nno", "expectedOutput": "not eligible", "visible": true },
+        { "stdin": "120\nyes", "expectedOutput": "eligible", "visible": false },
+        { "stdin": "0\nno", "expectedOutput": "not eligible", "visible": false },
+        { "stdin": "25\nyes", "expectedOutput": "eligible", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-conditional-grade",
+      "conceptSlug": "conditionals",
+      "dayNumber": 2,
+      "title": "Assign a score grade",
+      "statement": "Read a score from 0 to 100 and print A for 90+, B for 80-89, C for 70-79, D for 60-69, or F below 60.",
+      "inputFormat": "One integer score.",
+      "outputFormat": "One letter grade: A, B, C, D, or F.",
+      "constraints": "The score is an integer between 0 and 100 inclusive.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": [
+        "Nudge: Check the highest threshold first.",
+        "Bigger hint: Create an if/elif chain with thresholds 90, 80, 70, and 60.",
+        "Near-solution: Use one branch per threshold, then use else for F."
+      ],
+      "referenceSolution": "score = int(input())\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelif score >= 60:\n    print(\"D\")\nelse:\n    print(\"F\")",
+      "testCases": [
+        { "stdin": "90", "expectedOutput": "A", "visible": true },
+        { "stdin": "79", "expectedOutput": "C", "visible": true },
+        { "stdin": "59", "expectedOutput": "F", "visible": true },
+        { "stdin": "100", "expectedOutput": "A", "visible": false },
+        { "stdin": "80", "expectedOutput": "B", "visible": false },
+        { "stdin": "60", "expectedOutput": "D", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-for-sum",
+      "conceptSlug": "for-range",
+      "dayNumber": 4,
+      "title": "Sum from one through n",
+      "statement": "Read a positive integer n and use a for loop with range() to print the sum of all integers from 1 through n.",
+      "inputFormat": "One positive integer n.",
+      "outputFormat": "One integer sum.",
+      "constraints": "1 <= n <= 100,000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": [
+        "Nudge: range(1, n + 1) includes n.",
+        "Bigger hint: Start a total at zero and add each loop value.",
+        "Near-solution: Loop over range(1, n + 1), add to total, then print total."
+      ],
+      "referenceSolution": "n = int(input())\ntotal = 0\nfor number in range(1, n + 1):\n    total += number\nprint(total)",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "1", "visible": true },
+        { "stdin": "5", "expectedOutput": "15", "visible": true },
+        { "stdin": "10", "expectedOutput": "55", "visible": true },
+        { "stdin": "2", "expectedOutput": "3", "visible": false },
+        { "stdin": "100", "expectedOutput": "5050", "visible": false },
+        { "stdin": "1000", "expectedOutput": "500500", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-for-table",
+      "conceptSlug": "for-range",
+      "dayNumber": 4,
+      "title": "Print a multiplication table",
+      "statement": "Read a number and a positive limit. Print its multiplication table from 1 through the limit, one equation per line.",
+      "inputFormat": "Two integer lines: number, then limit.",
+      "outputFormat": "Each line uses the format NUMBER x INDEX = PRODUCT.",
+      "constraints": "Number is 0 to 10,000. Limit is 1 to 100.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": [
+        "Nudge: The last desired index must be included in the range.",
+        "Bigger hint: Loop over range(1, limit + 1).",
+        "Near-solution: Print f\"{number} x {index} = {number * index}\" inside the loop."
+      ],
+      "referenceSolution": "number = int(input())\nlimit = int(input())\nfor index in range(1, limit + 1):\n    print(f\"{number} x {index} = {number * index}\")",
+      "testCases": [
+        { "stdin": "3\n1", "expectedOutput": "3 x 1 = 3", "visible": true },
+        { "stdin": "5\n3", "expectedOutput": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15", "visible": true },
+        { "stdin": "0\n2", "expectedOutput": "0 x 1 = 0\n0 x 2 = 0", "visible": true },
+        { "stdin": "7\n4", "expectedOutput": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28", "visible": false },
+        { "stdin": "1\n3", "expectedOutput": "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3", "visible": false },
+        { "stdin": "12\n2", "expectedOutput": "12 x 1 = 12\n12 x 2 = 24", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-for-even-sum",
+      "conceptSlug": "for-range",
+      "dayNumber": 4,
+      "title": "Sum the even numbers through n",
+      "statement": "Read a non-negative integer n and use a for loop to sum all even numbers from 2 through n.",
+      "inputFormat": "One non-negative integer n.",
+      "outputFormat": "One integer sum; print 0 if no even number is in the range.",
+      "constraints": "0 <= n <= 100,000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": [
+        "Nudge: A range step can skip odd numbers.",
+        "Bigger hint: Start at 2, stop at n + 1, and use step 2.",
+        "Near-solution: Add each value from range(2, n + 1, 2) to a total."
+      ],
+      "referenceSolution": "n = int(input())\ntotal = 0\nfor value in range(2, n + 1, 2):\n    total += value\nprint(total)",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "0", "visible": true },
+        { "stdin": "6", "expectedOutput": "12", "visible": true },
+        { "stdin": "10", "expectedOutput": "30", "visible": true },
+        { "stdin": "0", "expectedOutput": "0", "visible": false },
+        { "stdin": "2", "expectedOutput": "2", "visible": false },
+        { "stdin": "100", "expectedOutput": "2550", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-while-countdown",
+      "conceptSlug": "while-loops",
+      "dayNumber": 4,
+      "title": "Count down to lift-off",
+      "statement": "Read a positive integer and use a while loop to print each value down to 1, followed by Lift off! on its own line.",
+      "inputFormat": "One positive integer n.",
+      "outputFormat": "The values n through 1, one per line, then Lift off!.",
+      "constraints": "1 <= n <= 100.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": [
+        "Nudge: Keep looping while the counter is greater than zero.",
+        "Bigger hint: Print the counter, then decrease it by one each pass.",
+        "Near-solution: Use while count > 0, print(count), and do count -= 1."
+      ],
+      "referenceSolution": "count = int(input())\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"Lift off!\")",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "1\nLift off!", "visible": true },
+        { "stdin": "3", "expectedOutput": "3\n2\n1\nLift off!", "visible": true },
+        { "stdin": "5", "expectedOutput": "5\n4\n3\n2\n1\nLift off!", "visible": true },
+        { "stdin": "2", "expectedOutput": "2\n1\nLift off!", "visible": false },
+        { "stdin": "4", "expectedOutput": "4\n3\n2\n1\nLift off!", "visible": false },
+        { "stdin": "6", "expectedOutput": "6\n5\n4\n3\n2\n1\nLift off!", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-while-digit-sum",
+      "conceptSlug": "while-loops",
+      "dayNumber": 4,
+      "title": "Add a number's digits",
+      "statement": "Read a non-negative integer and use a while loop to print the sum of its digits. The digit sum of 0 is 0.",
+      "inputFormat": "One non-negative integer.",
+      "outputFormat": "One integer: the sum of the digits.",
+      "constraints": "0 <= n <= 10^18.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": [
+        "Nudge: The last digit is n % 10.",
+        "Bigger hint: Add the last digit, then remove it with integer division by 10.",
+        "Near-solution: Repeat while n > 0; update total with n % 10 and set n = n // 10."
+      ],
+      "referenceSolution": "number = int(input())\ntotal = 0\nwhile number > 0:\n    total += number % 10\n    number //= 10\nprint(total)",
+      "testCases": [
+        { "stdin": "0", "expectedOutput": "0", "visible": true },
+        { "stdin": "1234", "expectedOutput": "10", "visible": true },
+        { "stdin": "90005", "expectedOutput": "14", "visible": true },
+        { "stdin": "7", "expectedOutput": "7", "visible": false },
+        { "stdin": "1000000000000000000", "expectedOutput": "1", "visible": false },
+        { "stdin": "987654321", "expectedOutput": "45", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-while-power",
+      "conceptSlug": "while-loops",
+      "dayNumber": 4,
+      "title": "Find the greatest power of two",
+      "statement": "Read a positive integer n and use a while loop to find the greatest power of two that is less than or equal to n.",
+      "inputFormat": "One positive integer n.",
+      "outputFormat": "One integer power of two.",
+      "constraints": "1 <= n <= 10^18.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": [
+        "Nudge: Start with the power 1 and double it while the next value still fits.",
+        "Bigger hint: Continue while power * 2 <= n.",
+        "Near-solution: Initialize power = 1, update power *= 2 in the loop, then print power."
+      ],
+      "referenceSolution": "n = int(input())\npower = 1\nwhile power * 2 <= n:\n    power *= 2\nprint(power)",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "1", "visible": true },
+        { "stdin": "10", "expectedOutput": "8", "visible": true },
+        { "stdin": "16", "expectedOutput": "16", "visible": true },
+        { "stdin": "17", "expectedOutput": "16", "visible": false },
+        { "stdin": "1000", "expectedOutput": "512", "visible": false },
+        { "stdin": "1000000000000000000", "expectedOutput": "576460752303423488", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-control-skip-zero",
+      "conceptSlug": "loop-controls-nesting",
+      "dayNumber": 5,
+      "title": "Sum values while skipping zero",
+      "statement": "Read a count followed by that many integers. Use continue to skip zero values and print the sum of the remaining values.",
+      "inputFormat": "Line 1: count n. The next n lines each contain one integer.",
+      "outputFormat": "One integer sum.",
+      "constraints": "0 <= n <= 10,000. Each value is between -1,000,000 and 1,000,000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": [
+        "Nudge: Read each value inside a for loop.",
+        "Bigger hint: When a value is zero, continue before adding it.",
+        "Near-solution: Skip with if value == 0: continue, otherwise add to total."
+      ],
+      "referenceSolution": "count = int(input())\ntotal = 0\nfor _ in range(count):\n    value = int(input())\n    if value == 0:\n        continue\n    total += value\nprint(total)",
+      "testCases": [
+        { "stdin": "4\n1\n0\n2\n0", "expectedOutput": "3", "visible": true },
+        { "stdin": "3\n0\n0\n0", "expectedOutput": "0", "visible": true },
+        { "stdin": "3\n-2\n5\n0", "expectedOutput": "3", "visible": true },
+        { "stdin": "1\n7", "expectedOutput": "7", "visible": false },
+        { "stdin": "5\n1\n2\n3\n4\n5", "expectedOutput": "15", "visible": false },
+        { "stdin": "2\n-8\n8", "expectedOutput": "0", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-control-first-limit",
+      "conceptSlug": "loop-controls-nesting",
+      "dayNumber": 5,
+      "title": "Find the first value at a limit",
+      "statement": "Read a count, that many integers, and a limit. Print the first value greater than or equal to the limit. If no value qualifies, print not found. Use break and loop else.",
+      "inputFormat": "Line 1: count n. Next n lines: integers. Final line: integer limit.",
+      "outputFormat": "The first qualifying integer, or not found.",
+      "constraints": "0 <= n <= 10,000. Values and limit are between -1,000,000 and 1,000,000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": [
+        "Nudge: Check each value in order against the limit.",
+        "Bigger hint: Print and break on the first match; use for-else for the no-match case.",
+        "Near-solution: In the loop, if value >= limit, print(value) and break; in else, print(\"not found\")."
+      ],
+      "referenceSolution": "count = int(input())\nvalues = [int(input()) for _ in range(count)]\nlimit = int(input())\nfor value in values:\n    if value >= limit:\n        print(value)\n        break\nelse:\n    print(\"not found\")",
+      "testCases": [
+        { "stdin": "4\n1\n5\n8\n2\n6", "expectedOutput": "8", "visible": true },
+        { "stdin": "3\n1\n2\n3\n10", "expectedOutput": "not found", "visible": true },
+        { "stdin": "3\n7\n7\n9\n7", "expectedOutput": "7", "visible": true },
+        { "stdin": "0\n0", "expectedOutput": "not found", "visible": false },
+        { "stdin": "2\n-5\n0\n-4", "expectedOutput": "0", "visible": false },
+        { "stdin": "5\n2\n4\n6\n8\n10\n9", "expectedOutput": "10", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-control-grid",
+      "conceptSlug": "loop-controls-nesting",
+      "dayNumber": 5,
+      "title": "Draw a star grid",
+      "statement": "Read row and column counts and print a rectangular grid of stars using nested loops. Each row has exactly the requested number of stars.",
+      "inputFormat": "Two positive integer lines: rows, then columns.",
+      "outputFormat": "Print rows lines, each containing columns consecutive asterisks.",
+      "constraints": "1 <= rows <= 50 and 1 <= columns <= 50.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": [
+        "Nudge: The outer loop creates rows and the inner loop creates stars in one row.",
+        "Bigger hint: Build a row string by adding one * per inner iteration.",
+        "Near-solution: For each row, initialize line = \"\", append \"*\" columns times, then print(line)."
+      ],
+      "referenceSolution": "rows = int(input())\ncolumns = int(input())\nfor _ in range(rows):\n    line = \"\"\n    for _ in range(columns):\n        line += \"*\"\n    print(line)",
+      "testCases": [
+        { "stdin": "1\n3", "expectedOutput": "***", "visible": true },
+        { "stdin": "2\n2", "expectedOutput": "**\n**", "visible": true },
+        { "stdin": "3\n1", "expectedOutput": "*\n*\n*", "visible": true },
+        { "stdin": "4\n4", "expectedOutput": "****\n****\n****\n****", "visible": false },
+        { "stdin": "2\n5", "expectedOutput": "*****\n*****", "visible": false },
+        { "stdin": "5\n2", "expectedOutput": "**\n**\n**\n**\n**", "visible": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "module": {
+    "slug": "modules-and-packages",
+    "title": "M7 · Modules and Packages",
+    "summary": "Organize Python code into reusable files, use the standard library, and manage third-party dependencies safely.",
+    "position": 7
+  },
+  "topics": [
+    {
+      "slug": "import-statements",
+      "title": "Import Statements",
+      "summary": "Bring selected names or modules into a program with clear, predictable imports.",
+      "position": 1,
+      "sourceConceptSlug": "standard-library-toolkit",
+      "content": {
+        "explanation": "An import makes code defined in another module available in the current file. Import a module when you want its namespace, or import selected names when that makes a small script easier to read.",
+        "whyItMatters": "Clear imports tell a teammate where behavior comes from and reduce accidental name collisions.",
+        "realWorldExample": "A billing script can import Decimal from decimal so money calculations avoid binary floating-point surprises.",
+        "syntax": "import math\nfrom statistics import mean as average\n\nprint(math.ceil(4.2))\nprint(average([2, 4, 6]))",
+        "runnable": true,
+        "runLocalSteps": [],
+        "examples": [
+          {
+            "title": "Use a module namespace",
+            "code": "import math\nprint(math.ceil(4.2))",
+            "stdin": "",
+            "expectedOutput": "5",
+            "steps": ["import math binds the module name.", "math.ceil looks up ceil inside that namespace.", "ceil rounds 4.2 upward to 5."]
+          },
+          {
+            "title": "Import one selected function",
+            "code": "from statistics import mean\nprint(mean([2, 4, 6]))",
+            "stdin": "",
+            "expectedOutput": "4",
+            "steps": ["from statistics selects a name from a module.", "mean receives the three values.", "The arithmetic mean is 4."]
+          },
+          {
+            "title": "Give an imported name a short alias",
+            "code": "import math as m\nprint(m.sqrt(81))",
+            "stdin": "",
+            "expectedOutput": "9.0",
+            "steps": ["as m binds the imported module to a shorter local name.", "m.sqrt calls the square-root function.", "The result is a float, 9.0."]
+          }
+        ],
+        "commonMistakes": [
+          { "mistake": "Naming a file math.py and then importing math.", "correction": "Choose a filename that does not shadow a standard-library module.", "reason": "Python may import the local file instead of the intended library." },
+          { "mistake": "Using from module import *.", "correction": "Import the module or name the few symbols you need.", "reason": "Wildcard imports hide where names came from and can overwrite other names." }
+        ],
+        "practiceQuestions": [
+          { "prompt": "Write an import that lets you call sqrt through math.", "answer": "import math", "explanation": "The module namespace keeps the source visible at each call." },
+          { "prompt": "Import mean from statistics and give it the alias average.", "answer": "from statistics import mean as average", "explanation": "The as clause defines the local alias." },
+          { "prompt": "Why can a local file named random.py be confusing?", "answer": "It can shadow the standard-library random module.", "explanation": "Python searches import locations and may find the local file first." },
+          { "prompt": "Which import style avoids placing sqrt directly in the local namespace?", "answer": "import math", "explanation": "The function is then accessed as math.sqrt." },
+          { "prompt": "When should you avoid wildcard imports?", "answer": "In ordinary application code; import named symbols instead.", "explanation": "Explicit imports are easier to inspect and maintain." }
+        ]
+      },
+      "quiz": [
+        { "prompt": "What does `import math` make available?", "options": ["The math module namespace", "Every Python package", "A new file named math.py", "A virtual environment"], "correctIndex": 0, "explanation": "The module is available through the local name math." },
+        { "prompt": "How do you call sqrt after `import math`?", "options": ["math.sqrt(9)", "sqrt.math(9)", "import.sqrt(9)", "math->sqrt(9)"], "correctIndex": 0, "explanation": "The module name is followed by a dot and the member name." },
+        { "prompt": "What does `as average` do in an import?", "options": ["Creates a local alias", "Installs a package", "Runs a function", "Changes the module source"], "correctIndex": 0, "explanation": "An alias gives the imported name a local spelling." },
+        { "prompt": "Why are wildcard imports discouraged?", "options": ["They make name origins unclear", "They cannot import functions", "They always download code", "They disable Python"], "correctIndex": 0, "explanation": "Explicit imports are easier to read and less likely to overwrite names." }
+      ]
+    },
+    {
+      "slug": "custom-modules",
+      "title": "Custom Modules",
+      "summary": "Split a program into Python files and import reusable functions from a sibling module.",
+      "position": 2,
+      "content": {
+        "explanation": "A Python module is a .py file. A second file in the same project can import its functions by filename, without the .py suffix. Keep a script's entry point behind an if __name__ == \"__main__\" guard when the file is both reusable and directly runnable.",
+        "whyItMatters": "Separating related behavior into modules keeps growing programs easier to test, navigate, and reuse.",
+        "realWorldExample": "A grade application can keep grade conversion rules in grading.py and use them from both a command-line script and its tests.",
+        "syntax": "from grading import letter_grade\n\nif __name__ == \"__main__\":\n    print(letter_grade(87))",
+        "runnable": false,
+        "runLocalSteps": [
+          "In PowerShell, create a folder and move into it: `New-Item -ItemType Directory module_demo; Set-Location module_demo`.",
+          "Save `grading.py` with the reusable function and `app.py` with the import.",
+          "Run `python app.py` from that folder. Keep the two files side by side for this first example."
+        ],
+        "examples": [
+          {
+            "title": "Export a reusable function",
+            "code": "def letter_grade(score):\n    return \"B\" if score < 90 else \"A\"",
+            "stdin": "",
+            "expectedOutput": "Saving this function in grading.py makes it importable as grading.",
+            "steps": ["A .py file is a module.", "Top-level function definitions become module attributes.", "Another file can import letter_grade from grading."]
+          },
+          {
+            "title": "Keep script-only work behind a guard",
+            "code": "if __name__ == \"__main__\":\n    print(\"Run as a script\")",
+            "stdin": "",
+            "expectedOutput": "Run as a script",
+            "steps": ["Python sets __name__ to __main__ when a file runs directly.", "Importing that file gives it the module's name instead.", "The guarded block therefore runs only for direct execution."]
+          }
+        ],
+        "commonMistakes": [
+          { "mistake": "Including .py in `import grading.py`.", "correction": "Write `import grading` or `from grading import letter_grade`.", "reason": "Import statements use the module name, not the filename extension." },
+          { "mistake": "Putting the main program at module top level.", "correction": "Use an `if __name__ == \"__main__\":` guard for script-only work.", "reason": "Top-level statements run during import too." }
+        ],
+        "practiceQuestions": [
+          { "prompt": "What is the module name for a file called reports.py?", "answer": "reports", "explanation": "The .py extension is omitted in imports." },
+          { "prompt": "Write an import for function total from billing.py.", "answer": "from billing import total", "explanation": "Use the filename stem as the module name." },
+          { "prompt": "When is __name__ equal to __main__?", "answer": "When the file is run directly as the program.", "explanation": "Imported modules receive their module name instead." },
+          { "prompt": "Why keep sibling modules in one folder for a beginner project?", "answer": "Python can find and import them from the same project directory.", "explanation": "A simple project layout avoids package-path configuration." },
+          { "prompt": "Should a reusable module print a demo every time another file imports it?", "answer": "No; guard demo code with the main check.", "explanation": "Imports execute top-level statements." }
+        ]
+      },
+      "quiz": [
+        { "prompt": "What is the import name for `grading.py`?", "options": ["grading", "grading.py", ".py", "python.grading"], "correctIndex": 0, "explanation": "Use the module's filename stem." },
+        { "prompt": "Why use the main guard?", "options": ["To keep script-only work from running on import", "To install a dependency", "To define a package", "To hide a function from tests"], "correctIndex": 0, "explanation": "The guard distinguishes direct execution from importing." },
+        { "prompt": "Where are a module's top-level function definitions available?", "options": ["As names in that module", "Only in the terminal", "In every Python process automatically", "In the operating system"], "correctIndex": 0, "explanation": "Importing a module provides access to its defined names." },
+        { "prompt": "Which statement imports `total` from `billing.py`?", "options": ["from billing import total", "import billing.py total", "using billing.total", "load total from billing.py"], "correctIndex": 0, "explanation": "The from-import form selects one module member." }
+      ]
+    },
+    {
+      "slug": "built-in-modules",
+      "title": "Built-in Modules",
+      "summary": "Use selected standard-library modules for mathematics, randomness, dates, operating-system details, and statistics.",
+      "position": 3,
+      "sourceConceptSlug": "standard-library-toolkit",
+      "content": {
+        "explanation": "Python ships with a standard library: modules maintained alongside the interpreter. Import only the module you need, then use its documented functions. math handles numeric operations, random generates pseudo-random values, datetime represents dates and times, os and sys expose limited process and path information, and statistics summarizes numeric data.",
+        "whyItMatters": "The standard library solves common tasks without adding a third-party dependency to your project.",
+        "realWorldExample": "A report can use statistics.mean for an average, datetime.date for a due date, and pathlib or os.path to describe a file location.",
+        "syntax": "import math\nimport random\nfrom datetime import date\nfrom statistics import median\n\nprint(math.factorial(5))\nrandom.seed(3)\nprint(random.randint(1, 6))\nprint(date(2026, 1, 1).year)\nprint(median([2, 9, 4]))",
+        "runnable": true,
+        "runLocalSteps": [],
+        "examples": [
+          {
+            "title": "Calculate with math",
+            "code": "import math\nfrom statistics import median\nprint(math.gcd(24, 18), median([2, 9, 4]))",
+            "stdin": "",
+            "expectedOutput": "6 4",
+            "steps": ["Import math and select median from statistics.", "gcd finds the shared divisor of 24 and 18.", "median sorts the three scores conceptually and returns the middle value, 4."]
+          },
+          {
+            "title": "Make random output repeatable",
+            "code": "import random\nrandom.seed(4)\nprint(random.randint(1, 10))",
+            "stdin": "",
+            "expectedOutput": "4",
+            "steps": ["seed sets the pseudo-random generator's starting state.", "randint includes both endpoints.", "A fixed seed makes this example's result repeatable."]
+          },
+          {
+            "title": "Represent a calendar date",
+            "code": "from datetime import date\nlaunch = date(2026, 11, 13)\nprint(launch.isoformat())",
+            "stdin": "",
+            "expectedOutput": "2026-11-13",
+            "steps": ["Construct a date with year, month, and day.", "isoformat uses the standard year-month-day spelling.", "The result is stable and has no current-time dependency."]
+          },
+          {
+            "title": "Inspect paths and interpreter details",
+            "code": "import os\nimport sys\nprint(os.path.basename(\"/workspace/grades.csv\"))\nprint(sys.version_info.major)",
+            "stdin": "",
+            "expectedOutput": "grades.csv\n3",
+            "steps": ["os.path.basename extracts the final path component.", "sys.version_info exposes interpreter-version metadata.", "The path operation does not grant browser Python access to the learner's local files."]
+          }
+        ],
+        "commonMistakes": [
+          { "mistake": "Expecting random output to repeat without setting a seed.", "correction": "Set a seed in a teaching example or test when repeatability matters.", "reason": "The generator advances its internal state after each call." },
+          { "mistake": "Using a naive datetime for a value that represents a timezone-specific instant.", "correction": "Choose an aware datetime and an explicit timezone.", "reason": "A naive timestamp does not identify a unique instant." },
+          { "mistake": "Importing os and assuming browser Pyodide can access the learner's computer.", "correction": "Treat browser file and process access as sandboxed; use a local run for machine-specific tasks.", "reason": "The browser runtime is isolated from the host operating system." }
+        ],
+        "practiceQuestions": [
+          { "prompt": "Which standard-library module provides gcd?", "answer": "math", "explanation": "Use math.gcd for the greatest common divisor." },
+          { "prompt": "Why set random.seed in a reproducible demo?", "answer": "It makes the pseudo-random sequence repeatable.", "explanation": "The same seed starts the generator in the same state." },
+          { "prompt": "Which module provides date and datetime types?", "answer": "datetime", "explanation": "The module includes date, time, datetime, and timedelta." },
+          { "prompt": "Which module provides mean and median?", "answer": "statistics", "explanation": "These descriptive measures are part of the standard library." },
+          { "prompt": "Does importing os grant browser Python access to the user's files?", "answer": "No.", "explanation": "Pyodide runs inside browser constraints and does not gain unrestricted host access." }
+        ]
+      },
+      "quiz": [
+        { "prompt": "Which module contains `math.gcd`?", "options": ["math", "datetime", "random", "statistics"], "correctIndex": 0, "explanation": "The math module includes common integer and floating-point functions." },
+        { "prompt": "What is the purpose of `random.seed(4)` in a demo?", "options": ["Make the pseudo-random sequence repeatable", "Choose a date", "Install a module", "Sort a list"], "correctIndex": 0, "explanation": "The seed initializes the generator's deterministic state." },
+        { "prompt": "Which standard-library module defines `date`?", "options": ["datetime", "os", "statistics", "sys"], "correctIndex": 0, "explanation": "date is provided by datetime." },
+        { "prompt": "Where is `median` available?", "options": ["statistics", "math", "random", "sys"], "correctIndex": 0, "explanation": "The statistics module provides median and other summaries." }
+      ]
+    },
+    {
+      "slug": "packages-and-project-layout",
+      "title": "Packages and Project Layout",
+      "summary": "Group related modules in folders and use a small, understandable project structure.",
+      "position": 4,
+      "content": {
+        "explanation": "A package groups related modules under a directory. Python can import submodules with dotted names such as `from tools import dates`. A package can include an __init__.py file to mark and initialize it, while modern Python also supports namespace packages in appropriate layouts.",
+        "whyItMatters": "A package gives a growing project a structure that makes ownership and imports easier to understand.",
+        "realWorldExample": "A school app might keep attendance reports under school/reports and data models under school/models.",
+        "syntax": "project/\n  app.py\n  tools/\n    __init__.py\n    dates.py\n\nfrom tools.dates import days_until",
+        "runnable": false,
+        "runLocalSteps": [
+          "Create a `tools` folder inside your project.",
+          "Save a module such as `dates.py` inside it; optionally add an empty `__init__.py`.",
+          "Run the importing script from the project folder with `python app.py`."
+        ],
+        "examples": [
+          {
+            "title": "Choose a readable package layout",
+            "code": "project/\n  app.py\n  tools/\n    __init__.py\n    dates.py",
+            "stdin": "",
+            "expectedOutput": "The tools package contains dates.py and can be imported from app.py.",
+            "steps": ["Folders group related modules.", "The __init__.py file marks a regular package.", "Run the application from the project root so imports resolve predictably."]
+          },
+          {
+            "title": "Import a submodule function",
+            "code": "from tools.dates import days_until\nprint(days_until)",
+            "stdin": "",
+            "expectedOutput": "The imported function object from tools.dates.",
+            "steps": ["tools is the package.", "dates is a module inside that package.", "days_until is a name defined in that module."]
+          }
+        ],
+        "commonMistakes": [
+          { "mistake": "Running a script from an unrelated working directory.", "correction": "Run it from the project root or use a deliberate package entry point.", "reason": "Python's import search path depends partly on how the program starts." },
+          { "mistake": "Using a package name that conflicts with a standard-library module.", "correction": "Choose a specific project name such as school_reports.", "reason": "Conflicting names make imports ambiguous." }
+        ],
+        "practiceQuestions": [
+          { "prompt": "What does a package group?", "answer": "Related Python modules.", "explanation": "A package is a directory-based way to organize modules." },
+          { "prompt": "How do you import `days_until` from `tools/dates.py`?", "answer": "from tools.dates import days_until", "explanation": "Dotted names follow package and module nesting." },
+          { "prompt": "Where should a beginner run app.py so sibling package imports resolve?", "answer": "From the project root.", "explanation": "The root is the expected starting directory in this simple layout." },
+          { "prompt": "What is the conventional package initializer filename?", "answer": "__init__.py", "explanation": "It can mark a regular package and contain package initialization." },
+          { "prompt": "Should a project package be named json?", "answer": "No; choose a name that will not shadow the standard library.", "explanation": "A local json package can interfere with imports of Python's json module." }
+        ]
+      },
+      "quiz": [
+        { "prompt": "What is a Python package used for?", "options": ["Organizing related modules", "Storing only numbers", "Replacing functions", "Running a database server"], "correctIndex": 0, "explanation": "Packages group modules in a structured namespace." },
+        { "prompt": "Which import reaches days_until in tools/dates.py?", "options": ["from tools.dates import days_until", "import tools/dates.py", "from dates/tools use days_until", "load tools.dates.days_until"], "correctIndex": 0, "explanation": "Python imports use dotted package and module names." },
+        { "prompt": "Why run a simple project from its root folder?", "options": ["It makes the package layout discoverable", "It disables imports", "It installs dependencies", "It changes Python syntax"], "correctIndex": 0, "explanation": "The project root is a predictable starting point for local imports." },
+        { "prompt": "What is `__init__.py` commonly used for?", "options": ["Package initialization and regular-package marking", "Starting a virtual environment", "Declaring a class constructor", "Reading CSV files"], "correctIndex": 0, "explanation": "It can initialize a package and mark it as a regular package." }
+      ]
+    },
+    {
+      "slug": "pip-package-management",
+      "title": "pip and Package Management",
+      "summary": "Install and inspect third-party packages with the pip command tied to a chosen interpreter.",
+      "position": 5,
+      "sourceConceptSlug": "pip-and-virtual-environments",
+      "content": {
+        "explanation": "pip installs packages from package indexes into the Python environment that runs it. Prefer `python -m pip` so the command uses the selected interpreter. Use a requirements file to document direct dependencies for a project.",
+        "whyItMatters": "A controlled install process helps teammates reproduce the same application environment.",
+        "realWorldExample": "A data-report script can document its pandas dependency in requirements.txt so a new teammate can install it in a project environment.",
+        "syntax": "python -m pip install PACKAGE\npython -m pip show PACKAGE\npython -m pip freeze",
+        "runnable": false,
+        "runLocalSteps": [
+          "Open PowerShell in your project folder.",
+          "Activate the project's virtual environment first.",
+          "Install one dependency with `python -m pip install requests`.",
+          "Check the installed package with `python -m pip show requests`."
+        ],
+        "examples": [
+          {
+            "title": "Install a named dependency",
+            "code": "python -m pip install requests",
+            "stdin": "",
+            "expectedOutput": "Successfully installed requests (version depends on the package index and environment).",
+            "steps": ["python -m selects pip from the chosen interpreter.", "install asks pip to resolve and install the named distribution.", "The exact version depends on the current index and constraints."]
+          },
+          {
+            "title": "Record dependencies",
+            "code": "python -m pip freeze > requirements.txt",
+            "stdin": "",
+            "expectedOutput": "A requirements.txt file containing installed package pins.",
+            "steps": ["freeze lists installed distributions with versions.", "The PowerShell redirection writes the output into a file.", "Review the file before sharing it with a project."]
+          }
+        ],
+        "commonMistakes": [
+          { "mistake": "Running bare pip when multiple Python installations exist.", "correction": "Use `python -m pip` with the interpreter you plan to run.", "reason": "A bare pip executable may belong to another environment." },
+          { "mistake": "Installing packages globally for every small project.", "correction": "Create and activate a project virtual environment first.", "reason": "Project isolation avoids dependency conflicts." }
+        ],
+        "practiceQuestions": [
+          { "prompt": "Write the command to install requests with the current Python.", "answer": "python -m pip install requests", "explanation": "The module form binds pip to the chosen interpreter." },
+          { "prompt": "What does `pip freeze` show?", "answer": "Installed distributions and their versions.", "explanation": "It can be redirected to a requirements file." },
+          { "prompt": "Why activate a venv before installing?", "answer": "So the dependency is installed in that project's environment.", "explanation": "The active environment determines the interpreter and package location." },
+          { "prompt": "Does pip install a Python keyword?", "answer": "No; pip installs external packages or distributions.", "explanation": "Keywords are part of Python's language syntax." },
+          { "prompt": "Can the browser Try-it runtime install packages into Windows Python?", "answer": "No.", "explanation": "Browser Pyodide is isolated from the learner's local interpreter." }
+        ]
+      },
+      "quiz": [
+        { "prompt": "Which command ties pip to the selected Python interpreter?", "options": ["python -m pip install requests", "pip python requests", "python install pip requests", "module pip requests"], "correctIndex": 0, "explanation": "Running pip as a module uses that Python executable." },
+        { "prompt": "What does `pip freeze` primarily list?", "options": ["Installed packages and versions", "Python keywords", "Open files", "Running threads"], "correctIndex": 0, "explanation": "freeze reports installed distributions with version pins." },
+        { "prompt": "Where should a project dependency usually be installed?", "options": ["The project's activated virtual environment", "A random global interpreter", "The browser cache", "A Python comment"], "correctIndex": 0, "explanation": "Environment isolation keeps dependencies scoped to the project." },
+        { "prompt": "Can a Pyodide editor change the user's local Windows installation?", "options": ["No, it runs in a browser sandbox", "Yes, every time", "Only through print()", "Only when importing math"], "correctIndex": 0, "explanation": "Browser Python is isolated and does not manage local system packages." }
+      ]
+    },
+    {
+      "slug": "virtual-environments",
+      "title": "Virtual Environments",
+      "summary": "Create and activate an isolated Python environment for each local project.",
+      "position": 6,
+      "sourceConceptSlug": "pip-and-virtual-environments",
+      "content": {
+        "explanation": "A virtual environment is a project-specific Python environment with its own installed packages. The built-in venv module creates one. On Windows PowerShell, activate it with the Scripts\\Activate.ps1 file, then use python -m pip to install dependencies.",
+        "whyItMatters": "Isolation lets two projects depend on different package versions without changing each other's setup.",
+        "realWorldExample": "A school dashboard may need one version of a web library while an older assignment relies on another; separate environments keep both projects usable.",
+        "syntax": "python -m venv .venv\n.venv\\Scripts\\Activate.ps1\npython -m pip install PACKAGE\ndeactivate",
+        "runnable": false,
+        "runLocalSteps": [
+          "In PowerShell, move to the project folder.",
+          "Create the environment with `python -m venv .venv`.",
+          "Activate it with `.venv\\Scripts\\Activate.ps1`.",
+          "Install a dependency with `python -m pip install PACKAGE`.",
+          "Enter `deactivate` when finished."
+        ],
+        "examples": [
+          {
+            "title": "Create a project environment",
+            "code": "python -m venv .venv",
+            "stdin": "",
+            "expectedOutput": "Creates a .venv folder in the current project.",
+            "steps": ["The venv module creates an isolated environment.", "The .venv name is a common project convention.", "This command changes the local project directory, so run it in the intended folder."]
+          },
+          {
+            "title": "Activate it in PowerShell",
+            "code": ".venv\\Scripts\\Activate.ps1",
+            "stdin": "",
+            "expectedOutput": "The PowerShell prompt indicates that .venv is active.",
+            "steps": ["Windows environments place scripts under Scripts.", "Activate.ps1 updates the current shell environment.", "Use python -m pip while this shell remains active."]
+          }
+        ],
+        "commonMistakes": [
+          { "mistake": "Using the Unix `source .venv/bin/activate` command in PowerShell.", "correction": "Use `.venv\\Scripts\\Activate.ps1` in PowerShell.", "reason": "Activation script paths differ by operating system and shell." },
+          { "mistake": "Installing before activating the environment.", "correction": "Activate first, then run `python -m pip`.", "reason": "Otherwise the package may land in another interpreter." }
+        ],
+        "practiceQuestions": [
+          { "prompt": "Which module creates a standard virtual environment?", "answer": "venv", "explanation": "Run it as `python -m venv .venv`." },
+          { "prompt": "What is the PowerShell activation script path for .venv?", "answer": ".venv\\Scripts\\Activate.ps1", "explanation": "Windows uses the Scripts directory and a PowerShell script." },
+          { "prompt": "How do you leave the active environment?", "answer": "deactivate", "explanation": "The activation script defines this shell command." },
+          { "prompt": "Do separate virtual environments share installed packages by default?", "answer": "No.", "explanation": "Each environment isolates project dependencies." },
+          { "prompt": "Should venv commands run in the browser editor?", "answer": "No; use the local PowerShell instructions.", "explanation": "Pyodide cannot create a Windows local environment." }
+        ]
+      },
+      "quiz": [
+        { "prompt": "Which command creates `.venv`?", "options": ["python -m venv .venv", "pip create .venv", "python .venv install", "venv --browser"], "correctIndex": 0, "explanation": "The venv module is run with the selected interpreter." },
+        { "prompt": "Which activation path is for Windows PowerShell?", "options": [".venv\\Scripts\\Activate.ps1", ".venv/bin/activate", "Activate.ps1/.venv", "python -m activate"], "correctIndex": 0, "explanation": "PowerShell uses the environment's Scripts folder." },
+        { "prompt": "What is a key benefit of one environment per project?", "options": ["Dependencies stay isolated", "Python stops needing imports", "Every project uses identical versions", "It makes code run on a server"], "correctIndex": 0, "explanation": "Isolation reduces dependency conflicts between projects." },
+        { "prompt": "How do you leave an activated environment?", "options": ["deactivate", "python -m leave", "pip stop", "close venv.py"], "correctIndex": 0, "explanation": "The environment activation script provides the deactivate command." }
+      ]
+    }
+  ],
+  "moduleQuiz": [
+    { "prompt": "What is a Python module?", "options": ["A Python source file that can provide names", "A list of installed packages", "A virtual environment folder", "A database table"], "correctIndex": 0, "explanation": "A .py file can be imported as a module." },
+    { "prompt": "Which form imports a module under a local alias?", "options": ["import math as m", "alias math = m", "from math set m", "using math m"], "correctIndex": 0, "explanation": "The as clause creates an alias." },
+    { "prompt": "Why use the `__main__` guard?", "options": ["To run script-only code only when launched directly", "To hide all functions", "To install a package", "To create an environment"], "correctIndex": 0, "explanation": "Imported modules do not have __name__ equal to __main__." },
+    { "prompt": "Which module provides `statistics.mean`?", "options": ["statistics", "math", "random", "os"], "correctIndex": 0, "explanation": "The standard library statistics module includes mean." },
+    { "prompt": "What makes `random.seed(4)` useful in a test?", "options": ["It makes generated values repeatable", "It sorts output", "It installs random", "It chooses Python's version"], "correctIndex": 0, "explanation": "A fixed seed initializes a repeatable pseudo-random sequence." },
+    { "prompt": "How do you import `total` from billing.py?", "options": ["from billing import total", "import billing.py total", "get billing.total()", "load total billing"], "correctIndex": 0, "explanation": "The module name omits .py." },
+    { "prompt": "What is a package mainly for?", "options": ["Grouping related modules", "Replacing the interpreter", "Storing one integer", "Running only tests"], "correctIndex": 0, "explanation": "Packages provide structure for related modules." },
+    { "prompt": "Why prefer `python -m pip` to a bare `pip` command?", "options": ["It uses pip associated with the selected Python", "It is a Python keyword", "It runs in every browser", "It writes code automatically"], "correctIndex": 0, "explanation": "The module is launched by the specified interpreter." },
+    { "prompt": "What does `python -m venv .venv` do?", "options": ["Creates an isolated project environment", "Installs every package", "Starts a web server", "Runs a Python test"], "correctIndex": 0, "explanation": "The command creates a virtual environment in .venv." },
+    { "prompt": "Which PowerShell command activates `.venv` on Windows?", "options": [".venv\\Scripts\\Activate.ps1", ".venv/bin/activate", "source .venv", "python -m activate"], "correctIndex": 0, "explanation": "The Windows PowerShell activation script is inside Scripts." },
+    { "prompt": "Can the Pyodide editor install into the learner's local Windows Python?", "options": ["No, browser execution is sandboxed", "Yes, through any import", "Yes, after printing", "Only with math"], "correctIndex": 0, "explanation": "The browser runtime cannot modify the host Python installation." },
+    { "prompt": "What is one reason to avoid a local file named `json.py`?", "options": ["It can shadow the standard-library json module", "Python forbids files with underscores", "It disables packages", "It changes the language"], "correctIndex": 0, "explanation": "Local module names can conflict with standard-library imports." }
+  ]
+}

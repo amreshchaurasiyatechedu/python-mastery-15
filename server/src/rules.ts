@@ -1,3 +1,5 @@
+import { EXAM_DAY, LEARNING_DAYS } from "@python-mastery/contracts";
+
 export const examComposition = [
   { category: "mcq", count: 20, pointsEach: 1 },
   { category: "variables", count: 10, pointsEach: 2 },
@@ -10,10 +12,10 @@ export function isDayUnlockedFromProgress(
   dayNumber: number,
   completionByDay: ReadonlyMap<number, number>,
 ) {
-  if (!Number.isInteger(dayNumber) || dayNumber < 1 || dayNumber > 15) return false;
+  if (!Number.isInteger(dayNumber) || dayNumber < 1 || dayNumber > EXAM_DAY) return false;
   if (dayNumber === 1) return true;
-  if (dayNumber === 15) {
-    return Array.from({ length: 14 }, (_, index) => index + 1)
+  if (dayNumber === EXAM_DAY) {
+    return Array.from({ length: LEARNING_DAYS }, (_, index) => index + 1)
       .every((day) => completionByDay.get(day) === 100);
   }
   return completionByDay.get(dayNumber - 1) === 100;

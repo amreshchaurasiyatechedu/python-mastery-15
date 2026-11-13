@@ -8,9 +8,14 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "tsx --test src/rules.test.ts src/curriculum.test.ts src/practice.test.ts src/assessment.test.ts src/examGrading.test.ts src/adminRoutes.test.ts",
+    "test": "tsx --test src/rules.test.ts src/curriculum.test.ts src/examBank.test.ts src/practice.test.ts src/assessment.test.ts src/examGrading.test.ts src/adminRoutes.test.ts src/gamification.test.ts src/judge0.test.ts src/cors.test.ts src/studentAnalytics.test.ts src/studentNotes.test.ts src/databaseHealth.test.ts src/completeCourse.test.ts",
     "test:e2e": "tsx --test src/platform.e2e.test.ts",
-    "seed:curriculum": "node scripts/seed-curriculum.mjs"
+    "preseed:curriculum": "npm run build --workspace @python-mastery/contracts",
+    "preseed:concepts": "npm run build --workspace @python-mastery/contracts",
+    "seed:curriculum": "node scripts/seed-curriculum.mjs",
+    "seed:concepts": "node scripts/seed-concepts.mjs",
+    "seed:exam-bank": "node scripts/seed-exam-bank.mjs",
+    "seed:complete-course": "node scripts/seed-complete-course.mjs"
   },
   "dependencies": {
     "@python-mastery/contracts": "*",

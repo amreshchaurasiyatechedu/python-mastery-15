@@ -1,21 +1,41 @@
 import { Router, type RequestHandler } from "express";
 import { z } from "zod";
+import { LEARNING_DAYS } from "@python-mastery/contracts";
 import { asyncRoute, currentUser, HttpError, requireUser } from "./http.js";
 import { getCompletionPercent } from "./progress.js";
 import { adminClient } from "./supabase.js";
+import { adminSessionResponse } from "./adminSession.js";
 import {
   codingProblemSchema,
+  conceptExampleSchema,
+  conceptQuizQuestionSchema,
+  conceptSchema,
   examQuestionSchema,
   isAdminRole,
   lessonSchema,
   questionSchema,
   quizSchema,
+  practiceProblemSchema,
+  practiceProblemUpdateSchema,
+  practiceTestCaseSchema,
   sectionSchema,
   testCaseSchema,
 } from "./adminValidation.js";
 
 export const adminRouter = Router();
 adminRouter.use(requireUser);
+
+adminRouter.get("/session", asyncRoute(async (req, res) => {
+  const user = currentUser(req);
+  const { data: profile, error } = await adminClient
+    .from("profiles")
+    .select("role")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (error) throw new HttpError(500, "Could not verify administrator access.");
+  const response = adminSessionResponse(profile?.role);
+  res.status(response.status).json(response.body);
+}));
 
 const requireAdmin: RequestHandler = async (req, _res, next) => {
   try {
@@ -40,6 +60,8 @@ function registerResource<T extends z.ZodType>(
   path: string,
   table: string,
   schema: T,
+  responseColumns = "*",
+  updateSchema: z.ZodType = schema,
 ) {
   const parsedId = (value: string) => {
     const result = uuid.safeParse(value);
@@ -48,14 +70,17 @@ function registerResource<T extends z.ZodType>(
   };
   adminRouter.post(path, asyncRoute(async (req, res) => {
     const value = schema.parse(req.body);
-    const { data, error } = await adminClient.from(table).insert(value).select("*").single();
+    const { data, error } = await adminClient.from(table).insert(value).select(responseColumns).single();
     if (error || !data) throw new HttpError(400, `Could not create this ${path.slice(1, -1)}.`);
     res.status(201).json({ item: data });
   }));
   adminRouter.put(`${path}/:id`, asyncRoute(async (req, res) => {
     const id = parsedId(z.string().parse(req.params.id));
-    const value = schema.parse(req.body);
-    const { data, error } = await adminClient.from(table).update(value).eq("id", id).select("*").maybeSingle();
+    const value = updateSchema.parse(req.body);
+    if (typeof value !== "object" || value === null || Array.isArray(value)) {
+      throw new HttpError(400, "The update body must be an object.");
+    }
+    const { data, error } = await adminClient.from(table).update(value).eq("id", id).select(responseColumns).maybeSingle();
     if (error) throw new HttpError(400, `Could not update this ${path.slice(1, -1)}.`);
     if (!data) throw new HttpError(404, "Content item not found.");
     res.json({ item: data });
@@ -69,10 +94,6 @@ function registerResource<T extends z.ZodType>(
   }));
 }
 
-adminRouter.get("/session", asyncRoute(async (req, res) => {
-  res.json({ isAdmin: true });
-}));
-
 adminRouter.get("/content", asyncRoute(async (_req, res) => {
   const [
     { data: days, error: daysError },
@@ -83,6 +104,11 @@ adminRouter.get("/content", asyncRoute(async (_req, res) => {
     { data: examQuestions, error: examQuestionsError },
     { data: codingProblems, error: problemsError },
     { data: testCases, error: testCasesError },
+    { data: concepts, error: conceptsError },
+    { data: conceptExamples, error: conceptExamplesError },
+    { data: conceptQuizQuestions, error: conceptQuizError },
+    { data: practiceProblems, error: practiceProblemsError },
+    { data: practiceTestCases, error: practiceTestsError },
   ] = await Promise.all([
     adminClient.from("days").select("day_number,title").order("day_number"),
     adminClient.from("lessons").select("*").order("day_number").order("position"),
@@ -92,11 +118,32 @@ adminRouter.get("/content", asyncRoute(async (_req, res) => {
     adminClient.from("exam_questions").select("*").order("category"),
     adminClient.from("coding_problems").select("*").order("day_number").order("position"),
     adminClient.from("test_cases").select("*").order("position"),
+    adminClient.from("concepts").select("*").order("track").order("day_number").order("position"),
+    adminClient.from("concept_examples").select("*").order("concept_id").order("position"),
+    adminClient.from("concept_quiz_questions").select("*").order("concept_id").order("position"),
+    adminClient.from("practice_problems")
+      .select("id,slug,concept_id,track,day_number,title,statement,input_format,output_format,constraints,difficulty,starter_code,hint_ladder,published,position,created_at")
+      .order("track").order("day_number").order("position"),
+    adminClient.from("practice_test_cases").select("*").order("problem_id").order("position"),
   ]);
-  if (daysError || lessonsError || sectionsError || quizzesError || questionsError || examQuestionsError || problemsError || testCasesError) {
+  if (daysError || lessonsError || sectionsError || quizzesError || questionsError || examQuestionsError || problemsError || testCasesError
+    || conceptsError || conceptExamplesError || conceptQuizError || practiceProblemsError || practiceTestsError) {
     throw new HttpError(500, "Could not load course administration data.");
   }
-  res.json({ days, lessons, sections, quizzes, questions, examQuestions, codingProblems, testCases });
+  res.json({
+    days, lessons, sections, quizzes, questions, examQuestions, codingProblems, testCases,
+    concepts, conceptExamples, conceptQuizQuestions, practiceProblems, practiceTestCases,
+  });
+}));
+
+adminRouter.get("/analytics", asyncRoute(async (req, res) => {
+  const user = currentUser(req);
+  const { data, error } = await adminClient.rpc("get_admin_learning_analytics", {
+    requested_actor: user.id,
+  });
+  if (error?.code === "42501") throw new HttpError(403, "Administrator access is required.");
+  if (error) throw new HttpError(500, "Could not load learning analytics.");
+  res.json(data);
 }));
 
 registerResource("/lessons", "lessons", lessonSchema);
@@ -106,6 +153,17 @@ registerResource("/questions", "questions", questionSchema);
 registerResource("/exam-questions", "exam_questions", examQuestionSchema);
 registerResource("/coding-problems", "coding_problems", codingProblemSchema);
 registerResource("/test-cases", "test_cases", testCaseSchema);
+registerResource("/concepts", "concepts", conceptSchema);
+registerResource("/concept-examples", "concept_examples", conceptExampleSchema);
+registerResource("/concept-quiz-questions", "concept_quiz_questions", conceptQuizQuestionSchema);
+registerResource(
+  "/practice-problems",
+  "practice_problems",
+  practiceProblemSchema,
+  "id,slug,concept_id,track,day_number,title,statement,input_format,output_format,constraints,difficulty,starter_code,hint_ladder,published,position,created_at",
+  practiceProblemUpdateSchema,
+);
+registerResource("/practice-test-cases", "practice_test_cases", practiceTestCaseSchema);
 
 adminRouter.get("/students", asyncRoute(async (req, res) => {
   const page = z.coerce.number().int().min(1).max(1000).default(1).parse(req.query.page);
@@ -134,7 +192,7 @@ adminRouter.get("/students", asyncRoute(async (req, res) => {
   const examById = new Map((exams ?? []).map((exam) => [exam.user_id, exam]));
   const progressById = new Map<string, number[]>();
   for (const row of progress ?? []) {
-    const values = progressById.get(row.user_id) ?? Array.from({ length: 14 }, () => 0);
+    const values = progressById.get(row.user_id) ?? Array.from({ length: LEARNING_DAYS }, () => 0);
     values[row.day_number - 1] = row.completion_percent;
     progressById.set(row.user_id, values);
   }
@@ -142,7 +200,7 @@ adminRouter.get("/students", asyncRoute(async (req, res) => {
     page,
     nextPage: userPage.nextPage,
     students: users.map((user) => {
-      const percentages = progressById.get(user.id) ?? Array.from({ length: 14 }, () => 0);
+      const percentages = progressById.get(user.id) ?? Array.from({ length: LEARNING_DAYS }, () => 0);
       const exam = examById.get(user.id);
       return {
         id: user.id,
@@ -150,7 +208,7 @@ adminRouter.get("/students", asyncRoute(async (req, res) => {
         displayName: profileById.get(user.id)?.display_name ?? user.user_metadata?.full_name ?? "",
         role: profileById.get(user.id)?.role ?? "student",
         completedDays: percentages.filter((value) => value === 100).length,
-        courseProgressPercent: Math.floor(percentages.reduce((sum, value) => sum + value, 0) / 14),
+        courseProgressPercent: Math.floor(percentages.reduce((sum, value) => sum + value, 0) / LEARNING_DAYS),
         examStatus: exam?.state ?? "not_started",
         examScore: exam?.score ?? null,
         examPassed: exam?.passed ?? null,
@@ -184,7 +242,7 @@ adminRouter.get("/students/:userId/progress", asyncRoute(async (req, res) => {
   if (streakError || learningError || quizzesError || codingError || examError) {
     throw new HttpError(500, "Could not load this student's progress.");
   }
-  const dayProgress = await Promise.all(Array.from({ length: 14 }, async (_, index) => ({
+  const dayProgress = await Promise.all(Array.from({ length: LEARNING_DAYS }, async (_, index) => ({
     dayNumber: index + 1,
     completionPercent: await getCompletionPercent(userId, index + 1),
   })));
@@ -207,7 +265,7 @@ adminRouter.get("/students/:userId/progress", asyncRoute(async (req, res) => {
 adminRouter.post("/students/:userId/reset", asyncRoute(async (req, res) => {
   const actor = currentUser(req);
   const userId = uuid.parse(z.string().parse(req.params.userId));
-  const { data, error } = await adminClient.rpc("admin_reset_student_progress", {
+  const { error } = await adminClient.rpc("admin_reset_student_progress", {
     requested_actor: actor.id,
     requested_user: userId,
   });
@@ -217,6 +275,11 @@ adminRouter.post("/students/:userId/reset", asyncRoute(async (req, res) => {
     if (error.code === "P0002") throw new HttpError(404, "Student account not found.");
     throw new HttpError(500, "Could not reset student progress.");
   }
+  const { error: conceptProgressError } = await adminClient
+    .from("user_concept_progress")
+    .delete()
+    .eq("user_id", userId);
+  if (conceptProgressError) throw new HttpError(500, "Student progress was reset, but concept practice progress could not be cleared.");
   res.json({ reset: true, scope: "learning_practice_and_exam_including_certificates" });
 }));
 

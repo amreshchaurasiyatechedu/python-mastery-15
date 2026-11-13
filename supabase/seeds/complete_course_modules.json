@@ -1,0 +1,16 @@
+[
+  { "slug": "python-fundamentals", "title": "M1 · Python Fundamentals", "summary": "Start writing, reading, and running Python.", "position": 1, "published": false },
+  { "slug": "operators", "title": "M2 · Operators", "summary": "Calculate, compare, and combine values.", "position": 2, "published": false },
+  { "slug": "conditionals", "title": "M3 · Conditionals", "summary": "Choose a path based on data and rules.", "position": 3, "published": false },
+  { "slug": "loops", "title": "M4 · Loops", "summary": "Repeat work with for and while loops.", "position": 4, "published": false },
+  { "slug": "data-structures", "title": "M5 · Data Structures", "summary": "Work with strings, lists, tuples, sets, and dictionaries.", "position": 5, "published": false },
+  { "slug": "functions", "title": "M6 · Functions", "summary": "Package behavior into reusable functions.", "position": 6, "published": false },
+  { "slug": "modules-and-packages", "title": "M7 · Modules and Packages", "summary": "Organize Python code into reusable files, use the standard library, and manage third-party dependencies safely.", "position": 7, "published": true },
+  { "slug": "file-handling", "title": "M8 · File Handling", "summary": "Read and write text, CSV, and JSON data safely.", "position": 8, "published": false },
+  { "slug": "exception-handling", "title": "M9 · Exception Handling", "summary": "Handle expected failures and report invalid conditions.", "position": 9, "published": false },
+  { "slug": "object-oriented-programming", "title": "M10 · Object-Oriented Programming", "summary": "Model data and behavior with classes and objects.", "position": 10, "published": false },
+  { "slug": "advanced-python", "title": "M11 · Advanced Python", "summary": "Explore iteration, decorators, data models, and concurrency.", "position": 11, "published": false },
+  { "slug": "database-connectivity", "title": "M12 · Database Connectivity", "summary": "Learn database concepts and Python data access.", "position": 12, "published": false },
+  { "slug": "libraries-and-frameworks", "title": "M13 · Libraries and Frameworks", "summary": "Explore data libraries and Python web frameworks.", "position": 13, "published": false },
+  { "slug": "projects", "title": "M14 · Projects", "summary": "Build complete programs by combining course concepts.", "position": 14, "published": false }
+]

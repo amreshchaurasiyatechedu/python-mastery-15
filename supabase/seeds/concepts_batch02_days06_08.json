@@ -1,0 +1,857 @@
+{
+  "concepts": [
+    {
+      "slug": "lists-and-methods",
+      "dayNumber": 6,
+      "title": "Lists and common methods",
+      "difficulty": "Beginner",
+      "category": "Data structures",
+      "explanation": "A list stores an ordered, changeable sequence. append adds an item, pop removes and returns an item, and sort changes the list into order.",
+      "realWorldAnalogy": "A list is a changeable queue of tasks: you can add a task, remove one, or sort the queue.",
+      "syntax": "items = [3, 1]\nitems.append(2)\nitems.sort()\nlast = items.pop()\nprint(items)",
+      "syntaxNotes": [
+        { "part": "[...]", "explanation": "Creates a list." },
+        { "part": "append(value)", "explanation": "Adds one item at the end." },
+        { "part": "sort()", "explanation": "Sorts the list in place." },
+        { "part": "pop()", "explanation": "Removes and returns the last item by default." }
+      ],
+      "exampleCode": "scores = [7, 3]\nscores.append(5)\nscores.sort()\nprint(scores)",
+      "expectedOutput": "[3, 5, 7]",
+      "mistakes": [
+        { "wrong": "items = items.append(value)", "correct": "items.append(value)", "explanation": "append changes the list and returns None." },
+        { "wrong": "Assuming sort() returns a new sorted list.", "correct": "Call items.sort() to change it, or use sorted(items).", "explanation": "sort is an in-place list method." }
+      ],
+      "practiceSlugs": ["d6-list-append", "d6-list-pop", "d6-list-sort-extremes"],
+      "mcqs": [
+        { "prompt": "Which method adds one item at the end?", "options": ["append", "pop", "clear", "index"], "correctIndex": 0, "explanation": "append(value) adds value at the end." },
+        { "prompt": "What does pop() return?", "options": ["The removed item", "The list length", "None always", "A sorted copy"], "correctIndex": 0, "explanation": "pop removes and returns an item." },
+        { "prompt": "What does list.sort() do?", "options": ["Sorts the list in place", "Returns a tuple", "Adds a value", "Removes duplicates"], "correctIndex": 0, "explanation": "sort rearranges the existing list." },
+        { "prompt": "Which literal creates an empty list?", "options": ["[]", "()", "{}", "set()"], "correctIndex": 0, "explanation": "Square brackets create a list." }
+      ]
+    },
+    {
+      "slug": "list-slicing",
+      "dayNumber": 6,
+      "title": "List slicing",
+      "difficulty": "Beginner",
+      "category": "Data structures",
+      "explanation": "A slice selects a range from a sequence. The start is included and the stop is excluded; omitting either uses the beginning or end.",
+      "realWorldAnalogy": "Slicing a list is like selecting a row of seats from the first seat number up to, but not including, the stop number.",
+      "syntax": "values = [10, 20, 30, 40]\nprint(values[1:3])\nprint(values[::-1])",
+      "syntaxNotes": [
+        { "part": "sequence[start:stop]", "explanation": "Selects start through the item before stop." },
+        { "part": "sequence[:stop]", "explanation": "Starts from the beginning." },
+        { "part": "sequence[::-1]", "explanation": "Selects the sequence in reverse order." }
+      ],
+      "exampleCode": "values = [10, 20, 30, 40]\nprint(values[1:3])",
+      "expectedOutput": "[20, 30]",
+      "mistakes": [
+        { "wrong": "Expecting values[1:3] to include index 3.", "correct": "Remember the stop index is excluded.", "explanation": "Python slices use an exclusive stop." },
+        { "wrong": "Using a slice index beyond the list and expecting an error.", "correct": "Use a valid range; an overlong stop is safely clipped.", "explanation": "Slices do not raise IndexError for an oversized stop." }
+      ],
+      "practiceSlugs": ["d6-slice-first-three", "d6-slice-middle", "d6-slice-rotate"],
+      "mcqs": [
+        { "prompt": "Is the stop index included in a slice?", "options": ["No", "Yes", "Only for strings", "Only when negative"], "correctIndex": 0, "explanation": "The slice stop is exclusive." },
+        { "prompt": "What does values[:2] select?", "options": ["From the start up to index 2", "Only index 2", "From index 2 to the end", "The last two items"], "correctIndex": 0, "explanation": "An omitted start begins at the sequence start." },
+        { "prompt": "What does values[::-1] do?", "options": ["Reverses the selected order", "Sorts values", "Deletes values", "Duplicates each item"], "correctIndex": 0, "explanation": "A step of -1 traverses backward." },
+        { "prompt": "What is the result of [4, 5, 6][1:3]?", "options": ["[5, 6]", "[4, 5, 6]", "[5, 6, 7]", "[4, 5]"], "correctIndex": 0, "explanation": "Indices 1 and 2 are included; 3 is excluded." }
+      ]
+    },
+    {
+      "slug": "nested-lists-matrices",
+      "dayNumber": 6,
+      "title": "Nested lists and matrices",
+      "difficulty": "Intermediate",
+      "category": "Data structures",
+      "explanation": "A nested list contains other lists. A rectangular nested list can represent a matrix; use two indices to select a row and column.",
+      "realWorldAnalogy": "A matrix is a spreadsheet: the first index chooses a row and the second chooses a column.",
+      "syntax": "grid = [[1, 2], [3, 4]]\nprint(grid[1][0])\nfor row in grid:\n    print(sum(row))",
+      "syntaxNotes": [
+        { "part": "[[...], [...]]", "explanation": "Stores rows as lists inside an outer list." },
+        { "part": "grid[row][column]", "explanation": "Selects one cell by two indices." },
+        { "part": "for row in grid", "explanation": "Visits each row." }
+      ],
+      "exampleCode": "grid = [[1, 2], [3, 4]]\nprint(grid[1][0])\nprint(sum(grid[0]))",
+      "expectedOutput": "3\n3",
+      "mistakes": [
+        { "wrong": "grid[row, column]", "correct": "grid[row][column]", "explanation": "Nested lists use one index operation for each level." },
+        { "wrong": "Assuming every row has the same length without checking.", "correct": "Use rectangular input or validate each row.", "explanation": "Ragged nested lists are allowed but are not rectangular matrices." }
+      ],
+      "practiceSlugs": ["d6-matrix-diagonal", "d6-matrix-transpose", "d6-matrix-row-sums"],
+      "mcqs": [
+        { "prompt": "How do you access row 1, column 0?", "options": ["grid[1][0]", "grid[1, 0]", "grid(1)(0)", "grid{1}{0}"], "correctIndex": 0, "explanation": "Index the outer row, then the inner column." },
+        { "prompt": "What does a nested list contain?", "options": ["Lists inside a list", "Only strings", "Only unique items", "A dictionary key"], "correctIndex": 0, "explanation": "Its items may themselves be lists." },
+        { "prompt": "What does the outer loop commonly visit in a matrix?", "options": ["Rows", "Only diagonal cells", "Column names", "Dictionary keys"], "correctIndex": 0, "explanation": "Iterating the outer list yields each row." },
+        { "prompt": "What is grid[0] for [[1, 2], [3, 4]]?", "options": ["[1, 2]", "1", "[3, 4]", "4"], "correctIndex": 0, "explanation": "Index zero selects the first row list." }
+      ]
+    },
+    {
+      "slug": "tuples",
+      "dayNumber": 7,
+      "title": "Tuples and unpacking",
+      "difficulty": "Beginner",
+      "category": "Data structures",
+      "explanation": "A tuple is an ordered sequence that cannot be changed after creation. Tuple unpacking assigns its items to several names in one statement.",
+      "realWorldAnalogy": "A tuple is a sealed record: its fields stay in order and are not edited in place.",
+      "syntax": "point = (4, 7)\nx, y = point\nprint(x, y)",
+      "syntaxNotes": [
+        { "part": "(item, ...)", "explanation": "Creates a tuple of ordered items." },
+        { "part": "x, y = point", "explanation": "Unpacks matching items into names." },
+        { "part": "(value,)", "explanation": "The comma makes a one-item tuple." }
+      ],
+      "exampleCode": "point = (4, 7)\nx, y = point\nprint(x + y)",
+      "expectedOutput": "11",
+      "mistakes": [
+        { "wrong": "single = (5)", "correct": "single = (5,)", "explanation": "A comma is needed for a one-item tuple." },
+        { "wrong": "Trying to assign tuple[0] = value.", "correct": "Create a new tuple with the desired values.", "explanation": "Tuples are immutable." }
+      ],
+      "practiceSlugs": ["d7-tuple-pair", "d7-tuple-swap", "d7-tuple-coordinate"],
+      "mcqs": [
+        { "prompt": "Can a tuple item be reassigned?", "options": ["No", "Yes, with append", "Only the first", "Only strings"], "correctIndex": 0, "explanation": "Tuples are immutable." },
+        { "prompt": "Which is a one-item tuple?", "options": ["(5,)", "(5)", "[5]", "{5}"], "correctIndex": 0, "explanation": "The trailing comma marks a one-item tuple." },
+        { "prompt": "What does x, y = (2, 8) do?", "options": ["Unpacks values into x and y", "Creates a set", "Sorts a tuple", "Raises an error always"], "correctIndex": 0, "explanation": "Unpacking assigns corresponding items." },
+        { "prompt": "Which property describes tuple order?", "options": ["Items keep their positions", "Items are always sorted", "Items are unique", "Items are key-value pairs"], "correctIndex": 0, "explanation": "Tuples preserve item order." }
+      ]
+    },
+    {
+      "slug": "sets",
+      "dayNumber": 7,
+      "title": "Sets and set operations",
+      "difficulty": "Beginner",
+      "category": "Data structures",
+      "explanation": "A set stores unique hashable items without positional indexing. Sets support union, intersection, and difference operations.",
+      "realWorldAnalogy": "A set is a guest list where adding the same person twice still leaves one entry.",
+      "syntax": "left = {1, 2, 2}\nright = {2, 3}\nprint(left | right)\nprint(left & right)",
+      "syntaxNotes": [
+        { "part": "{...}", "explanation": "Creates a set with unique elements." },
+        { "part": "|", "explanation": "Returns the union of two sets." },
+        { "part": "&", "explanation": "Returns the intersection." }
+      ],
+      "exampleCode": "left = {1, 2, 2}\nright = {2, 3}\nprint(len(left | right))\nprint(len(left & right))",
+      "expectedOutput": "3\n1",
+      "mistakes": [
+        { "wrong": "empty = {}", "correct": "empty = set()", "explanation": "{} creates an empty dictionary." },
+        { "wrong": "Assuming a set preserves insertion order for output.", "correct": "Sort values when deterministic order is required.", "explanation": "Sets are not an indexed sequence." }
+      ],
+      "practiceSlugs": ["d7-set-unique-count", "d7-set-intersection", "d7-set-symmetric"],
+      "mcqs": [
+        { "prompt": "What happens when a set receives a duplicate value?", "options": ["Only one copy remains", "It adds a second copy", "It becomes a list", "It raises an error"], "correctIndex": 0, "explanation": "Sets contain unique values." },
+        { "prompt": "Which operator computes union?", "options": ["|", "&", "-", "/"], "correctIndex": 0, "explanation": "The | operator combines members from both sets." },
+        { "prompt": "Which operator computes intersection?", "options": ["&", "|", "+", "*"], "correctIndex": 0, "explanation": "The & operator keeps common members." },
+        { "prompt": "How do you make an empty set?", "options": ["set()", "{}", "[]", "()"], "correctIndex": 0, "explanation": "{} is an empty dictionary, so use set()." }
+      ]
+    },
+    {
+      "slug": "dictionaries",
+      "dayNumber": 7,
+      "title": "Dictionaries",
+      "difficulty": "Beginner",
+      "category": "Data structures",
+      "explanation": "A dictionary maps unique keys to values. Use a key to retrieve or update its value, and use get when a key may be absent.",
+      "realWorldAnalogy": "A dictionary is like a phone book: look up a name (key) to find its number (value).",
+      "syntax": "scores = {\"Mina\": 8}\nscores[\"Ravi\"] = 9\nprint(scores.get(\"Asha\", 0))",
+      "syntaxNotes": [
+        { "part": "{key: value}", "explanation": "Creates a key-value mapping." },
+        { "part": "data[key]", "explanation": "Reads or assigns the value for a key." },
+        { "part": "data.get(key, default)", "explanation": "Reads a value or returns a fallback." }
+      ],
+      "exampleCode": "prices = {\"tea\": 5, \"coffee\": 8}\nprices[\"tea\"] += 1\nprint(prices[\"tea\"])\nprint(prices.get(\"water\", 0))",
+      "expectedOutput": "6\n0",
+      "mistakes": [
+        { "wrong": "Using data[missing_key] when it may not exist.", "correct": "Use data.get(missing_key, default).", "explanation": "Indexing a missing key raises KeyError." },
+        { "wrong": "Using a mutable list as a dictionary key.", "correct": "Use an immutable, hashable key such as a string or tuple.", "explanation": "Dictionary keys must be hashable." }
+      ],
+      "practiceSlugs": ["d7-dict-lookup", "d7-dict-frequency", "d7-dict-inventory"],
+      "mcqs": [
+        { "prompt": "What does a dictionary store?", "options": ["Key-value pairs", "Only ordered numbers", "Unique values only", "A function body"], "correctIndex": 0, "explanation": "Each dictionary entry maps a key to a value." },
+        { "prompt": "What does data.get(\"x\", 0) return when x is absent?", "options": ["0", "KeyError", "None always", "\"x\""], "correctIndex": 0, "explanation": "The second argument is the missing-key default." },
+        { "prompt": "How do you update key k?", "options": ["data[k] = value", "data(k) = value", "data.append(k)", "data.add(k)"], "correctIndex": 0, "explanation": "Dictionary assignment uses square brackets." },
+        { "prompt": "Which can be a dictionary key?", "options": ["A string", "A list", "A set", "A dictionary"], "correctIndex": 0, "explanation": "Strings are immutable and hashable." }
+      ]
+    },
+    {
+      "slug": "comprehensions",
+      "dayNumber": 8,
+      "title": "List, set, and dictionary comprehensions",
+      "difficulty": "Intermediate",
+      "category": "Data structures",
+      "explanation": "A comprehension builds a collection from an iterable in a compact expression. It can transform each item and optionally filter items with a condition.",
+      "realWorldAnalogy": "A comprehension is an assembly line: inspect each input, optionally reject it, then create the finished item.",
+      "syntax": "squares = [n * n for n in values]\nevens = {n for n in values if n % 2 == 0}\nlookup = {n: n * n for n in values}",
+      "syntaxNotes": [
+        { "part": "expression for item in iterable", "explanation": "Transforms each item." },
+        { "part": "if condition", "explanation": "Filters which items are included." },
+        { "part": "{key: value ...}", "explanation": "Builds a dictionary comprehension." }
+      ],
+      "exampleCode": "values = [1, 2, 3, 4]\nsquares = [n * n for n in values if n % 2 == 0]\nprint(squares)",
+      "expectedOutput": "[4, 16]",
+      "mistakes": [
+        { "wrong": "[n for n in values if n * n]", "correct": "[n * n for n in values]", "explanation": "Place the output expression before the for clause." },
+        { "wrong": "Using a comprehension for many side effects.", "correct": "Use a regular loop for complex multi-step work.", "explanation": "Comprehensions are clearest for direct collection construction." }
+      ],
+      "practiceSlugs": ["d8-comp-squares", "d8-comp-even-cubes", "d8-comp-word-lengths"],
+      "mcqs": [
+        { "prompt": "Where is the output expression in a list comprehension?", "options": ["Before for", "After the closing bracket", "Before the list name", "Inside input()"], "correctIndex": 0, "explanation": "The expression appears first, followed by the iteration clauses." },
+        { "prompt": "What does an if clause do in a comprehension?", "options": ["Filters items", "Sorts items", "Changes the input type", "Creates a function"], "correctIndex": 0, "explanation": "Only items meeting the condition are included." },
+        { "prompt": "Which delimiters create a set comprehension?", "options": ["{expression for item in data}", "[expression]", "(expression)", "dict(expression)"], "correctIndex": 0, "explanation": "Braces without key-value pairs create a set comprehension." },
+        { "prompt": "Which comprehension creates a mapping?", "options": ["{x: x*x for x in values}", "[x*x]", "(x for x)", "{x for x}"], "correctIndex": 0, "explanation": "A key:value expression creates a dictionary comprehension." }
+      ]
+    },
+    {
+      "slug": "sorting-and-iteration-tools",
+      "dayNumber": 8,
+      "title": "Sorting, zip, enumerate, map, and filter",
+      "difficulty": "Intermediate",
+      "category": "Data structures",
+      "explanation": "sorted can order items using a key function. enumerate pairs values with indexes, zip pairs sequences, map transforms items, and filter keeps items that pass a test.",
+      "realWorldAnalogy": "These tools organize a workflow: label each item, pair matching records, transform values, filter unwanted rows, and sort by a chosen field.",
+      "syntax": "names = [\"Bo\", \"Asha\"]\nfor index, name in enumerate(names, start=1):\n    print(index, name)\nprint(sorted(names, key=len))",
+      "syntaxNotes": [
+        { "part": "sorted(items, key=...)", "explanation": "Returns a new ordered list using a sort key." },
+        { "part": "enumerate(items)", "explanation": "Yields index-value pairs." },
+        { "part": "zip(a, b)", "explanation": "Yields pairs from matching positions." },
+        { "part": "map/filter", "explanation": "Transform or select iterable items." }
+      ],
+      "exampleCode": "names = [\"Bo\", \"Asha\", \"Li\"]\nprint(sorted(names, key=len))\nprint(list(enumerate(names, start=1)))",
+      "expectedOutput": "['Bo', 'Li', 'Asha']\n[(1, 'Bo'), (2, 'Asha'), (3, 'Li')]",
+      "mistakes": [
+        { "wrong": "Assuming map() or filter() immediately returns a list.", "correct": "Wrap the result with list() when a list is needed.", "explanation": "In Python 3 they return iterators." },
+        { "wrong": "Using sorted(items, key=len())", "correct": "Use sorted(items, key=len).", "explanation": "Pass the function, not its result." }
+      ],
+      "practiceSlugs": ["d8-tools-sort-length", "d8-tools-zip-total", "d8-tools-filter-map"],
+      "mcqs": [
+        { "prompt": "What does enumerate provide?", "options": ["Index and value", "Only sorted values", "Key and default", "A random order"], "correctIndex": 0, "explanation": "It yields pairs containing an index and item." },
+        { "prompt": "What does zip pair?", "options": ["Items at matching positions", "Only equal values", "Every possible pair", "Keys with types"], "correctIndex": 0, "explanation": "zip combines iterables position by position." },
+        { "prompt": "What does key=len do in sorted?", "options": ["Sorts by item length", "Returns the length only", "Removes strings", "Reverses the list"], "correctIndex": 0, "explanation": "The key function determines each item's comparison value." },
+        { "prompt": "What does filter keep?", "options": ["Items whose predicate is true", "Only the first item", "Every transformed item", "Sorted keys"], "correctIndex": 0, "explanation": "filter selects items for which its function returns true." }
+      ]
+    },
+    {
+      "slug": "strings-methods-slicing-formatting",
+      "dayNumber": 8,
+      "title": "String methods, slicing, formatting, and raw strings",
+      "difficulty": "Beginner",
+      "category": "Strings",
+      "explanation": "Strings are immutable sequences of characters. Methods such as strip, lower, and replace return new strings; slicing selects a portion, and escape sequences represent special characters. Prefixing a string with r makes backslashes literal, which is useful for regular expressions and Windows paths.",
+      "realWorldAnalogy": "A string is a printed label: methods produce a revised label rather than changing the original ink.",
+      "syntax": "text = input().strip()\nclean = text.replace(\" \", \"_\")\nprint(f\"{clean!r}\")\nprint(\"line1\\nline2\")\n# Raw strings keep backslashes literal\npath = r\"C:\\new\\notes.txt\"",
+      "syntaxNotes": [
+        { "part": "text[start:stop]", "explanation": "Selects characters with an exclusive stop." },
+        { "part": "strip/lower/replace", "explanation": "Return transformed string values." },
+        { "part": "\\n and \\t", "explanation": "Represent newline and tab characters." },
+        { "part": "f\"...{value}...\"", "explanation": "Formats expressions into text." },
+        { "part": "r\"...\"", "explanation": "Creates a raw string where backslashes are not treated as escape starts." }
+      ],
+      "exampleCode": "path = r\"C:\\new\\notes.txt\"\nprint(path)\nprint(path.endswith(\".txt\"))",
+      "expectedOutput": "C:\\new\\notes.txt\nTrue",
+      "mistakes": [
+        { "wrong": "text.lower() expecting text itself to change.", "correct": "Save the returned value: text = text.lower().", "explanation": "Strings are immutable." },
+        { "wrong": "Expecting text[1:4] to include index 4.", "correct": "Remember the slice stop is excluded.", "explanation": "String slicing follows the same exclusive-stop rule." },
+        { "wrong": "Writing a newline as an unescaped line break inside ordinary quotes.", "correct": "Use \\n inside the string.", "explanation": "\\n represents a newline character." }
+      ],
+      "practiceSlugs": ["d8-string-clean", "d8-string-slice", "d8-string-report"],
+      "mcqs": [
+        { "prompt": "Do string methods mutate the original string?", "options": ["No, they return a new string", "Yes, always", "Only strip does", "Only in a loop"], "correctIndex": 0, "explanation": "Strings are immutable." },
+        { "prompt": "What does strip() remove by default?", "options": ["Whitespace at both ends", "All spaces everywhere", "Digits", "Punctuation"], "correctIndex": 0, "explanation": "strip removes leading and trailing whitespace." },
+        { "prompt": "What does \\n represent?", "options": ["A newline", "A tab", "A quote", "A backslash only"], "correctIndex": 0, "explanation": "\\n is the newline escape sequence." },
+        { "prompt": "What does the r prefix do in r\"C:\\new\\file\"?", "options": ["Keeps backslashes literal", "Reverses the string", "Removes spaces", "Converts to bytes"], "correctIndex": 0, "explanation": "Raw strings do not interpret backslashes as escape starts." }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "slug": "d6-list-append",
+      "conceptSlug": "lists-and-methods",
+      "dayNumber": 6,
+      "title": "Append a value",
+      "statement": "Read a space-separated list of integers and one integer to append. Print the updated list as space-separated values.",
+      "inputFormat": "Line 1: zero or more integers. Line 2: integer to append.",
+      "outputFormat": "Space-separated integers after appending.",
+      "constraints": "At least one initial integer; values are between -10000 and 10000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Split the first line and convert its parts.", "Bigger hint: Use list.append for the new value.", "Near-solution: Print the list with print(*values)."],
+      "referenceSolution": "values = list(map(int, input().split()))\nvalues.append(int(input()))\nprint(*values)",
+      "testCases": [
+        { "stdin": "1 2\n3", "expectedOutput": "1 2 3", "visible": true },
+        { "stdin": "5\n0", "expectedOutput": "5 0", "visible": true },
+        { "stdin": "-1 4\n2", "expectedOutput": "-1 4 2", "visible": true },
+        { "stdin": "9 8\n7", "expectedOutput": "9 8 7", "visible": false },
+        { "stdin": "0\n0", "expectedOutput": "0 0", "visible": false },
+        { "stdin": "2 4 6\n8", "expectedOutput": "2 4 6 8", "visible": false }
+      ]
+    },
+    {
+      "slug": "d6-list-pop",
+      "conceptSlug": "lists-and-methods",
+      "dayNumber": 6,
+      "title": "Remove the last item",
+      "statement": "Read a non-empty list of integers. Remove the last item with pop() and print the removed value followed by the remaining list.",
+      "inputFormat": "One line of at least two space-separated integers.",
+      "outputFormat": "First line: removed value. Second line: remaining values separated by spaces.",
+      "constraints": "2 to 100 integers, each between -10000 and 10000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Convert the input pieces into a list.", "Bigger hint: Save the result returned by values.pop().", "Near-solution: Print removed, then print(*values)."],
+      "referenceSolution": "values = list(map(int, input().split()))\nremoved = values.pop()\nprint(removed)\nprint(*values)",
+      "testCases": [
+        { "stdin": "1 2 3", "expectedOutput": "3\n1 2", "visible": true },
+        { "stdin": "8 -4", "expectedOutput": "-4\n8", "visible": true },
+        { "stdin": "5 5 5", "expectedOutput": "5\n5 5", "visible": true },
+        { "stdin": "0 1", "expectedOutput": "1\n0", "visible": false },
+        { "stdin": "-2 0 2", "expectedOutput": "2\n-2 0", "visible": false },
+        { "stdin": "9 8 7 6", "expectedOutput": "6\n9 8 7", "visible": false }
+      ]
+    },
+    {
+      "slug": "d6-list-sort-extremes",
+      "conceptSlug": "lists-and-methods",
+      "dayNumber": 6,
+      "title": "Sort and report extremes",
+      "statement": "Read integers, sort the list in place, then print the smallest and largest values on separate lines.",
+      "inputFormat": "One line with at least one space-separated integer.",
+      "outputFormat": "Smallest value, then largest value.",
+      "constraints": "1 to 1000 integers, each between -100000 and 100000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Convert the line into a list of integers.", "Bigger hint: Call values.sort() before reading the ends.", "Near-solution: Print values[0] and values[-1]."],
+      "referenceSolution": "values = list(map(int, input().split()))\nvalues.sort()\nprint(values[0])\nprint(values[-1])",
+      "testCases": [
+        { "stdin": "3 1 2", "expectedOutput": "1\n3", "visible": true },
+        { "stdin": "-5 0 8", "expectedOutput": "-5\n8", "visible": true },
+        { "stdin": "4", "expectedOutput": "4\n4", "visible": true },
+        { "stdin": "9 9 2", "expectedOutput": "2\n9", "visible": false },
+        { "stdin": "-8 -1 -4", "expectedOutput": "-8\n-1", "visible": false },
+        { "stdin": "0 5 3 1", "expectedOutput": "0\n5", "visible": false }
+      ]
+    },
+    {
+      "slug": "d6-slice-first-three",
+      "conceptSlug": "list-slicing",
+      "dayNumber": 6,
+      "title": "Take the first three values",
+      "statement": "Read a space-separated list and print its first three values using a slice. If fewer than three values exist, print all of them.",
+      "inputFormat": "One line with at least one integer.",
+      "outputFormat": "Up to three space-separated integers.",
+      "constraints": "1 to 100 integers.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Convert the input into a list.", "Bigger hint: The start may be omitted and the stop should be 3.", "Near-solution: Print values[:3] with unpacking."],
+      "referenceSolution": "values = list(map(int, input().split()))\nprint(*values[:3])",
+      "testCases": [
+        { "stdin": "1 2 3 4", "expectedOutput": "1 2 3", "visible": true },
+        { "stdin": "8 9", "expectedOutput": "8 9", "visible": true },
+        { "stdin": "5", "expectedOutput": "5", "visible": true },
+        { "stdin": "0 1 2 3", "expectedOutput": "0 1 2", "visible": false },
+        { "stdin": "-1 -2 -3 -4", "expectedOutput": "-1 -2 -3", "visible": false },
+        { "stdin": "7 6 5", "expectedOutput": "7 6 5", "visible": false }
+      ]
+    },
+    {
+      "slug": "d6-slice-middle",
+      "conceptSlug": "list-slicing",
+      "dayNumber": 6,
+      "title": "Select a slice",
+      "statement": "Read a list, a start index, and a stop index. Print the selected slice with the stop excluded.",
+      "inputFormat": "Line 1: space-separated integers. Line 2: start index. Line 3: stop index.",
+      "outputFormat": "Selected values separated by spaces; print an empty line if the slice is empty.",
+      "constraints": "1 to 100 values; 0 <= start <= stop <= list length.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Convert the first input line to a list.", "Bigger hint: Use values[start:stop].", "Near-solution: Unpack the selected slice in print()."],
+      "referenceSolution": "values = list(map(int, input().split()))\nstart = int(input())\nstop = int(input())\nprint(*values[start:stop])",
+      "testCases": [
+        { "stdin": "10 20 30 40\n1\n3", "expectedOutput": "20 30", "visible": true },
+        { "stdin": "1 2 3\n0\n2", "expectedOutput": "1 2", "visible": true },
+        { "stdin": "4 5\n2\n2", "expectedOutput": "", "visible": true },
+        { "stdin": "8 9 10\n1\n3", "expectedOutput": "9 10", "visible": false },
+        { "stdin": "-1 0 1\n0\n1", "expectedOutput": "-1", "visible": false },
+        { "stdin": "6 7 8\n2\n3", "expectedOutput": "8", "visible": false }
+      ]
+    },
+    {
+      "slug": "d6-slice-rotate",
+      "conceptSlug": "list-slicing",
+      "dayNumber": 6,
+      "title": "Rotate a list left",
+      "statement": "Read a list and a non-negative rotation count k. Rotate the list left by k positions using slices and print it.",
+      "inputFormat": "Line 1: space-separated integers. Line 2: integer k.",
+      "outputFormat": "Rotated values separated by spaces.",
+      "constraints": "1 to 100 values; 0 <= k <= 100000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Reduce k modulo the list length.", "Bigger hint: Join values[k:] before values[:k].", "Near-solution: Set k %= len(values), then print(* (values[k:] + values[:k]))."],
+      "referenceSolution": "values = list(map(int, input().split()))\nk = int(input()) % len(values)\nprint(*(values[k:] + values[:k]))",
+      "testCases": [
+        { "stdin": "1 2 3 4\n1", "expectedOutput": "2 3 4 1", "visible": true },
+        { "stdin": "5 6 7\n0", "expectedOutput": "5 6 7", "visible": true },
+        { "stdin": "8 9 10\n3", "expectedOutput": "8 9 10", "visible": true },
+        { "stdin": "1 2 3\n4", "expectedOutput": "2 3 1", "visible": false },
+        { "stdin": "-1 0 1 2\n2", "expectedOutput": "1 2 -1 0", "visible": false },
+        { "stdin": "7\n100", "expectedOutput": "7", "visible": false }
+      ]
+    },
+    {
+      "slug": "d6-matrix-diagonal",
+      "conceptSlug": "nested-lists-matrices",
+      "dayNumber": 6,
+      "title": "Sum a square matrix diagonal",
+      "statement": "Read an n by n matrix and print the sum of its main diagonal.",
+      "inputFormat": "Line 1: n. Next n lines: n space-separated integers per row.",
+      "outputFormat": "One integer diagonal sum.",
+      "constraints": "1 <= n <= 50; entries are between -1000 and 1000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Store each row as a list.", "Bigger hint: Matrix cell i on the main diagonal is matrix[i][i].", "Near-solution: Sum matrix[i][i] for i in range(n)."],
+      "referenceSolution": "n = int(input())\nmatrix = [list(map(int, input().split())) for _ in range(n)]\nprint(sum(matrix[i][i] for i in range(n)))",
+      "testCases": [
+        { "stdin": "2\n1 2\n3 4", "expectedOutput": "5", "visible": true },
+        { "stdin": "1\n9", "expectedOutput": "9", "visible": true },
+        { "stdin": "3\n1 0 0\n0 2 0\n0 0 3", "expectedOutput": "6", "visible": true },
+        { "stdin": "2\n-1 5\n4 3", "expectedOutput": "2", "visible": false },
+        { "stdin": "3\n1 2 3\n4 5 6\n7 8 9", "expectedOutput": "15", "visible": false },
+        { "stdin": "2\n0 1\n1 0", "expectedOutput": "0", "visible": false }
+      ]
+    },
+    {
+      "slug": "d6-matrix-transpose",
+      "conceptSlug": "nested-lists-matrices",
+      "dayNumber": 6,
+      "title": "Transpose a matrix",
+      "statement": "Read an r by c matrix and print its transpose, where original columns become output rows.",
+      "inputFormat": "Line 1: rows and columns. Next r lines: c integers each.",
+      "outputFormat": "c lines with r space-separated integers each.",
+      "constraints": "1 <= r,c <= 30; entries are between -1000 and 1000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Store all rows in a nested list.", "Bigger hint: For each column index, collect that index from every row.", "Near-solution: Print matrix[row][column] for row in range(r) inside a loop over columns."],
+      "referenceSolution": "rows, columns = map(int, input().split())\nmatrix = [list(map(int, input().split())) for _ in range(rows)]\nfor column in range(columns):\n    print(*(matrix[row][column] for row in range(rows)))",
+      "testCases": [
+        { "stdin": "2 2\n1 2\n3 4", "expectedOutput": "1 3\n2 4", "visible": true },
+        { "stdin": "1 3\n5 6 7", "expectedOutput": "5\n6\n7", "visible": true },
+        { "stdin": "3 1\n8\n9\n10", "expectedOutput": "8 9 10", "visible": true },
+        { "stdin": "2 3\n1 2 3\n4 5 6", "expectedOutput": "1 4\n2 5\n3 6", "visible": false },
+        { "stdin": "2 2\n0 1\n2 3", "expectedOutput": "0 2\n1 3", "visible": false },
+        { "stdin": "1 1\n-5", "expectedOutput": "-5", "visible": false }
+      ]
+    },
+    {
+      "slug": "d6-matrix-row-sums",
+      "conceptSlug": "nested-lists-matrices",
+      "dayNumber": 6,
+      "title": "Calculate each row sum",
+      "statement": "Read a matrix and print the sum of each row on its own line.",
+      "inputFormat": "Line 1: rows and columns. Next rows lines: columns integers each.",
+      "outputFormat": "One row sum per line.",
+      "constraints": "1 <= rows,columns <= 50; entries are between -1000 and 1000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Build a list for each matrix row.", "Bigger hint: Iterate over rows and use sum(row).", "Near-solution: Print sum(row) once per row."],
+      "referenceSolution": "rows, columns = map(int, input().split())\nfor _ in range(rows):\n    row = list(map(int, input().split()))\n    print(sum(row))",
+      "testCases": [
+        { "stdin": "2 3\n1 2 3\n4 5 6", "expectedOutput": "6\n15", "visible": true },
+        { "stdin": "1 2\n-1 1", "expectedOutput": "0", "visible": true },
+        { "stdin": "3 1\n5\n0\n-2", "expectedOutput": "5\n0\n-2", "visible": true },
+        { "stdin": "2 2\n1 1\n2 2", "expectedOutput": "2\n4", "visible": false },
+        { "stdin": "1 4\n1 2 3 4", "expectedOutput": "10", "visible": false },
+        { "stdin": "2 1\n-8\n9", "expectedOutput": "-8\n9", "visible": false }
+      ]
+    },
+    {
+      "slug": "d7-tuple-pair",
+      "conceptSlug": "tuples",
+      "dayNumber": 7,
+      "title": "Create and report a pair",
+      "statement": "Read two integers, store them in a tuple, unpack them, and print their sum.",
+      "inputFormat": "Two integer lines.",
+      "outputFormat": "One integer sum.",
+      "constraints": "Each value is between -100000 and 100000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Read both integer values.", "Bigger hint: Put them in a tuple, then unpack it.", "Near-solution: first, second = pair; print(first + second)."],
+      "referenceSolution": "pair = (int(input()), int(input()))\nfirst, second = pair\nprint(first + second)",
+      "testCases": [
+        { "stdin": "2\n3", "expectedOutput": "5", "visible": true },
+        { "stdin": "-1\n8", "expectedOutput": "7", "visible": true },
+        { "stdin": "0\n0", "expectedOutput": "0", "visible": true },
+        { "stdin": "10\n20", "expectedOutput": "30", "visible": false },
+        { "stdin": "-5\n-4", "expectedOutput": "-9", "visible": false },
+        { "stdin": "7\n1", "expectedOutput": "8", "visible": false }
+      ]
+    },
+    {
+      "slug": "d7-tuple-swap",
+      "conceptSlug": "tuples",
+      "dayNumber": 7,
+      "title": "Swap values with tuple unpacking",
+      "statement": "Read two values, swap them using tuple unpacking, and print the swapped pair.",
+      "inputFormat": "Two lines of text.",
+      "outputFormat": "Second input, then first input, separated by a space.",
+      "constraints": "Each input line contains one non-empty word.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Save both inputs in separate names.", "Bigger hint: Assign the pair on the right in reversed order.", "Near-solution: first, second = second, first."],
+      "referenceSolution": "first = input()\nsecond = input()\nfirst, second = second, first\nprint(first, second)",
+      "testCases": [
+        { "stdin": "red\nblue", "expectedOutput": "blue red", "visible": true },
+        { "stdin": "A\nB", "expectedOutput": "B A", "visible": true },
+        { "stdin": "left\nright", "expectedOutput": "right left", "visible": true },
+        { "stdin": "one\ntwo", "expectedOutput": "two one", "visible": false },
+        { "stdin": "up\ndown", "expectedOutput": "down up", "visible": false },
+        { "stdin": "cat\ndog", "expectedOutput": "dog cat", "visible": false }
+      ]
+    },
+    {
+      "slug": "d7-tuple-coordinate",
+      "conceptSlug": "tuples",
+      "dayNumber": 7,
+      "title": "Measure a coordinate tuple",
+      "statement": "Read x and y coordinates, store them in a tuple, and print the Manhattan distance from the origin: abs(x) + abs(y).",
+      "inputFormat": "Two integer lines: x, then y.",
+      "outputFormat": "One non-negative integer distance.",
+      "constraints": "-100000 <= x,y <= 100000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Store the coordinates together as a tuple.", "Bigger hint: Unpack x and y, then use abs on each.", "Near-solution: Print abs(x) + abs(y)."],
+      "referenceSolution": "point = (int(input()), int(input()))\nx, y = point\nprint(abs(x) + abs(y))",
+      "testCases": [
+        { "stdin": "3\n4", "expectedOutput": "7", "visible": true },
+        { "stdin": "-3\n4", "expectedOutput": "7", "visible": true },
+        { "stdin": "0\n0", "expectedOutput": "0", "visible": true },
+        { "stdin": "-10\n-2", "expectedOutput": "12", "visible": false },
+        { "stdin": "1\n9", "expectedOutput": "10", "visible": false },
+        { "stdin": "100\n-100", "expectedOutput": "200", "visible": false }
+      ]
+    },
+    {
+      "slug": "d7-set-unique-count",
+      "conceptSlug": "sets",
+      "dayNumber": 7,
+      "title": "Count unique values",
+      "statement": "Read integers and print how many distinct values occur.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "One integer unique count.",
+      "constraints": "1 to 1000 values, each between -10000 and 10000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Convert the input parts to integers.", "Bigger hint: Construct a set from the list.", "Near-solution: Print len(set(values))."],
+      "referenceSolution": "values = list(map(int, input().split()))\nprint(len(set(values)))",
+      "testCases": [
+        { "stdin": "1 2 2 3", "expectedOutput": "3", "visible": true },
+        { "stdin": "5 5 5", "expectedOutput": "1", "visible": true },
+        { "stdin": "-1 0 1", "expectedOutput": "3", "visible": true },
+        { "stdin": "8 7 8 7 8", "expectedOutput": "2", "visible": false },
+        { "stdin": "0", "expectedOutput": "1", "visible": false },
+        { "stdin": "-2 -2 2 2", "expectedOutput": "2", "visible": false }
+      ]
+    },
+    {
+      "slug": "d7-set-intersection",
+      "conceptSlug": "sets",
+      "dayNumber": 7,
+      "title": "Find common values",
+      "statement": "Read two lines of integers and print their common unique values in ascending order.",
+      "inputFormat": "Two lines of space-separated integers.",
+      "outputFormat": "Common values separated by spaces, or an empty line if none.",
+      "constraints": "Each line has 1 to 1000 integers.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Convert each line to a set.", "Bigger hint: Use the set intersection operator &.", "Near-solution: Sort the intersection before printing."],
+      "referenceSolution": "first = set(map(int, input().split()))\nsecond = set(map(int, input().split()))\nprint(*sorted(first & second))",
+      "testCases": [
+        { "stdin": "1 2 3\n2 3 4", "expectedOutput": "2 3", "visible": true },
+        { "stdin": "5 6\n1 2", "expectedOutput": "", "visible": true },
+        { "stdin": "4 4 2\n4 2 2", "expectedOutput": "2 4", "visible": true },
+        { "stdin": "-1 0 1\n0 1 2", "expectedOutput": "0 1", "visible": false },
+        { "stdin": "7\n7 7", "expectedOutput": "7", "visible": false },
+        { "stdin": "3 1 2\n2 1 3", "expectedOutput": "1 2 3", "visible": false }
+      ]
+    },
+    {
+      "slug": "d7-set-symmetric",
+      "conceptSlug": "sets",
+      "dayNumber": 7,
+      "title": "Find values that occur in only one set",
+      "statement": "Read two lines of integers and print the symmetric difference: distinct values that appear in exactly one line, sorted ascending.",
+      "inputFormat": "Two lines of space-separated integers.",
+      "outputFormat": "Sorted values separated by spaces; empty line if there are none.",
+      "constraints": "Each line has 1 to 1000 integers.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Make a set from each line.", "Bigger hint: The ^ operator computes symmetric difference.", "Near-solution: Print the sorted result of first ^ second."],
+      "referenceSolution": "first = set(map(int, input().split()))\nsecond = set(map(int, input().split()))\nprint(*sorted(first ^ second))",
+      "testCases": [
+        { "stdin": "1 2 3\n2 3 4", "expectedOutput": "1 4", "visible": true },
+        { "stdin": "5\n5", "expectedOutput": "", "visible": true },
+        { "stdin": "1 1 2\n2 3 3", "expectedOutput": "1 3", "visible": true },
+        { "stdin": "0 1\n1 2", "expectedOutput": "0 2", "visible": false },
+        { "stdin": "-1 -2\n-2 -3", "expectedOutput": "-3 -1", "visible": false },
+        { "stdin": "4 5\n4 5 6", "expectedOutput": "6", "visible": false }
+      ]
+    },
+    {
+      "slug": "d7-dict-lookup",
+      "conceptSlug": "dictionaries",
+      "dayNumber": 7,
+      "title": "Look up a value safely",
+      "statement": "Read a key and a search key, then use a dictionary to look up the value. Print the value or missing when the search key is absent.",
+      "inputFormat": "Three lines: stored key, stored value, search key.",
+      "outputFormat": "Stored value if keys match, otherwise missing.",
+      "constraints": "Each line is non-empty text.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Build a one-entry dictionary.", "Bigger hint: Use get with a fallback.", "Near-solution: Print data.get(search, \"missing\")."],
+      "referenceSolution": "key = input()\nvalue = input()\nsearch = input()\ndata = {key: value}\nprint(data.get(search, \"missing\"))",
+      "testCases": [
+        { "stdin": "tea\n5\ntea", "expectedOutput": "5", "visible": true },
+        { "stdin": "x\n7\ny", "expectedOutput": "missing", "visible": true },
+        { "stdin": "name\nMina\nname", "expectedOutput": "Mina", "visible": true },
+        { "stdin": "a\n0\nb", "expectedOutput": "missing", "visible": false },
+        { "stdin": "color\nblue\ncolor", "expectedOutput": "blue", "visible": false },
+        { "stdin": "id\n42\nid", "expectedOutput": "42", "visible": false }
+      ]
+    },
+    {
+      "slug": "d7-dict-frequency",
+      "conceptSlug": "dictionaries",
+      "dayNumber": 7,
+      "title": "Count a requested word",
+      "statement": "Read a line of words and a target word. Use a dictionary to count word frequencies and print the target's count.",
+      "inputFormat": "Line 1: space-separated lowercase words. Line 2: target word.",
+      "outputFormat": "One integer count.",
+      "constraints": "1 to 1000 words; each word has at most 30 lowercase letters.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Start an empty dictionary.", "Bigger hint: Increment the current count for each word.", "Near-solution: Use counts[word] = counts.get(word, 0) + 1."],
+      "referenceSolution": "words = input().split()\ntarget = input()\ncounts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\nprint(counts.get(target, 0))",
+      "testCases": [
+        { "stdin": "red blue red\nred", "expectedOutput": "2", "visible": true },
+        { "stdin": "a b c\nz", "expectedOutput": "0", "visible": true },
+        { "stdin": "go go go\n go", "expectedOutput": "0", "visible": true },
+        { "stdin": "cat dog cat\ncat", "expectedOutput": "2", "visible": false },
+        { "stdin": "one two one two\none", "expectedOutput": "2", "visible": false },
+        { "stdin": "x\nx", "expectedOutput": "1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d7-dict-inventory",
+      "conceptSlug": "dictionaries",
+      "dayNumber": 7,
+      "title": "Update an inventory",
+      "statement": "Read a count of item records followed by item name and quantity pairs. Combine repeated item names and print each total in alphabetical order.",
+      "inputFormat": "Line 1: record count n. Then n pairs of lines: item name and integer quantity.",
+      "outputFormat": "One line per item in alphabetical order: name quantity.",
+      "constraints": "0 <= n <= 1000; quantities are non-negative integers; names are single words.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Use a dictionary keyed by item name.", "Bigger hint: Add each record quantity to the current total.", "Near-solution: Loop through sorted(inventory) and print each key with its total."],
+      "referenceSolution": "count = int(input())\ninventory = {}\nfor _ in range(count):\n    name = input()\n    quantity = int(input())\n    inventory[name] = inventory.get(name, 0) + quantity\nfor name in sorted(inventory):\n    print(name, inventory[name])",
+      "testCases": [
+        { "stdin": "3\ntea\n2\ncoffee\n1\ntea\n4", "expectedOutput": "coffee 1\ntea 6", "visible": true },
+        { "stdin": "1\npen\n5", "expectedOutput": "pen 5", "visible": true },
+        { "stdin": "0", "expectedOutput": "", "visible": true },
+        { "stdin": "2\nb\n1\na\n3", "expectedOutput": "a 3\nb 1", "visible": false },
+        { "stdin": "2\nx\n0\nx\n2", "expectedOutput": "x 2", "visible": false },
+        { "stdin": "3\nz\n1\nm\n2\na\n3", "expectedOutput": "a 3\nm 2\nz 1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d8-comp-squares",
+      "conceptSlug": "comprehensions",
+      "dayNumber": 8,
+      "title": "Build a list of squares",
+      "statement": "Read integers and use a list comprehension to print their squares in the same order.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "Space-separated square values.",
+      "constraints": "1 to 1000 values between -10000 and 10000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Convert the input parts to integers.", "Bigger hint: Put value * value before the for clause.", "Near-solution: Build [value * value for value in values]."],
+      "referenceSolution": "values = list(map(int, input().split()))\nprint(*[value * value for value in values])",
+      "testCases": [
+        { "stdin": "1 2 3", "expectedOutput": "1 4 9", "visible": true },
+        { "stdin": "0 -2", "expectedOutput": "0 4", "visible": true },
+        { "stdin": "5", "expectedOutput": "25", "visible": true },
+        { "stdin": "-3 -4", "expectedOutput": "9 16", "visible": false },
+        { "stdin": "2 4 6", "expectedOutput": "4 16 36", "visible": false },
+        { "stdin": "10 0 1", "expectedOutput": "100 0 1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d8-comp-even-cubes",
+      "conceptSlug": "comprehensions",
+      "dayNumber": 8,
+      "title": "Cube only even values",
+      "statement": "Read integers and use a list comprehension to keep only even values and cube them.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "Space-separated cubes of even values, or an empty line.",
+      "constraints": "1 to 1000 values between -1000 and 1000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: A comprehension can include an if filter.", "Bigger hint: Keep values where value % 2 == 0.", "Near-solution: Use [value ** 3 for value in values if value % 2 == 0]."],
+      "referenceSolution": "values = list(map(int, input().split()))\nprint(*[value ** 3 for value in values if value % 2 == 0])",
+      "testCases": [
+        { "stdin": "1 2 3 4", "expectedOutput": "8 64", "visible": true },
+        { "stdin": "1 3 5", "expectedOutput": "", "visible": true },
+        { "stdin": "-2 0 3", "expectedOutput": "-8 0", "visible": true },
+        { "stdin": "6 7", "expectedOutput": "216", "visible": false },
+        { "stdin": "-4 -3 -2", "expectedOutput": "-64 -8", "visible": false },
+        { "stdin": "0 2 5", "expectedOutput": "0 8", "visible": false }
+      ]
+    },
+    {
+      "slug": "d8-comp-word-lengths",
+      "conceptSlug": "comprehensions",
+      "dayNumber": 8,
+      "title": "Map words to their lengths",
+      "statement": "Read words and create a dictionary comprehension mapping each word to its length. Print the lengths in input order.",
+      "inputFormat": "One line of space-separated words.",
+      "outputFormat": "Space-separated word lengths.",
+      "constraints": "1 to 100 words, each 1 to 50 characters; words are distinct.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Split the input into words.", "Bigger hint: Use each word as a key and len(word) as its value.", "Near-solution: Create {word: len(word) for word in words}, then print lookup values in order."],
+      "referenceSolution": "words = input().split()\nlengths = {word: len(word) for word in words}\nprint(*(lengths[word] for word in words))",
+      "testCases": [
+        { "stdin": "cat python", "expectedOutput": "3 6", "visible": true },
+        { "stdin": "a abc", "expectedOutput": "1 3", "visible": true },
+        { "stdin": "hello", "expectedOutput": "5", "visible": true },
+        { "stdin": "sun moon stars", "expectedOutput": "3 4 5", "visible": false },
+        { "stdin": "one two three", "expectedOutput": "3 3 5", "visible": false },
+        { "stdin": "longest x", "expectedOutput": "7 1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d8-tools-sort-length",
+      "conceptSlug": "sorting-and-iteration-tools",
+      "dayNumber": 8,
+      "title": "Sort words by length",
+      "statement": "Read words and sort them by length, breaking ties alphabetically. Print one word per line.",
+      "inputFormat": "One line of space-separated lowercase words.",
+      "outputFormat": "Sorted words, one per line.",
+      "constraints": "1 to 100 words, each 1 to 50 letters.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: sorted returns a new list.", "Bigger hint: Use a key that contains both length and the word.", "Near-solution: Sort with key=lambda word: (len(word), word)."],
+      "referenceSolution": "words = input().split()\nfor word in sorted(words, key=lambda word: (len(word), word)):\n    print(word)",
+      "testCases": [
+        { "stdin": "pear fig apple", "expectedOutput": "fig\npear\napple", "visible": true },
+        { "stdin": "bb aa c", "expectedOutput": "c\naa\nbb", "visible": true },
+        { "stdin": "z", "expectedOutput": "z", "visible": true },
+        { "stdin": "tree ant bee", "expectedOutput": "ant\nbee\ntree", "visible": false },
+        { "stdin": "long x medium", "expectedOutput": "x\nlong\nmedium", "visible": false },
+        { "stdin": "cat dog", "expectedOutput": "cat\ndog", "visible": false }
+      ]
+    },
+    {
+      "slug": "d8-tools-zip-total",
+      "conceptSlug": "sorting-and-iteration-tools",
+      "dayNumber": 8,
+      "title": "Pair names and scores",
+      "statement": "Read names on one line and scores on the next. Use zip to pair them and print each name with its score.",
+      "inputFormat": "Line 1: names. Line 2: same number of integer scores.",
+      "outputFormat": "One NAME SCORE pair per line.",
+      "constraints": "1 to 100 entries; names are single words.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Split both lines; convert scores to integers.", "Bigger hint: zip the two lists.", "Near-solution: Loop over zip(names, scores) and print each pair."],
+      "referenceSolution": "names = input().split()\nscores = list(map(int, input().split()))\nfor name, score in zip(names, scores):\n    print(name, score)",
+      "testCases": [
+        { "stdin": "Mina Ravi\n8 9", "expectedOutput": "Mina 8\nRavi 9", "visible": true },
+        { "stdin": "A\n0", "expectedOutput": "A 0", "visible": true },
+        { "stdin": "x y z\n1 2 3", "expectedOutput": "x 1\ny 2\nz 3", "visible": true },
+        { "stdin": "Bo Li\n10 7", "expectedOutput": "Bo 10\nLi 7", "visible": false },
+        { "stdin": "a b\n-1 4", "expectedOutput": "a -1\nb 4", "visible": false },
+        { "stdin": "red blue\n5 5", "expectedOutput": "red 5\nblue 5", "visible": false }
+      ]
+    },
+    {
+      "slug": "d8-tools-filter-map",
+      "conceptSlug": "sorting-and-iteration-tools",
+      "dayNumber": 8,
+      "title": "Filter and transform numbers",
+      "statement": "Read integers, keep the positive values with filter, double them with map, and print the results.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "Space-separated doubled positive values, or an empty line.",
+      "constraints": "1 to 1000 integers between -10000 and 10000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Convert the input to a list of integers.", "Bigger hint: Filter with a predicate greater than zero, then map multiplication by two.", "Near-solution: Use list(map(lambda x: x * 2, filter(lambda x: x > 0, values)))."],
+      "referenceSolution": "values = list(map(int, input().split()))\nresult = map(lambda value: value * 2, filter(lambda value: value > 0, values))\nprint(*result)",
+      "testCases": [
+        { "stdin": "-1 2 0 3", "expectedOutput": "4 6", "visible": true },
+        { "stdin": "-5 0", "expectedOutput": "", "visible": true },
+        { "stdin": "1", "expectedOutput": "2", "visible": true },
+        { "stdin": "4 -2 5", "expectedOutput": "8 10", "visible": false },
+        { "stdin": "0 7 8", "expectedOutput": "14 16", "visible": false },
+        { "stdin": "-3 9 -1", "expectedOutput": "18", "visible": false }
+      ]
+    },
+    {
+      "slug": "d8-string-clean",
+      "conceptSlug": "strings-methods-slicing-formatting",
+      "dayNumber": 8,
+      "title": "Clean and normalize a word",
+      "statement": "Read a line, remove surrounding whitespace, convert it to lowercase, and replace internal spaces with hyphens.",
+      "inputFormat": "One line of text.",
+      "outputFormat": "One normalized line.",
+      "constraints": "The line contains at least one non-whitespace character.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Chain strip() and lower().", "Bigger hint: replace spaces after normalizing.", "Near-solution: Print text.strip().lower().replace(\" \", \"-\")."],
+      "referenceSolution": "text = input()\nprint(text.strip().lower().replace(\" \", \"-\"))",
+      "testCases": [
+        { "stdin": "Hello World", "expectedOutput": "hello-world", "visible": true },
+        { "stdin": "  PyThon  ", "expectedOutput": "python", "visible": true },
+        { "stdin": "A B C", "expectedOutput": "a-b-c", "visible": true },
+        { "stdin": "Mix Ed Case", "expectedOutput": "mix-ed-case", "visible": false },
+        { "stdin": "one", "expectedOutput": "one", "visible": false },
+        { "stdin": "  TWO words ", "expectedOutput": "two-words", "visible": false }
+      ]
+    },
+    {
+      "slug": "d8-string-slice",
+      "conceptSlug": "strings-methods-slicing-formatting",
+      "dayNumber": 8,
+      "title": "Print a string slice",
+      "statement": "Read a string and two indexes, then print the slice from start up to but not including stop.",
+      "inputFormat": "Line 1: text. Line 2: start index. Line 3: stop index.",
+      "outputFormat": "The selected substring, possibly empty.",
+      "constraints": "0 <= start <= stop <= len(text); text has at least one character.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Keep the text as a string and convert both indexes.", "Bigger hint: Use text[start:stop].", "Near-solution: Print the slice; the stop position is excluded."],
+      "referenceSolution": "text = input()\nstart = int(input())\nstop = int(input())\nprint(text[start:stop])",
+      "testCases": [
+        { "stdin": "python\n1\n4", "expectedOutput": "yth", "visible": true },
+        { "stdin": "hello\n0\n5", "expectedOutput": "hello", "visible": true },
+        { "stdin": "abc\n2\n2", "expectedOutput": "", "visible": true },
+        { "stdin": "abcdef\n3\n6", "expectedOutput": "def", "visible": false },
+        { "stdin": "letter\n0\n1", "expectedOutput": "l", "visible": false },
+        { "stdin": "sequence\n2\n5", "expectedOutput": "que", "visible": false }
+      ]
+    },
+    {
+      "slug": "d8-string-report",
+      "conceptSlug": "strings-methods-slicing-formatting",
+      "dayNumber": 8,
+      "title": "Format a two-line report",
+      "statement": "Read a name and a score. Print NAME: SCORE with the name left-aligned to width 10, then print the name in uppercase on a second line.",
+      "inputFormat": "Line 1: one word name. Line 2: integer score.",
+      "outputFormat": "A formatted label with padding, then the uppercase name.",
+      "constraints": "Name has 1 to 10 letters; score is 0 to 100.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Use an f-string alignment format.", "Bigger hint: The format specifier <10 left-aligns in ten characters.", "Near-solution: Print f\"{name:<10}: {score}\" and name.upper()."],
+      "referenceSolution": "name = input()\nscore = int(input())\nprint(f\"{name:<10}: {score}\")\nprint(name.upper())",
+      "testCases": [
+        { "stdin": "Mina\n90", "expectedOutput": "Mina      : 90\nMINA", "visible": true },
+        { "stdin": "A\n0", "expectedOutput": "A         : 0\nA", "visible": true },
+        { "stdin": "abcdefghij\n100", "expectedOutput": "abcdefghij: 100\nABCDEFGHIJ", "visible": true },
+        { "stdin": "Ravi\n75", "expectedOutput": "Ravi      : 75\nRAVI", "visible": false },
+        { "stdin": "Lee\n8", "expectedOutput": "Lee       : 8\nLEE", "visible": false },
+        { "stdin": "Python\n42", "expectedOutput": "Python    : 42\nPYTHON", "visible": false }
+      ]
+    }
+  ]
+}

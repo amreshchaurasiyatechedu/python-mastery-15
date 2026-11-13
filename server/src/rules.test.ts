@@ -1,25 +1,42 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { EXAM_DAY, LEARNING_DAYS } from "@python-mastery/contracts";
 import { examComposition, isDayUnlockedFromProgress, scorePasses } from "./rules.js";
 
+test("a new learner starts with only Day 1 unlocked", () => {
+  const progress = new Map<number, number>();
+  for (let dayNumber = 1; dayNumber <= LEARNING_DAYS; dayNumber += 1) {
+    assert.equal(isDayUnlockedFromProgress(dayNumber, progress), dayNumber === 1);
+  }
+});
+
 test("Day 2 stays locked until Day 1 reaches exactly 100% completion", () => {
-  assert.equal(isDayUnlockedFromProgress(1, new Map()), true);
   for (const completionPercent of [0, 1, 25, 99]) {
     assert.equal(isDayUnlockedFromProgress(2, new Map([[1, completionPercent]])), false);
   }
   assert.equal(isDayUnlockedFromProgress(2, new Map([[1, 100]])), true);
 });
 
-test("later days depend on exact completion of the previous day", () => {
-  assert.equal(isDayUnlockedFromProgress(3, new Map([[2, 100]])), true);
-  assert.equal(isDayUnlockedFromProgress(16, new Map()), false);
+test("learning days unlock one at a time through Day 29", () => {
+  const progress = new Map<number, number>();
+  for (let dayNumber = 1; dayNumber < LEARNING_DAYS; dayNumber += 1) {
+    const nextDay = dayNumber + 1;
+    assert.equal(isDayUnlockedFromProgress(dayNumber, progress), true);
+    assert.equal(isDayUnlockedFromProgress(nextDay, progress), false);
+    progress.set(dayNumber, 99);
+    assert.equal(isDayUnlockedFromProgress(nextDay, progress), false);
+    progress.set(dayNumber, 100);
+    assert.equal(isDayUnlockedFromProgress(nextDay, progress), true);
+  }
+  assert.equal(isDayUnlockedFromProgress(LEARNING_DAYS, progress), true);
 });
 
-test("the final exam stays locked until all 14 course days are complete", () => {
-  const completed = new Map(Array.from({ length: 14 }, (_, index) => [index + 1, 100]));
-  assert.equal(isDayUnlockedFromProgress(15, completed), true);
+test("the final exam stays locked until all learning days are complete", () => {
+  const completed = new Map(Array.from({ length: LEARNING_DAYS }, (_, index) => [index + 1, 100]));
+  assert.equal(EXAM_DAY, LEARNING_DAYS + 1);
+  assert.equal(isDayUnlockedFromProgress(EXAM_DAY, completed), true);
   completed.set(9, 99);
-  assert.equal(isDayUnlockedFromProgress(15, completed), false);
+  assert.equal(isDayUnlockedFromProgress(EXAM_DAY, completed), false);
 });
 
 test("exam question counts and points match the 100-point specification", () => {

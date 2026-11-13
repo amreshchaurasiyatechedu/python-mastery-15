@@ -1,0 +1,1137 @@
+{
+  "concepts": [
+    {
+      "slug": "functions-basics",
+      "dayNumber": 9,
+      "title": "Defining functions and returning values",
+      "difficulty": "Beginner",
+      "category": "Functions",
+      "explanation": "A function packages reusable steps under a name. Parameters receive inputs, and return sends a result back to the caller. A docstring briefly describes the function.",
+      "realWorldAnalogy": "A function is a reusable recipe: provide ingredients, follow its steps, and receive a finished result.",
+      "syntax": "def add(a, b):\n    \"\"\"Return the sum.\"\"\"\n    return a + b\nprint(add(2, 3))",
+      "syntaxNotes": [
+        { "part": "def name(parameters):", "explanation": "Defines a callable function and its inputs." },
+        { "part": "return value", "explanation": "Sends a result to the caller." },
+        { "part": "docstring", "explanation": "A string immediately inside the function that documents its purpose." }
+      ],
+      "exampleCode": "def rectangle_area(width, height):\n    \"\"\"Return a rectangle's area.\"\"\"\n    return width * height\nprint(rectangle_area(4, 3))",
+      "expectedOutput": "12",
+      "mistakes": [
+        { "wrong": "print(result) inside a function when the caller needs the value.", "correct": "return result", "explanation": "Printing displays a value; returning makes it available to the caller." },
+        { "wrong": "Forgetting the indented function body.", "correct": "Indent every statement in the function.", "explanation": "Indentation defines the function suite." }
+      ],
+      "practiceSlugs": ["d9-function-greet", "d9-function-add", "d9-function-report"],
+      "mcqs": [
+        { "prompt": "Which keyword defines a function?", "options": ["def", "return", "class", "yield"], "correctIndex": 0, "explanation": "def introduces a function definition." },
+        { "prompt": "What does return do?", "options": ["Sends a result to the caller", "Prints automatically", "Repeats the function", "Defines a parameter"], "correctIndex": 0, "explanation": "return passes a value back to the calling code." },
+        { "prompt": "Where is a function docstring placed?", "options": ["First statement in its body", "After every return", "Outside the file", "In the function name"], "correctIndex": 0, "explanation": "The first string in the body becomes the function docstring." },
+        { "prompt": "What is a parameter?", "options": ["A named input to a function", "A printed result", "A loop keyword", "A module"], "correctIndex": 0, "explanation": "Parameters receive arguments supplied by the caller." }
+      ]
+    },
+    {
+      "slug": "function-arguments",
+      "dayNumber": 9,
+      "title": "Default, keyword, and flexible arguments",
+      "difficulty": "Intermediate",
+      "category": "Functions",
+      "explanation": "Default parameters provide fallback values. Keyword arguments identify parameters by name. *args collects extra positional arguments and **kwargs collects extra named arguments.",
+      "realWorldAnalogy": "A configurable order form has defaults, named options, and room for extra custom choices.",
+      "syntax": "def describe(name, greeting=\"Hi\", *args, **kwargs):\n    print(greeting, name)\n    print(args)\n    print(kwargs)",
+      "syntaxNotes": [
+        { "part": "parameter=value", "explanation": "Provides a default argument value." },
+        { "part": "*args", "explanation": "Collects extra positional arguments into a tuple." },
+        { "part": "**kwargs", "explanation": "Collects extra keyword arguments into a dictionary." }
+      ],
+      "exampleCode": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\nprint(greet(\"Asha\"))\nprint(greet(name=\"Ravi\", greeting=\"Hi\"))",
+      "expectedOutput": "Hello, Asha!\nHi, Ravi!",
+      "mistakes": [
+        { "wrong": "def f(option=1, required):", "correct": "Put required parameters before defaulted parameters.", "explanation": "A non-default parameter cannot follow a default parameter." },
+        { "wrong": "Using one * for extra named arguments.", "correct": "Use **kwargs for extra keyword arguments.", "explanation": "The double star collects named arguments into a dictionary." }
+      ],
+      "practiceSlugs": ["d9-args-default", "d9-args-keyword", "d9-args-flexible"],
+      "mcqs": [
+        { "prompt": "What does a default parameter provide?", "options": ["A fallback when omitted", "A required keyword", "A return value", "A global variable"], "correctIndex": 0, "explanation": "The default is used when the caller does not provide that argument." },
+        { "prompt": "What type is args inside a function using *args?", "options": ["tuple", "dict", "set", "int"], "correctIndex": 0, "explanation": "*args collects positional arguments in a tuple." },
+        { "prompt": "What type is kwargs inside **kwargs?", "options": ["dict", "tuple", "list", "str"], "correctIndex": 0, "explanation": "**kwargs collects named arguments in a dictionary." },
+        { "prompt": "How can a caller make an argument explicit by name?", "options": ["Use a keyword argument", "Use a comment", "Use a return", "Use a slice"], "correctIndex": 0, "explanation": "Keyword arguments use parameter=value syntax." }
+      ]
+    },
+    {
+      "slug": "function-scope-lambda",
+      "dayNumber": 9,
+      "title": "Scope, lambda, and higher-order functions",
+      "difficulty": "Advanced",
+      "category": "Functions",
+      "explanation": "Names are resolved through local, enclosing, global, and built-in scopes (LEGB). A lambda creates a small expression function; higher-order functions accept or return functions.",
+      "realWorldAnalogy": "Scope is a set of nested desks: look at the nearest desk first, then move outward to find a name.",
+      "syntax": "scale = 3\ndouble = lambda value: value * 2\nvalues = list(map(double, [1, 2]))\nprint(values)",
+      "syntaxNotes": [
+        { "part": "local scope", "explanation": "Names assigned inside the current function." },
+        { "part": "lambda parameters: expression", "explanation": "Creates a small anonymous function." },
+        { "part": "map(function, iterable)", "explanation": "Applies a function to each item." }
+      ],
+      "exampleCode": "def make_adder(amount):\n    return lambda value: value + amount\nadd_five = make_adder(5)\nprint(add_five(3))",
+      "expectedOutput": "8",
+      "mistakes": [
+        { "wrong": "Using lambda for a multi-statement function.", "correct": "Use def when the function needs multiple statements.", "explanation": "A lambda contains one expression." },
+        { "wrong": "Assuming a local assignment changes a global name.", "correct": "Pass values explicitly or declare global only when truly needed.", "explanation": "Function assignments create local names by default." }
+      ],
+      "practiceSlugs": ["d9-scope-local", "d9-lambda-square", "d9-higher-order-map"],
+      "mcqs": [
+        { "prompt": "What does LEGB stand for?", "options": ["Local, Enclosing, Global, Built-in", "List, Element, Group, Block", "Loop, Else, Get, Break", "Load, Evaluate, Go, Build"], "correctIndex": 0, "explanation": "Python searches names using Local, Enclosing, Global, then Built-in scope." },
+        { "prompt": "What can a lambda contain?", "options": ["One expression", "Any number of statements", "Only a loop", "A class definition"], "correctIndex": 0, "explanation": "A lambda body is a single expression." },
+        { "prompt": "What makes a function higher-order?", "options": ["It accepts or returns a function", "It has many lines", "It uses a global", "It prints twice"], "correctIndex": 0, "explanation": "Higher-order functions operate on other functions." },
+        { "prompt": "What is the result of list(map(lambda x: x + 1, [1, 2]))?", "options": ["[2, 3]", "[1, 2]", "3", "None"], "correctIndex": 0, "explanation": "map applies the lambda to each item." }
+      ]
+    },
+    {
+      "slug": "recursion-number-algorithms",
+      "dayNumber": 10,
+      "title": "Recursion, number algorithms, and palindromes",
+      "difficulty": "Intermediate",
+      "category": "Algorithms",
+      "explanation": "A recursive function calls itself on a smaller problem and needs a base case. Factorial and Fibonacci demonstrate recurrence; prime and Armstrong checks practice number properties, while a palindrome compares text with its reverse.",
+      "realWorldAnalogy": "Recursion is like opening nested boxes: each step opens a smaller box until a clearly marked empty box ends the process.",
+      "syntax": "# Factorial recurrence\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\n# Fibonacci recurrence\nf(n) = f(n - 1) + f(n - 2)\n\n# Palindrome test\ntext == text[::-1]",
+      "syntaxNotes": [
+        { "part": "base case", "explanation": "Stops recursive calls." },
+        { "part": "recursive case", "explanation": "Reduces the problem and calls the function again." },
+        { "part": "n - 1", "explanation": "Moves toward the base case." },
+        { "part": "Fibonacci recurrence", "explanation": "Each value is the sum of the two preceding values." },
+        { "part": "text == text[::-1]", "explanation": "A palindrome reads the same forward and backward." }
+      ],
+      "exampleCode": "def fibonacci(n):\n    if n < 2:\n        return n\n    return fibonacci(n - 1) + fibonacci(n - 2)\nprint(fibonacci(6))",
+      "expectedOutput": "8",
+      "mistakes": [
+        { "wrong": "A recursive function with no reachable base case.", "correct": "Add a base case and ensure each call approaches it.", "explanation": "Otherwise calls continue until a recursion error." },
+        { "wrong": "Testing a palindrome after converting digits to an integer.", "correct": "Compare the original text with its reverse.", "explanation": "String comparison preserves the digit sequence." }
+      ],
+      "practiceSlugs": ["d10-recursive-factorial", "d10-prime-check", "d10-armstrong-check"],
+      "mcqs": [
+        { "prompt": "What prevents recursion from continuing forever?", "options": ["A base case", "A global variable", "A lambda", "A print statement"], "correctIndex": 0, "explanation": "The base case returns without making another recursive call." },
+        { "prompt": "What is 5!?", "options": ["120", "25", "15", "60"], "correctIndex": 0, "explanation": "5! is 5 × 4 × 3 × 2 × 1." },
+        { "prompt": "What is the next Fibonacci value after 0, 1, 1, 2?", "options": ["3", "4", "5", "1"], "correctIndex": 0, "explanation": "Each value is the sum of the previous two." },
+        { "prompt": "How can text be checked for a palindrome?", "options": ["Compare it with its reverse", "Sort its characters", "Convert it to float", "Check only its first character"], "correctIndex": 0, "explanation": "A palindrome matches when read forward and backward." }
+      ]
+    },
+    {
+      "slug": "pattern-star-number",
+      "dayNumber": 10,
+      "title": "Star and number patterns",
+      "difficulty": "Beginner",
+      "category": "Pattern programming",
+      "explanation": "Nested loops can generate rows and columns. Use the outer loop for rows and the inner loop for repeated symbols or values.",
+      "realWorldAnalogy": "A printer builds a pattern one row at a time, placing each character across a row before moving down.",
+      "syntax": "for row in range(1, n + 1):\n    print(\"*\" * row)",
+      "syntaxNotes": [
+        { "part": "outer loop", "explanation": "Chooses the current row." },
+        { "part": "inner loop", "explanation": "Builds or prints items within that row." },
+        { "part": "\"*\" * row", "explanation": "Repeats a string a chosen number of times." }
+      ],
+      "exampleCode": "for row in range(1, 4):\n    print(\"*\" * row)",
+      "expectedOutput": "*\n**\n***",
+      "mistakes": [
+        { "wrong": "Printing the symbol before the inner loop is complete.", "correct": "Build the row, then print it once.", "explanation": "A row should be output as one line." },
+        { "wrong": "Using range(n) when rows should start at 1.", "correct": "Use range(1, n + 1) for row sizes 1 through n.", "explanation": "range excludes its stop value." }
+      ],
+      "practiceSlugs": ["d10-pattern-star-row", "d10-pattern-number-row", "d10-pattern-number-triangle"],
+      "mcqs": [
+        { "prompt": "What does the outer loop commonly control?", "options": ["Rows", "Only spaces", "The output file", "Function arguments"], "correctIndex": 0, "explanation": "The outer loop advances from one row to the next." },
+        { "prompt": "What does \"*\" * 4 produce?", "options": ["****", "*4", "A multiplication error", "4"], "correctIndex": 0, "explanation": "String multiplication repeats the string." },
+        { "prompt": "Why use nested loops for a grid?", "options": ["One loop for rows and one for columns", "To define a tuple", "To import a module", "To return a value"], "correctIndex": 0, "explanation": "The inner loop handles each position in the current row." },
+        { "prompt": "Does range(1, 4) include 4?", "options": ["No", "Yes", "Only in a nested loop", "Only for strings"], "correctIndex": 0, "explanation": "range excludes the stop value." }
+      ]
+    },
+    {
+      "slug": "pattern-pyramid-diamond",
+      "dayNumber": 10,
+      "title": "Pyramid and diamond patterns",
+      "difficulty": "Intermediate",
+      "category": "Pattern programming",
+      "explanation": "Centered patterns combine leading spaces with repeated symbols. A diamond prints an expanding pyramid followed by a shrinking one.",
+      "realWorldAnalogy": "Centering a pattern is like stacking rows of bricks so each wider row grows equally on both sides.",
+      "syntax": "for row in range(1, height + 1):\n    spaces = height - row\n    stars = 2 * row - 1\n    print(\" \" * spaces + \"*\" * stars)",
+      "syntaxNotes": [
+        { "part": "height - row", "explanation": "Counts leading spaces for centering." },
+        { "part": "2 * row - 1", "explanation": "Creates odd-width rows." },
+        { "part": "descending loop", "explanation": "Builds the lower half of a diamond." }
+      ],
+      "exampleCode": "height = 2\nfor row in range(1, height + 1):\n    print(\" \" * (height - row) + \"*\" * (2 * row - 1))",
+      "expectedOutput": " *\n***",
+      "mistakes": [
+        { "wrong": "Using row * 2 stars, making even widths.", "correct": "Use 2 * row - 1 for odd widths.", "explanation": "Centered pyramid rows commonly have odd symbol counts." },
+        { "wrong": "Forgetting leading spaces.", "correct": "Add height - row spaces before the symbols.", "explanation": "Leading spaces align each row around its center." }
+      ],
+      "practiceSlugs": ["d10-pattern-pyramid", "d10-pattern-inverted", "d10-pattern-diamond"],
+      "mcqs": [
+        { "prompt": "How many stars are in row r of a centered pyramid?", "options": ["2r - 1", "r + 1", "2r", "r squared"], "correctIndex": 0, "explanation": "The odd sequence 1, 3, 5, ... is 2r - 1." },
+        { "prompt": "What aligns the pyramid center?", "options": ["Leading spaces", "Trailing tabs only", "Sorting", "A dictionary"], "correctIndex": 0, "explanation": "Each row uses fewer leading spaces as its width grows." },
+        { "prompt": "How is a diamond formed?", "options": ["Expanding then shrinking rows", "Only one row", "Sorting stars", "A recursive import"], "correctIndex": 0, "explanation": "The bottom half reverses the row widths of the top half." },
+        { "prompt": "What should be printed for a row?", "options": ["Spaces followed by symbols", "Only the row index", "A new list", "A function object"], "correctIndex": 0, "explanation": "Concatenate the padding and symbol string for each row." }
+      ]
+    },
+    {
+      "slug": "gcd-lcm",
+      "dayNumber": 11,
+      "title": "Greatest common divisor and least common multiple",
+      "difficulty": "Intermediate",
+      "category": "Algorithms",
+      "explanation": "The Euclidean algorithm repeatedly replaces (a, b) with (b, a % b) until b is zero. For positive values, lcm(a, b) is a // gcd(a, b) * b.",
+      "realWorldAnalogy": "GCD finds the largest equal tile that fits two lengths; LCM finds the first shared repeating boundary.",
+      "syntax": "while b:\n    a, b = b, a % b\ngcd = a\nlcm = first // gcd * second",
+      "syntaxNotes": [
+        { "part": "a % b", "explanation": "Finds the remainder for the next Euclidean step." },
+        { "part": "a, b = b, remainder", "explanation": "Updates both values together." },
+        { "part": "a // gcd * b", "explanation": "Computes the LCM while reducing overflow risk." }
+      ],
+      "exampleCode": "a, b = 48, 18\nwhile b:\n    a, b = b, a % b\nprint(a)",
+      "expectedOutput": "6",
+      "mistakes": [
+        { "wrong": "Using / in the Euclidean remainder step.", "correct": "Use % to obtain the remainder.", "explanation": "The algorithm advances using remainders." },
+        { "wrong": "Computing a * b // gcd without defining zero behavior.", "correct": "Use positive inputs or handle zero explicitly.", "explanation": "LCM conventions require care when an input is zero." }
+      ],
+      "practiceSlugs": ["d11-gcd-two", "d11-lcm-two", "d11-gcd-lcm"],
+      "mcqs": [
+        { "prompt": "Which operation drives the Euclidean algorithm?", "options": ["Remainder %", "Exponentiation **", "String slicing", "Set union"], "correctIndex": 0, "explanation": "The next pair uses the remainder." },
+        { "prompt": "When does the Euclidean loop stop?", "options": ["When b is zero", "When a is negative", "After one step", "When a equals b only"], "correctIndex": 0, "explanation": "The final nonzero a is the gcd." },
+        { "prompt": "For positive a and b, which computes lcm?", "options": ["a // gcd(a,b) * b", "a + b", "a % b", "gcd(a,b) // a"], "correctIndex": 0, "explanation": "Divide one operand by the gcd, then multiply by the other." },
+        { "prompt": "What is gcd(12, 8)?", "options": ["4", "2", "8", "96"], "correctIndex": 0, "explanation": "4 is the largest integer dividing both 12 and 8." }
+      ]
+    },
+    {
+      "slug": "searching-linear-binary",
+      "dayNumber": 11,
+      "title": "Linear, binary, and two-pointer search",
+      "difficulty": "Intermediate",
+      "category": "Algorithms",
+      "explanation": "Linear search checks values one by one and works on unsorted data. Binary search repeatedly halves a sorted search range. Two pointers scan sorted data from opposite ends to find pairs in linear time.",
+      "realWorldAnalogy": "Linear search scans every shelf; binary search opens a sorted catalog near the middle and discards half each time.",
+      "syntax": "# Binary search\nleft, right = 0, len(values) - 1\nwhile left <= right:\n    middle = (left + right) // 2\n    if values[middle] == target:\n        print(middle)\n        break\n\n# Two pointers on sorted data\nleft, right = 0, len(values) - 1\nwhile left < right:\n    total = values[left] + values[right]\n    if total == target:\n        break\n    if total < target:\n        left += 1\n    else:\n        right -= 1",
+      "syntaxNotes": [
+        { "part": "linear scan", "explanation": "Checks each candidate in order." },
+        { "part": "middle index", "explanation": "Chooses the midpoint of the remaining sorted range." },
+        { "part": "left and right", "explanation": "Track the inclusive candidate range or the two ends of a sorted list." },
+        { "part": "two-pointer pair search", "explanation": "Move the pointer that can bring the sum toward the target; sorted order is required." }
+      ],
+      "exampleCode": "values = [1, 2, 4, 7]\ntarget = 9\nleft, right = 0, len(values) - 1\nwhile left < right:\n    total = values[left] + values[right]\n    if total == target:\n        print(\"found\")\n        break\n    if total < target:\n        left += 1\n    else:\n        right -= 1",
+      "expectedOutput": "found",
+      "mistakes": [
+        { "wrong": "Applying binary search to unsorted values.", "correct": "Sort first or use linear search.", "explanation": "Binary search relies on sorted order." },
+        { "wrong": "Moving left to middle when target is smaller.", "correct": "Set right = middle - 1.", "explanation": "Discard the half that cannot contain the target." }
+      ],
+      "practiceSlugs": ["d11-search-linear", "d11-search-binary", "d11-search-first"],
+      "mcqs": [
+        { "prompt": "What prerequisite does binary search need?", "options": ["Sorted input", "Unique values only", "A dictionary", "Negative values"], "correctIndex": 0, "explanation": "Sorted order lets each comparison discard half the range." },
+        { "prompt": "What is linear search's worst-case time?", "options": ["O(n)", "O(1)", "O(log n)", "O(n squared)"], "correctIndex": 0, "explanation": "It may inspect every item." },
+        { "prompt": "What is binary search's typical time?", "options": ["O(log n)", "O(n squared)", "O(n)", "O(2 to the n)"], "correctIndex": 0, "explanation": "The candidate range is halved each step." },
+        { "prompt": "What input property makes two-pointer pair search work?", "options": ["The values are sorted", "All values are unique", "The list is a tuple", "The target is positive"], "correctIndex": 0, "explanation": "Sorted order tells the algorithm which pointer to move." }
+      ]
+    },
+    {
+      "slug": "elementary-sorts",
+      "dayNumber": 11,
+      "title": "Bubble, selection, and insertion sort",
+      "difficulty": "Intermediate",
+      "category": "Algorithms",
+      "explanation": "Bubble sort swaps adjacent out-of-order values, selection sort places the minimum next, and insertion sort inserts each next value into a sorted prefix. These teach sorting mechanics but are quadratic for large inputs.",
+      "realWorldAnalogy": "Sorting cards by hand: swap neighbors, select the smallest next card, or insert each new card into the sorted hand.",
+      "syntax": "for index in range(1, len(values)):\n    current = values[index]\n    position = index - 1\n    while position >= 0 and values[position] > current:\n        values[position + 1] = values[position]\n        position -= 1\n    values[position + 1] = current",
+      "syntaxNotes": [
+        { "part": "adjacent swap", "explanation": "Bubble sort moves larger values toward the end." },
+        { "part": "minimum selection", "explanation": "Selection sort chooses the next smallest value." },
+        { "part": "sorted prefix", "explanation": "Insertion sort maintains an ordered prefix." }
+      ],
+      "exampleCode": "values = [4, 2, 3]\nfor i in range(1, len(values)):\n    current = values[i]\n    j = i - 1\n    while j >= 0 and values[j] > current:\n        values[j + 1] = values[j]\n        j -= 1\n    values[j + 1] = current\nprint(values)",
+      "expectedOutput": "[2, 3, 4]",
+      "mistakes": [
+        { "wrong": "Moving insertion values without saving the current item.", "correct": "Save current before shifting.", "explanation": "Shifts overwrite array positions." },
+        { "wrong": "Expecting quadratic sorts to scale to huge lists.", "correct": "Use built-in sorted for production-sized data.", "explanation": "These educational algorithms take O(n squared) time." }
+      ],
+      "practiceSlugs": ["d11-sort-bubble", "d11-sort-selection", "d11-sort-insertion"],
+      "mcqs": [
+        { "prompt": "Which sort swaps adjacent out-of-order values?", "options": ["Bubble sort", "Selection sort", "Binary search", "Merge sort"], "correctIndex": 0, "explanation": "Bubble sort compares and swaps neighbors." },
+        { "prompt": "What does selection sort choose each pass?", "options": ["The minimum remaining item", "A random pivot", "The middle key", "A dictionary value"], "correctIndex": 0, "explanation": "It selects the smallest remaining value for the next position." },
+        { "prompt": "What does insertion sort maintain?", "options": ["A sorted prefix", "A hash set", "A recursion stack only", "An unsorted suffix only"], "correctIndex": 0, "explanation": "Each new item is inserted into the already sorted prefix." },
+        { "prompt": "What is the usual worst-case time of these elementary sorts?", "options": ["O(n squared)", "O(log n)", "O(1)", "O(n log log n)"], "correctIndex": 0, "explanation": "Their nested comparisons lead to quadratic growth." }
+      ]
+    },
+    {
+      "slug": "merge-sort",
+      "dayNumber": 12,
+      "title": "Merge sort",
+      "difficulty": "Advanced",
+      "category": "Algorithms",
+      "explanation": "Merge sort divides a list into halves, sorts each half recursively, then merges the sorted halves. It runs in O(n log n) time and needs extra space.",
+      "realWorldAnalogy": "Sort two small, ordered piles, then repeatedly combine them by choosing the smaller visible card.",
+      "syntax": "middle = len(values) // 2\nleft = merge_sort(values[:middle])\nright = merge_sort(values[middle:])\nreturn merge(left, right)",
+      "syntaxNotes": [
+        { "part": "divide", "explanation": "Split the input into smaller parts." },
+        { "part": "base case", "explanation": "A list of zero or one item is already sorted." },
+        { "part": "merge", "explanation": "Combine sorted halves in order." }
+      ],
+      "exampleCode": "def merge_sort(values):\n    if len(values) <= 1:\n        return values\n    middle = len(values) // 2\n    left = merge_sort(values[:middle])\n    right = merge_sort(values[middle:])\n    result = []\n    while left and right:\n        result.append(left.pop(0) if left[0] <= right[0] else right.pop(0))\n    return result + left + right\nprint(merge_sort([4, 1, 3, 2]))",
+      "expectedOutput": "[1, 2, 3, 4]",
+      "mistakes": [
+        { "wrong": "Missing the zero/one-item base case.", "correct": "Return lists of length at most one.", "explanation": "The recursive problem must eventually stop." },
+        { "wrong": "Appending the remaining tail before comparing both heads.", "correct": "Merge until one side is empty, then append the tail.", "explanation": "The merge step preserves sorted order." }
+      ],
+      "practiceSlugs": ["d12-merge-two", "d12-merge-sort", "d12-merge-inversions"],
+      "mcqs": [
+        { "prompt": "What is merge sort's time complexity?", "options": ["O(n log n)", "O(n squared)", "O(1)", "O(log n)"], "correctIndex": 0, "explanation": "There are logarithmic levels of splitting and linear merging per level." },
+        { "prompt": "What is the base case?", "options": ["A list of length at most one", "A list of length ten", "An empty function", "A sorted dictionary"], "correctIndex": 0, "explanation": "Zero or one item is already sorted." },
+        { "prompt": "What does merge do?", "options": ["Combines two sorted lists in order", "Finds a pivot", "Searches a tree", "Counts characters"], "correctIndex": 0, "explanation": "The merge step chooses the next smallest head." },
+        { "prompt": "What tradeoff does merge sort commonly have?", "options": ["Extra memory for merging", "No recursion", "Quadratic time always", "It cannot handle duplicates"], "correctIndex": 0, "explanation": "A temporary result list uses additional space." }
+      ]
+    },
+    {
+      "slug": "quick-sort",
+      "dayNumber": 12,
+      "title": "Quick sort and partitioning",
+      "difficulty": "Advanced",
+      "category": "Algorithms",
+      "explanation": "Quick sort selects a pivot, partitions values into lower and higher groups, then recursively sorts those groups. Its average time is O(n log n), while a poor pivot can cause O(n squared).",
+      "realWorldAnalogy": "Choose a divider card, place smaller cards on one side and larger cards on the other, then sort each side.",
+      "syntax": "pivot = values[-1]\nless = [x for x in values[:-1] if x <= pivot]\ngreater = [x for x in values[:-1] if x > pivot]\nreturn quick_sort(less) + [pivot] + quick_sort(greater)",
+      "syntaxNotes": [
+        { "part": "pivot", "explanation": "A chosen value used to divide the input." },
+        { "part": "partition", "explanation": "Groups values on either side of the pivot." },
+        { "part": "recursive calls", "explanation": "Sort each partition and combine the results." }
+      ],
+      "exampleCode": "def quick_sort(values):\n    if len(values) <= 1:\n        return values\n    pivot = values[-1]\n    left = [value for value in values[:-1] if value <= pivot]\n    right = [value for value in values[:-1] if value > pivot]\n    return quick_sort(left) + [pivot] + quick_sort(right)\nprint(quick_sort([4, 1, 3, 2]))",
+      "expectedOutput": "[1, 2, 3, 4]",
+      "mistakes": [
+        { "wrong": "Including the pivot in a recursive partition unchanged.", "correct": "Remove the pivot before partitioning.", "explanation": "The recursive input must get smaller." },
+        { "wrong": "Claiming quick sort is always O(n log n).", "correct": "Mention average O(n log n), worst O(n squared).", "explanation": "Highly unbalanced partitions cause quadratic work." }
+      ],
+      "practiceSlugs": ["d12-quick-partition", "d12-quick-sort", "d12-quick-select"],
+      "mcqs": [
+        { "prompt": "What is a pivot used for?", "options": ["Partitioning values", "Measuring string length", "Creating a tuple", "Terminating recursion"], "correctIndex": 0, "explanation": "Values are divided relative to the pivot." },
+        { "prompt": "What is quick sort's average time?", "options": ["O(n log n)", "O(n squared)", "O(1)", "O(log n)"], "correctIndex": 0, "explanation": "Balanced partitions yield logarithmic depth and linear work per level." },
+        { "prompt": "What can cause quick sort's worst case?", "options": ["Repeatedly unbalanced partitions", "Using integers", "A list of two items", "A base case"], "correctIndex": 0, "explanation": "Bad pivots can leave one partition nearly the full list." },
+        { "prompt": "What must recursive partitions do?", "options": ["Become smaller than the original", "Keep the pivot forever", "Be dictionaries", "Have equal lengths always"], "correctIndex": 0, "explanation": "Shrinking partitions guarantee progress toward the base case." }
+      ]
+    },
+    {
+      "slug": "algorithm-complexity",
+      "dayNumber": 12,
+      "title": "Compare algorithm growth",
+      "difficulty": "Intermediate",
+      "category": "Algorithms",
+      "explanation": "Time complexity describes how work grows as input grows. Linear search is O(n); binary search is O(log n) on sorted input. Big-O focuses on growth rather than exact machine time.",
+      "realWorldAnalogy": "Complexity estimates how a queue of work grows: doubling the items roughly doubles a linear scan, but adds only one step to a halving search.",
+      "syntax": "checks = 0\nfor value in values:\n    checks += 1\n    if value == target:\n        break",
+      "syntaxNotes": [
+        { "part": "input size n", "explanation": "The quantity used to discuss growth." },
+        { "part": "O(n)", "explanation": "Work grows proportionally to input size." },
+        { "part": "O(log n)", "explanation": "Work grows by repeatedly reducing the search space." }
+      ],
+      "exampleCode": "values = [2, 4, 6, 8]\ntarget = 6\nchecks = 0\nfor value in values:\n    checks += 1\n    if value == target:\n        break\nprint(checks)",
+      "expectedOutput": "3",
+      "mistakes": [
+        { "wrong": "Calling an algorithm O(1) because one small test was fast.", "correct": "Analyze how operations grow with input size.", "explanation": "Big-O describes scaling, not one timing." },
+        { "wrong": "Ignoring binary search's sorted-input requirement.", "correct": "Include preconditions when comparing algorithms.", "explanation": "The faster method depends on valid sorted data." }
+      ],
+      "practiceSlugs": ["d12-count-linear-checks", "d12-count-halvings", "d12-growth-class"],
+      "mcqs": [
+        { "prompt": "What does Big-O describe?", "options": ["Asymptotic growth of work", "Exact run time on one computer", "Memory addresses", "The output format"], "correctIndex": 0, "explanation": "Big-O summarizes growth as input size increases." },
+        { "prompt": "What is linear search complexity?", "options": ["O(n)", "O(log n)", "O(1) always", "O(n squared) always"], "correctIndex": 0, "explanation": "It may examine every input item." },
+        { "prompt": "What does binary search require?", "options": ["Sorted input", "A nested dictionary", "Unique strings", "A recursive language"], "correctIndex": 0, "explanation": "It relies on sorted order to discard half the range." },
+        { "prompt": "If input doubles, what does linear growth roughly do?", "options": ["Doubles the work", "Leaves work constant", "Squares the input always", "Halves the work"], "correctIndex": 0, "explanation": "Linear work is proportional to input size." }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "slug": "d9-function-greet",
+      "conceptSlug": "functions-basics",
+      "dayNumber": 9,
+      "title": "Write a greeting function",
+      "statement": "Define greet(name) to return Hello, NAME! Read a name, call the function, and print its returned value.",
+      "inputFormat": "One line containing a name.",
+      "outputFormat": "Hello, NAME!",
+      "constraints": "Name is one word.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Define a function with one parameter.", "Bigger hint: Build the greeting with an f-string and return it.", "Near-solution: Return f\"Hello, {name}!\" and print greet(input())."],
+      "referenceSolution": "def greet(name):\n    return f\"Hello, {name}!\"\nprint(greet(input()))",
+      "testCases": [
+        { "stdin": "Asha", "expectedOutput": "Hello, Asha!", "visible": true },
+        { "stdin": "Ravi", "expectedOutput": "Hello, Ravi!", "visible": true },
+        { "stdin": "Mina", "expectedOutput": "Hello, Mina!", "visible": true },
+        { "stdin": "Bo", "expectedOutput": "Hello, Bo!", "visible": false },
+        { "stdin": "Tara", "expectedOutput": "Hello, Tara!", "visible": false },
+        { "stdin": "Lee", "expectedOutput": "Hello, Lee!", "visible": false }
+      ]
+    },
+    {
+      "slug": "d9-function-add",
+      "conceptSlug": "functions-basics",
+      "dayNumber": 9,
+      "title": "Return the sum",
+      "statement": "Define add(a, b) to return the sum of two integers. Read two integers, call add, and print the result.",
+      "inputFormat": "Two integer lines.",
+      "outputFormat": "One integer sum.",
+      "constraints": "Each integer is between -100000 and 100000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Define a function with two parameters.", "Bigger hint: Return a + b from the function.", "Near-solution: Print add(int(input()), int(input()))."],
+      "referenceSolution": "def add(a, b):\n    return a + b\nprint(add(int(input()), int(input())))",
+      "testCases": [
+        { "stdin": "2\n3", "expectedOutput": "5", "visible": true },
+        { "stdin": "-5\n8", "expectedOutput": "3", "visible": true },
+        { "stdin": "0\n0", "expectedOutput": "0", "visible": true },
+        { "stdin": "100\n200", "expectedOutput": "300", "visible": false },
+        { "stdin": "-7\n-4", "expectedOutput": "-11", "visible": false },
+        { "stdin": "999\n1", "expectedOutput": "1000", "visible": false }
+      ]
+    },
+    {
+      "slug": "d9-function-report",
+      "conceptSlug": "functions-basics",
+      "dayNumber": 9,
+      "title": "Format a function report",
+      "statement": "Define describe(name, score) to return NAME scored SCORE. Read the name and score, call the function, and print its result.",
+      "inputFormat": "Line 1: one-word name. Line 2: integer score.",
+      "outputFormat": "NAME scored SCORE",
+      "constraints": "0 <= score <= 100.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: The function should return a string.", "Bigger hint: Use an f-string inside describe.", "Near-solution: Return f\"{name} scored {score}\" and print the call."],
+      "referenceSolution": "def describe(name, score):\n    return f\"{name} scored {score}\"\nname = input()\nscore = int(input())\nprint(describe(name, score))",
+      "testCases": [
+        { "stdin": "Mina\n90", "expectedOutput": "Mina scored 90", "visible": true },
+        { "stdin": "Ravi\n0", "expectedOutput": "Ravi scored 0", "visible": true },
+        { "stdin": "Lee\n100", "expectedOutput": "Lee scored 100", "visible": true },
+        { "stdin": "Asha\n75", "expectedOutput": "Asha scored 75", "visible": false },
+        { "stdin": "Bo\n1", "expectedOutput": "Bo scored 1", "visible": false },
+        { "stdin": "Tara\n42", "expectedOutput": "Tara scored 42", "visible": false }
+      ]
+    },
+    {
+      "slug": "d9-args-default",
+      "conceptSlug": "function-arguments",
+      "dayNumber": 9,
+      "title": "Use a default greeting",
+      "statement": "Define greet(name, greeting=\"Hello\") and return the greeting. Read a name and a greeting line; use the default when the second line is dash.",
+      "inputFormat": "Two lines: name, then greeting or -.",
+      "outputFormat": "GREETING, NAME!",
+      "constraints": "Inputs are single words.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Give greeting a default parameter value.", "Bigger hint: Replace the dash with the default text before calling.", "Near-solution: Call greet(name) for dash; otherwise call greet(name, greeting)."],
+      "referenceSolution": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\nname = input()\ngreeting = input()\nprint(greet(name) if greeting == \"-\" else greet(name, greeting))",
+      "testCases": [
+        { "stdin": "Asha\n-", "expectedOutput": "Hello, Asha!", "visible": true },
+        { "stdin": "Ravi\nHi", "expectedOutput": "Hi, Ravi!", "visible": true },
+        { "stdin": "Mina\nWelcome", "expectedOutput": "Welcome, Mina!", "visible": true },
+        { "stdin": "Bo\n-", "expectedOutput": "Hello, Bo!", "visible": false },
+        { "stdin": "Lee\nHey", "expectedOutput": "Hey, Lee!", "visible": false },
+        { "stdin": "Tara\n-", "expectedOutput": "Hello, Tara!", "visible": false }
+      ]
+    },
+    {
+      "slug": "d9-args-keyword",
+      "conceptSlug": "function-arguments",
+      "dayNumber": 9,
+      "title": "Call an area function by keyword",
+      "statement": "Define area(width, height) and call it with keyword arguments read from input.",
+      "inputFormat": "Two positive integer lines: width, height.",
+      "outputFormat": "One integer area.",
+      "constraints": "1 <= width,height <= 10000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Define a function with width and height parameters.", "Bigger hint: Call the function using width=value and height=value.", "Near-solution: Print area(width=w, height=h)."],
+      "referenceSolution": "def area(width, height):\n    return width * height\nw = int(input())\nh = int(input())\nprint(area(height=h, width=w))",
+      "testCases": [
+        { "stdin": "3\n4", "expectedOutput": "12", "visible": true },
+        { "stdin": "1\n9", "expectedOutput": "9", "visible": true },
+        { "stdin": "5\n5", "expectedOutput": "25", "visible": true },
+        { "stdin": "12\n7", "expectedOutput": "84", "visible": false },
+        { "stdin": "2\n100", "expectedOutput": "200", "visible": false },
+        { "stdin": "8\n6", "expectedOutput": "48", "visible": false }
+      ]
+    },
+    {
+      "slug": "d9-args-flexible",
+      "conceptSlug": "function-arguments",
+      "dayNumber": 9,
+      "title": "Sum flexible positional arguments",
+      "statement": "Define total(*values) to return the sum of any number of integers. Read a count and that many integers, unpack them into the function, and print the total.",
+      "inputFormat": "First line: count n. Next n lines: integers.",
+      "outputFormat": "One integer sum.",
+      "constraints": "0 <= n <= 100; values are between -1000 and 1000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: *values collects positional arguments.", "Bigger hint: Read values into a list and unpack it with * when calling.", "Near-solution: Define total(*values): return sum(values)."],
+      "referenceSolution": "def total(*values):\n    return sum(values)\ncount = int(input())\nvalues = [int(input()) for _ in range(count)]\nprint(total(*values))",
+      "testCases": [
+        { "stdin": "3\n1\n2\n3", "expectedOutput": "6", "visible": true },
+        { "stdin": "0", "expectedOutput": "0", "visible": true },
+        { "stdin": "2\n-5\n8", "expectedOutput": "3", "visible": true },
+        { "stdin": "1\n9", "expectedOutput": "9", "visible": false },
+        { "stdin": "4\n5\n5\n5\n5", "expectedOutput": "20", "visible": false },
+        { "stdin": "3\n-1\n-2\n-3", "expectedOutput": "-6", "visible": false }
+      ]
+    },
+    {
+      "slug": "d9-scope-local",
+      "conceptSlug": "function-scope-lambda",
+      "dayNumber": 9,
+      "title": "Read a local value",
+      "statement": "Define a function that creates a local label and returns it. Print the returned label.",
+      "inputFormat": "One line containing a label.",
+      "outputFormat": "The same label.",
+      "constraints": "Input is one word.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Assign the input to a local name inside the function.", "Bigger hint: Return the local name.", "Near-solution: Define get_label(value), assign label = value, and return label."],
+      "referenceSolution": "def get_label(value):\n    label = value\n    return label\nprint(get_label(input()))",
+      "testCases": [
+        { "stdin": "alpha", "expectedOutput": "alpha", "visible": true },
+        { "stdin": "python", "expectedOutput": "python", "visible": true },
+        { "stdin": "scope", "expectedOutput": "scope", "visible": true },
+        { "stdin": "local", "expectedOutput": "local", "visible": false },
+        { "stdin": "value", "expectedOutput": "value", "visible": false },
+        { "stdin": "name", "expectedOutput": "name", "visible": false }
+      ]
+    },
+    {
+      "slug": "d9-lambda-square",
+      "conceptSlug": "function-scope-lambda",
+      "dayNumber": 9,
+      "title": "Square values with a lambda",
+      "statement": "Read integers and use a lambda with map to print their squares.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "Space-separated squares.",
+      "constraints": "1 to 100 values between -10000 and 10000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Convert the line to integers.", "Bigger hint: map applies a function to every value.", "Near-solution: Use list(map(lambda x: x * x, values))."],
+      "referenceSolution": "values = list(map(int, input().split()))\nprint(*map(lambda x: x * x, values))",
+      "testCases": [
+        { "stdin": "1 2 3", "expectedOutput": "1 4 9", "visible": true },
+        { "stdin": "-2 0", "expectedOutput": "4 0", "visible": true },
+        { "stdin": "5", "expectedOutput": "25", "visible": true },
+        { "stdin": "3 4", "expectedOutput": "9 16", "visible": false },
+        { "stdin": "-1 -3", "expectedOutput": "1 9", "visible": false },
+        { "stdin": "0 10", "expectedOutput": "0 100", "visible": false }
+      ]
+    },
+    {
+      "slug": "d9-higher-order-map",
+      "conceptSlug": "function-scope-lambda",
+      "dayNumber": 9,
+      "title": "Apply an operation function",
+      "statement": "Define apply(values, operation) to apply the supplied function to each value. Read integers and an operation word: double or increment.",
+      "inputFormat": "Line 1: integers. Line 2: double or increment.",
+      "outputFormat": "Transformed integers separated by spaces.",
+      "constraints": "1 to 100 values between -1000 and 1000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: The operation parameter is itself callable.", "Bigger hint: Use map(operation, values).", "Near-solution: Pass a lambda for the selected operation and print the returned list."],
+      "referenceSolution": "def apply(values, operation):\n    return list(map(operation, values))\nvalues = list(map(int, input().split()))\nmode = input()\noperation = (lambda x: x * 2) if mode == \"double\" else (lambda x: x + 1)\nprint(*apply(values, operation))",
+      "testCases": [
+        { "stdin": "1 2 3\ndouble", "expectedOutput": "2 4 6", "visible": true },
+        { "stdin": "-1 0\nincrement", "expectedOutput": "0 1", "visible": true },
+        { "stdin": "5\ndouble", "expectedOutput": "10", "visible": true },
+        { "stdin": "4 8\nincrement", "expectedOutput": "5 9", "visible": false },
+        { "stdin": "-3 -2\ndouble", "expectedOutput": "-6 -4", "visible": false },
+        { "stdin": "0\nincrement", "expectedOutput": "1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d10-recursive-factorial",
+      "conceptSlug": "recursion-number-algorithms",
+      "dayNumber": 10,
+      "title": "Calculate factorial recursively",
+      "statement": "Write a recursive factorial function and print n factorial.",
+      "inputFormat": "One integer n.",
+      "outputFormat": "One integer n!.",
+      "constraints": "0 <= n <= 12.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: 0! and 1! are both 1.", "Bigger hint: For n > 1, return n times factorial(n - 1).", "Near-solution: Add a base case for n <= 1."],
+      "referenceSolution": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\nprint(factorial(int(input())))",
+      "testCases": [
+        { "stdin": "0", "expectedOutput": "1", "visible": true },
+        { "stdin": "1", "expectedOutput": "1", "visible": true },
+        { "stdin": "5", "expectedOutput": "120", "visible": true },
+        { "stdin": "3", "expectedOutput": "6", "visible": false },
+        { "stdin": "8", "expectedOutput": "40320", "visible": false },
+        { "stdin": "12", "expectedOutput": "479001600", "visible": false }
+      ]
+    },
+    {
+      "slug": "d10-prime-check",
+      "conceptSlug": "recursion-number-algorithms",
+      "dayNumber": 10,
+      "title": "Check for a prime",
+      "statement": "Read an integer and print prime if it has exactly two positive divisors; otherwise print not prime.",
+      "inputFormat": "One integer n.",
+      "outputFormat": "prime or not prime.",
+      "constraints": "0 <= n <= 100000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Values below 2 are not prime.", "Bigger hint: Check divisors from 2 through the square root.", "Near-solution: Stop when divisor * divisor exceeds n."],
+      "referenceSolution": "n = int(input())\nprime = n >= 2\nfor divisor in range(2, int(n ** 0.5) + 1):\n    if n % divisor == 0:\n        prime = False\n        break\nprint(\"prime\" if prime else \"not prime\")",
+      "testCases": [
+        { "stdin": "2", "expectedOutput": "prime", "visible": true },
+        { "stdin": "9", "expectedOutput": "not prime", "visible": true },
+        { "stdin": "1", "expectedOutput": "not prime", "visible": true },
+        { "stdin": "97", "expectedOutput": "prime", "visible": false },
+        { "stdin": "0", "expectedOutput": "not prime", "visible": false },
+        { "stdin": "100", "expectedOutput": "not prime", "visible": false }
+      ]
+    },
+    {
+      "slug": "d10-armstrong-check",
+      "conceptSlug": "recursion-number-algorithms",
+      "dayNumber": 10,
+      "title": "Check an Armstrong number",
+      "statement": "A non-negative integer is an Armstrong number when the sum of each digit raised to the number of digits equals the original number. Print yes or no.",
+      "inputFormat": "One non-negative integer.",
+      "outputFormat": "yes or no.",
+      "constraints": "0 <= n <= 1000000000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Convert the number to text to inspect its digits.", "Bigger hint: Raise each digit to len(text), then sum.", "Near-solution: Compare that sum to the original integer."],
+      "referenceSolution": "text = input()\npower = len(text)\ntotal = sum(int(digit) ** power for digit in text)\nprint(\"yes\" if total == int(text) else \"no\")",
+      "testCases": [
+        { "stdin": "153", "expectedOutput": "yes", "visible": true },
+        { "stdin": "10", "expectedOutput": "no", "visible": true },
+        { "stdin": "0", "expectedOutput": "yes", "visible": true },
+        { "stdin": "9474", "expectedOutput": "yes", "visible": false },
+        { "stdin": "370", "expectedOutput": "yes", "visible": false },
+        { "stdin": "123", "expectedOutput": "no", "visible": false }
+      ]
+    },
+    {
+      "slug": "d10-pattern-star-row",
+      "conceptSlug": "pattern-star-number",
+      "dayNumber": 10,
+      "title": "Print a row of stars",
+      "statement": "Read n and print one row containing exactly n asterisks.",
+      "inputFormat": "One positive integer n.",
+      "outputFormat": "One line of n asterisks.",
+      "constraints": "1 <= n <= 1000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Convert input to int.", "Bigger hint: Python repeats strings with *.", "Near-solution: Print \"*\" * n."],
+      "referenceSolution": "n = int(input())\nprint(\"*\" * n)",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "*", "visible": true },
+        { "stdin": "3", "expectedOutput": "***", "visible": true },
+        { "stdin": "5", "expectedOutput": "*****", "visible": true },
+        { "stdin": "2", "expectedOutput": "**", "visible": false },
+        { "stdin": "8", "expectedOutput": "********", "visible": false },
+        { "stdin": "10", "expectedOutput": "**********", "visible": false }
+      ]
+    },
+    {
+      "slug": "d10-pattern-number-row",
+      "conceptSlug": "pattern-star-number",
+      "dayNumber": 10,
+      "title": "Print repeated row numbers",
+      "statement": "Read a row number and width. Print the row number repeated width times, separated by spaces.",
+      "inputFormat": "Two positive integer lines: row number and width.",
+      "outputFormat": "The row number repeated width times with single spaces.",
+      "constraints": "1 <= row,width <= 100.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Build one string for the row.", "Bigger hint: Convert the row number to text before repeating it.", "Near-solution: Print the row value joined width times with spaces."],
+      "referenceSolution": "row = input()\nwidth = int(input())\nprint(\" \".join([row] * width))",
+      "testCases": [
+        { "stdin": "2\n3", "expectedOutput": "2 2 2", "visible": true },
+        { "stdin": "5\n1", "expectedOutput": "5", "visible": true },
+        { "stdin": "10\n2", "expectedOutput": "10 10", "visible": true },
+        { "stdin": "7\n4", "expectedOutput": "7 7 7 7", "visible": false },
+        { "stdin": "1\n5", "expectedOutput": "1 1 1 1 1", "visible": false },
+        { "stdin": "9\n3", "expectedOutput": "9 9 9", "visible": false }
+      ]
+    },
+    {
+      "slug": "d10-pattern-number-triangle",
+      "conceptSlug": "pattern-star-number",
+      "dayNumber": 10,
+      "title": "Print a number triangle",
+      "statement": "For each row from 1 to n, print the row number repeated that many times, separated by spaces.",
+      "inputFormat": "One positive integer n.",
+      "outputFormat": "n lines, where line r contains r copies of r.",
+      "constraints": "1 <= n <= 100.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: The outer loop chooses a row from 1 to n.", "Bigger hint: Build each row from the current row number repeated row times.", "Near-solution: Join [str(row)] * row with spaces and print it."],
+      "referenceSolution": "n = int(input())\nfor row in range(1, n + 1):\n    print(\" \".join([str(row)] * row))",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "1", "visible": true },
+        { "stdin": "3", "expectedOutput": "1\n2 2\n3 3 3", "visible": true },
+        { "stdin": "2", "expectedOutput": "1\n2 2", "visible": true },
+        { "stdin": "4", "expectedOutput": "1\n2 2\n3 3 3\n4 4 4 4", "visible": false },
+        { "stdin": "5", "expectedOutput": "1\n2 2\n3 3 3\n4 4 4 4\n5 5 5 5 5", "visible": false },
+        { "stdin": "6", "expectedOutput": "1\n2 2\n3 3 3\n4 4 4 4\n5 5 5 5 5\n6 6 6 6 6 6", "visible": false }
+      ]
+    },
+    {
+      "slug": "d10-pattern-pyramid",
+      "conceptSlug": "pattern-pyramid-diamond",
+      "dayNumber": 10,
+      "title": "Print a centered pyramid",
+      "statement": "Read a height and print a centered pyramid of asterisks with odd row widths.",
+      "inputFormat": "One positive integer height.",
+      "outputFormat": "Rows use increasing odd numbers of stars, centered with leading spaces.",
+      "constraints": "1 <= height <= 50.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: The number of stars grows by two per row.", "Bigger hint: Stars are 2 * row - 1 and spaces are height - row.", "Near-solution: Print spaces followed by stars for each row."],
+      "referenceSolution": "height = int(input())\nfor row in range(1, height + 1):\n    print(\" \" * (height - row) + \"*\" * (2 * row - 1))",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "*", "visible": true },
+        { "stdin": "2", "expectedOutput": " *\n***", "visible": true },
+        { "stdin": "3", "expectedOutput": "  *\n ***\n*****", "visible": true },
+        { "stdin": "4", "expectedOutput": "   *\n  ***\n *****\n*******", "visible": false },
+        { "stdin": "5", "expectedOutput": "    *\n   ***\n  *****\n *******\n*********", "visible": false },
+        { "stdin": "6", "expectedOutput": "     *\n    ***\n   *****\n  *******\n *********\n***********", "visible": false }
+      ]
+    },
+    {
+      "slug": "d10-pattern-inverted",
+      "conceptSlug": "pattern-pyramid-diamond",
+      "dayNumber": 10,
+      "title": "Print an inverted pyramid",
+      "statement": "Read a height and print an inverted centered pyramid whose rows shrink by two stars.",
+      "inputFormat": "One positive integer height.",
+      "outputFormat": "Start with 2*height-1 stars and decrease by two each row, adding leading spaces.",
+      "constraints": "1 <= height <= 50.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Begin with the widest row.", "Bigger hint: Iterate row from height down to 1.", "Near-solution: Use height-row spaces and 2*row-1 stars."],
+      "referenceSolution": "height = int(input())\nfor row in range(height, 0, -1):\n    print(\" \" * (height - row) + \"*\" * (2 * row - 1))",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "*", "visible": true },
+        { "stdin": "2", "expectedOutput": "***\n *", "visible": true },
+        { "stdin": "3", "expectedOutput": "*****\n ***\n  *", "visible": true },
+        { "stdin": "4", "expectedOutput": "*******\n *****\n  ***\n   *", "visible": false },
+        { "stdin": "5", "expectedOutput": "*********\n *******\n  *****\n   ***\n    *", "visible": false },
+        { "stdin": "6", "expectedOutput": "***********\n *********\n  *******\n   *****\n    ***\n     *", "visible": false }
+      ]
+    },
+    {
+      "slug": "d10-pattern-diamond",
+      "conceptSlug": "pattern-pyramid-diamond",
+      "dayNumber": 10,
+      "title": "Print a diamond",
+      "statement": "Read the height of the top half and print a centered diamond of asterisks. The bottom half excludes the repeated widest row.",
+      "inputFormat": "One positive integer height.",
+      "outputFormat": "A pyramid followed by its inverted lower half.",
+      "constraints": "1 <= height <= 25.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Print the expanding half first.", "Bigger hint: Print a descending range from height-1 to 1 for the lower half.", "Near-solution: Use the same spaces and odd-star formulas in both loops."],
+      "referenceSolution": "height = int(input())\nfor row in range(1, height + 1):\n    print(\" \" * (height - row) + \"*\" * (2 * row - 1))\nfor row in range(height - 1, 0, -1):\n    print(\" \" * (height - row) + \"*\" * (2 * row - 1))",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "*", "visible": true },
+        { "stdin": "2", "expectedOutput": " *\n***\n *", "visible": true },
+        { "stdin": "3", "expectedOutput": "  *\n ***\n*****\n ***\n  *", "visible": true },
+        { "stdin": "4", "expectedOutput": "   *\n  ***\n *****\n*******\n *****\n  ***\n   *", "visible": false },
+        { "stdin": "5", "expectedOutput": "    *\n   ***\n  *****\n *******\n*********\n *******\n  *****\n   ***\n    *", "visible": false },
+        { "stdin": "6", "expectedOutput": "     *\n    ***\n   *****\n  *******\n *********\n***********\n *********\n  *******\n   *****\n    ***\n     *", "visible": false }
+      ]
+    },
+    {
+      "slug": "d11-gcd-two",
+      "conceptSlug": "gcd-lcm",
+      "dayNumber": 11,
+      "title": "Find the greatest common divisor",
+      "statement": "Read two non-negative integers and print their greatest common divisor using the Euclidean algorithm.",
+      "inputFormat": "Two non-negative integer lines.",
+      "outputFormat": "One integer GCD.",
+      "constraints": "0 <= a,b <= 1000000000; at least one is positive.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Repeat while the second value is not zero.", "Bigger hint: Replace the pair with b and a % b.", "Near-solution: Print a after the loop ends."],
+      "referenceSolution": "a = int(input())\nb = int(input())\nwhile b:\n    a, b = b, a % b\nprint(a)",
+      "testCases": [
+        { "stdin": "12\n8", "expectedOutput": "4", "visible": true },
+        { "stdin": "7\n3", "expectedOutput": "1", "visible": true },
+        { "stdin": "9\n0", "expectedOutput": "9", "visible": true },
+        { "stdin": "48\n18", "expectedOutput": "6", "visible": false },
+        { "stdin": "100\n25", "expectedOutput": "25", "visible": false },
+        { "stdin": "1\n1000", "expectedOutput": "1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d11-lcm-two",
+      "conceptSlug": "gcd-lcm",
+      "dayNumber": 11,
+      "title": "Find the least common multiple",
+      "statement": "Read two positive integers and print their least common multiple.",
+      "inputFormat": "Two positive integer lines.",
+      "outputFormat": "One integer LCM.",
+      "constraints": "1 <= a,b <= 1000000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Find the GCD first.", "Bigger hint: LCM is a // GCD * b.", "Near-solution: Use the Euclidean loop, then print a // gcd * b."],
+      "referenceSolution": "a = int(input())\nb = int(input())\nfirst, second = a, b\nwhile second:\n    first, second = second, first % second\nprint(a // first * b)",
+      "testCases": [
+        { "stdin": "4\n6", "expectedOutput": "12", "visible": true },
+        { "stdin": "5\n7", "expectedOutput": "35", "visible": true },
+        { "stdin": "9\n3", "expectedOutput": "9", "visible": true },
+        { "stdin": "12\n18", "expectedOutput": "36", "visible": false },
+        { "stdin": "1\n10", "expectedOutput": "10", "visible": false },
+        { "stdin": "20\n25", "expectedOutput": "100", "visible": false }
+      ]
+    },
+    {
+      "slug": "d11-gcd-lcm",
+      "conceptSlug": "gcd-lcm",
+      "dayNumber": 11,
+      "title": "Report GCD and LCM",
+      "statement": "Read two positive integers and print their GCD and LCM on separate lines.",
+      "inputFormat": "Two positive integer lines.",
+      "outputFormat": "GCD: VALUE then LCM: VALUE.",
+      "constraints": "1 <= a,b <= 1000000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Preserve the original numbers before the GCD loop.", "Bigger hint: Use the final GCD to calculate the LCM.", "Near-solution: Print both labeled results."],
+      "referenceSolution": "a = int(input())\nb = int(input())\nx, y = a, b\nwhile y:\n    x, y = y, x % y\nprint(f\"GCD: {x}\")\nprint(f\"LCM: {a // x * b}\")",
+      "testCases": [
+        { "stdin": "12\n8", "expectedOutput": "GCD: 4\nLCM: 24", "visible": true },
+        { "stdin": "5\n7", "expectedOutput": "GCD: 1\nLCM: 35", "visible": true },
+        { "stdin": "9\n3", "expectedOutput": "GCD: 3\nLCM: 9", "visible": true },
+        { "stdin": "20\n30", "expectedOutput": "GCD: 10\nLCM: 60", "visible": false },
+        { "stdin": "1\n1", "expectedOutput": "GCD: 1\nLCM: 1", "visible": false },
+        { "stdin": "14\n21", "expectedOutput": "GCD: 7\nLCM: 42", "visible": false }
+      ]
+    },
+    {
+      "slug": "d11-search-linear",
+      "conceptSlug": "searching-linear-binary",
+      "dayNumber": 11,
+      "title": "Find a value with linear search",
+      "statement": "Read a list and target. Print the first index containing the target, or -1 if it is absent.",
+      "inputFormat": "Line 1: space-separated integers. Line 2: target.",
+      "outputFormat": "Zero-based index or -1.",
+      "constraints": "1 to 10000 values.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Check values in input order.", "Bigger hint: Use enumerate to get both index and value.", "Near-solution: Print the index and stop on the first match."],
+      "referenceSolution": "values = list(map(int, input().split()))\ntarget = int(input())\nanswer = -1\nfor index, value in enumerate(values):\n    if value == target:\n        answer = index\n        break\nprint(answer)",
+      "testCases": [
+        { "stdin": "4 7 9\n7", "expectedOutput": "1", "visible": true },
+        { "stdin": "2 3\n5", "expectedOutput": "-1", "visible": true },
+        { "stdin": "8\n8", "expectedOutput": "0", "visible": true },
+        { "stdin": "1 2 2 3\n2", "expectedOutput": "1", "visible": false },
+        { "stdin": "-1 0 1\n1", "expectedOutput": "2", "visible": false },
+        { "stdin": "5 6 7\n4", "expectedOutput": "-1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d11-search-binary",
+      "conceptSlug": "searching-linear-binary",
+      "dayNumber": 11,
+      "title": "Search a sorted list",
+      "statement": "Read a sorted list and target. Use binary search and print any matching zero-based index, or -1 if absent.",
+      "inputFormat": "Line 1: sorted space-separated integers. Line 2: target.",
+      "outputFormat": "Matching zero-based index or -1.",
+      "constraints": "1 to 10000 values in non-decreasing order.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Maintain left and right bounds.", "Bigger hint: Compare the middle item and discard half the range.", "Near-solution: Move left to middle+1 or right to middle-1."],
+      "referenceSolution": "values = list(map(int, input().split()))\ntarget = int(input())\nleft, right = 0, len(values) - 1\nanswer = -1\nwhile left <= right:\n    middle = (left + right) // 2\n    if values[middle] == target:\n        answer = middle\n        break\n    if values[middle] < target:\n        left = middle + 1\n    else:\n        right = middle - 1\nprint(answer)",
+      "testCases": [
+        { "stdin": "1 3 5 7 9\n5", "expectedOutput": "2", "visible": true },
+        { "stdin": "2 4 6\n3", "expectedOutput": "-1", "visible": true },
+        { "stdin": "-5 0 10\n-5", "expectedOutput": "0", "visible": true },
+        { "stdin": "1 2 3 4 5\n5", "expectedOutput": "4", "visible": false },
+        { "stdin": "0 0 0 1\n1", "expectedOutput": "3", "visible": false },
+        { "stdin": "-10 -2 4 8\n0", "expectedOutput": "-1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d11-search-first",
+      "conceptSlug": "searching-linear-binary",
+      "dayNumber": 11,
+      "title": "Find the first occurrence",
+      "statement": "Read a sorted list that may contain duplicates and a target. Use binary search to print the first matching index, or -1.",
+      "inputFormat": "Line 1: non-decreasing integers. Line 2: target.",
+      "outputFormat": "First zero-based index or -1.",
+      "constraints": "1 to 10000 values.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: A match does not mean you should stop immediately.", "Bigger hint: Save the match and continue searching to its left.", "Near-solution: On equality, set answer=middle and right=middle-1."],
+      "referenceSolution": "values = list(map(int, input().split()))\ntarget = int(input())\nleft, right = 0, len(values) - 1\nanswer = -1\nwhile left <= right:\n    middle = (left + right) // 2\n    if values[middle] >= target:\n        if values[middle] == target:\n            answer = middle\n        right = middle - 1\n    else:\n        left = middle + 1\nprint(answer)",
+      "testCases": [
+        { "stdin": "1 2 2 2 3\n2", "expectedOutput": "1", "visible": true },
+        { "stdin": "4 4 4\n4", "expectedOutput": "0", "visible": true },
+        { "stdin": "1 3 5\n2", "expectedOutput": "-1", "visible": true },
+        { "stdin": "0 0 1 1\n1", "expectedOutput": "2", "visible": false },
+        { "stdin": "-2 -2 -2 0\n-2", "expectedOutput": "0", "visible": false },
+        { "stdin": "1 2 3\n3", "expectedOutput": "2", "visible": false }
+      ]
+    },
+    {
+      "slug": "d11-sort-bubble",
+      "conceptSlug": "elementary-sorts",
+      "dayNumber": 11,
+      "title": "Sort with bubble sort",
+      "statement": "Sort the input integers in ascending order using bubble sort and print them.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "Sorted integers separated by spaces.",
+      "constraints": "1 to 100 values.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Compare adjacent values.", "Bigger hint: Swap when the left value is greater.", "Near-solution: Repeat passes until no swap occurs."],
+      "referenceSolution": "values = list(map(int, input().split()))\nfor end in range(len(values) - 1, 0, -1):\n    for index in range(end):\n        if values[index] > values[index + 1]:\n            values[index], values[index + 1] = values[index + 1], values[index]\nprint(*values)",
+      "testCases": [
+        { "stdin": "3 1 2", "expectedOutput": "1 2 3", "visible": true },
+        { "stdin": "5", "expectedOutput": "5", "visible": true },
+        { "stdin": "4 4 1", "expectedOutput": "1 4 4", "visible": true },
+        { "stdin": "-1 0 -3", "expectedOutput": "-3 -1 0", "visible": false },
+        { "stdin": "9 8 7 6", "expectedOutput": "6 7 8 9", "visible": false },
+        { "stdin": "2 1", "expectedOutput": "1 2", "visible": false }
+      ]
+    },
+    {
+      "slug": "d11-sort-selection",
+      "conceptSlug": "elementary-sorts",
+      "dayNumber": 11,
+      "title": "Sort with selection sort",
+      "statement": "Sort the input integers in ascending order using selection sort.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "Sorted integers separated by spaces.",
+      "constraints": "1 to 100 values.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Find the minimum in the unsorted suffix.", "Bigger hint: Swap that minimum into the current position.", "Near-solution: For each index, find the smallest later index and swap."],
+      "referenceSolution": "values = list(map(int, input().split()))\nfor index in range(len(values)):\n    smallest = index\n    for other in range(index + 1, len(values)):\n        if values[other] < values[smallest]:\n            smallest = other\n    values[index], values[smallest] = values[smallest], values[index]\nprint(*values)",
+      "testCases": [
+        { "stdin": "3 1 2", "expectedOutput": "1 2 3", "visible": true },
+        { "stdin": "0 -1", "expectedOutput": "-1 0", "visible": true },
+        { "stdin": "4 4 1", "expectedOutput": "1 4 4", "visible": true },
+        { "stdin": "8 2 6 1", "expectedOutput": "1 2 6 8", "visible": false },
+        { "stdin": "5", "expectedOutput": "5", "visible": false },
+        { "stdin": "9 7 8", "expectedOutput": "7 8 9", "visible": false }
+      ]
+    },
+    {
+      "slug": "d11-sort-insertion",
+      "conceptSlug": "elementary-sorts",
+      "dayNumber": 11,
+      "title": "Sort with insertion sort",
+      "statement": "Sort the input integers in ascending order using insertion sort.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "Sorted integers separated by spaces.",
+      "constraints": "1 to 100 values.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Treat the first value as a sorted prefix.", "Bigger hint: Shift larger prefix values right to make space.", "Near-solution: Save current, shift while previous > current, then insert current."],
+      "referenceSolution": "values = list(map(int, input().split()))\nfor index in range(1, len(values)):\n    current = values[index]\n    position = index - 1\n    while position >= 0 and values[position] > current:\n        values[position + 1] = values[position]\n        position -= 1\n    values[position + 1] = current\nprint(*values)",
+      "testCases": [
+        { "stdin": "3 1 2", "expectedOutput": "1 2 3", "visible": true },
+        { "stdin": "5 4 3", "expectedOutput": "3 4 5", "visible": true },
+        { "stdin": "1 1 0", "expectedOutput": "0 1 1", "visible": true },
+        { "stdin": "-2 5 -1", "expectedOutput": "-2 -1 5", "visible": false },
+        { "stdin": "8", "expectedOutput": "8", "visible": false },
+        { "stdin": "4 3 2 1", "expectedOutput": "1 2 3 4", "visible": false }
+      ]
+    },
+    {
+      "slug": "d12-merge-two",
+      "conceptSlug": "merge-sort",
+      "dayNumber": 12,
+      "title": "Merge two sorted lists",
+      "statement": "Read two sorted integer lists and merge them into one sorted list.",
+      "inputFormat": "Two lines of sorted space-separated integers.",
+      "outputFormat": "All values sorted and separated by spaces.",
+      "constraints": "Each line has at least one value; combined length at most 10000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Keep an index for each list.", "Bigger hint: Repeatedly append the smaller current value.", "Near-solution: After one list ends, append the other list's remaining tail."],
+      "referenceSolution": "a = list(map(int, input().split()))\nb = list(map(int, input().split()))\ni = j = 0\nresult = []\nwhile i < len(a) and j < len(b):\n    if a[i] <= b[j]:\n        result.append(a[i])\n        i += 1\n    else:\n        result.append(b[j])\n        j += 1\nresult.extend(a[i:])\nresult.extend(b[j:])\nprint(*result)",
+      "testCases": [
+        { "stdin": "1 3\n2 4", "expectedOutput": "1 2 3 4", "visible": true },
+        { "stdin": "1\n2", "expectedOutput": "1 2", "visible": true },
+        { "stdin": "2 2\n2 3", "expectedOutput": "2 2 2 3", "visible": true },
+        { "stdin": "-3 0\n-2 1", "expectedOutput": "-3 -2 0 1", "visible": false },
+        { "stdin": "1 2 3\n4 5", "expectedOutput": "1 2 3 4 5", "visible": false },
+        { "stdin": "5 9\n1 2 3", "expectedOutput": "1 2 3 5 9", "visible": false }
+      ]
+    },
+    {
+      "slug": "d12-merge-sort",
+      "conceptSlug": "merge-sort",
+      "dayNumber": 12,
+      "title": "Implement merge sort",
+      "statement": "Sort integers in ascending order using recursive merge sort.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "Sorted integers separated by spaces.",
+      "constraints": "1 to 500 values.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Return lists of length one unchanged.", "Bigger hint: Sort both halves recursively.", "Near-solution: Merge the two sorted halves with two indexes."],
+      "referenceSolution": "def merge_sort(values):\n    if len(values) <= 1:\n        return values\n    middle = len(values) // 2\n    left = merge_sort(values[:middle])\n    right = merge_sort(values[middle:])\n    result = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            j += 1\n    return result + left[i:] + right[j:]\nprint(*merge_sort(list(map(int, input().split()))))",
+      "testCases": [
+        { "stdin": "4 1 3 2", "expectedOutput": "1 2 3 4", "visible": true },
+        { "stdin": "5", "expectedOutput": "5", "visible": true },
+        { "stdin": "2 2 1", "expectedOutput": "1 2 2", "visible": true },
+        { "stdin": "-1 0 -3", "expectedOutput": "-3 -1 0", "visible": false },
+        { "stdin": "9 8 7 6", "expectedOutput": "6 7 8 9", "visible": false },
+        { "stdin": "1 3 2 5 4", "expectedOutput": "1 2 3 4 5", "visible": false }
+      ]
+    },
+    {
+      "slug": "d12-merge-inversions",
+      "conceptSlug": "merge-sort",
+      "dayNumber": 12,
+      "title": "Count out-of-order pairs",
+      "statement": "Count pairs i < j where values[i] > values[j]. Use a merge-sort-style divide and conquer algorithm.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "One integer inversion count.",
+      "constraints": "1 to 1000 values.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Count inversions within each half recursively.", "Bigger hint: During merge, choosing a right-side value before remaining left values adds their count.", "Near-solution: When left[i] > right[j], add len(left) - i."],
+      "referenceSolution": "def sort_count(values):\n    if len(values) <= 1:\n        return values, 0\n    middle = len(values) // 2\n    left, first_count = sort_count(values[:middle])\n    right, second_count = sort_count(values[middle:])\n    merged = []\n    i = j = count = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            merged.append(left[i])\n            i += 1\n        else:\n            merged.append(right[j])\n            count += len(left) - i\n            j += 1\n    return merged + left[i:] + right[j:], first_count + second_count + count\nprint(sort_count(list(map(int, input().split())))[1])",
+      "testCases": [
+        { "stdin": "2 1", "expectedOutput": "1", "visible": true },
+        { "stdin": "1 2 3", "expectedOutput": "0", "visible": true },
+        { "stdin": "3 2 1", "expectedOutput": "3", "visible": true },
+        { "stdin": "1 3 2", "expectedOutput": "1", "visible": false },
+        { "stdin": "4 1 2 3", "expectedOutput": "3", "visible": false },
+        { "stdin": "2 2 1", "expectedOutput": "2", "visible": false }
+      ]
+    },
+    {
+      "slug": "d12-quick-partition",
+      "conceptSlug": "quick-sort",
+      "dayNumber": 12,
+      "title": "Partition around the last value",
+      "statement": "Read integers, choose the last as pivot, and print values less than or equal to the pivot followed by values greater than it, preserving their original order within each group. Print the pivot between the groups.",
+      "inputFormat": "One line of at least one integer.",
+      "outputFormat": "Partitioned integers separated by spaces.",
+      "constraints": "1 to 1000 values.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Save the final value as pivot.", "Bigger hint: Build a left list and a right list.", "Near-solution: Print left values, pivot, then right values."],
+      "referenceSolution": "values = list(map(int, input().split()))\npivot = values[-1]\nleft = [value for value in values[:-1] if value <= pivot]\nright = [value for value in values[:-1] if value > pivot]\nprint(*(left + [pivot] + right))",
+      "testCases": [
+        { "stdin": "3 1 4 2", "expectedOutput": "1 2 3 4", "visible": true },
+        { "stdin": "5", "expectedOutput": "5", "visible": true },
+        { "stdin": "2 2 1", "expectedOutput": "1 2 2", "visible": true },
+        { "stdin": "1 3 2", "expectedOutput": "1 2 3", "visible": false },
+        { "stdin": "9 8 7", "expectedOutput": "7 9 8", "visible": false },
+        { "stdin": "4 1 4", "expectedOutput": "4 1 4", "visible": false }
+      ]
+    },
+    {
+      "slug": "d12-quick-sort",
+      "conceptSlug": "quick-sort",
+      "dayNumber": 12,
+      "title": "Implement quick sort",
+      "statement": "Sort integers in ascending order with recursive quick sort using the last item as pivot.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "Sorted values separated by spaces.",
+      "constraints": "1 to 500 values.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Return lists of length zero or one.", "Bigger hint: Partition all other values around the pivot.", "Near-solution: Return quick_sort(left) + [pivot] + quick_sort(right)."],
+      "referenceSolution": "def quick_sort(values):\n    if len(values) <= 1:\n        return values\n    pivot = values[-1]\n    left = [value for value in values[:-1] if value <= pivot]\n    right = [value for value in values[:-1] if value > pivot]\n    return quick_sort(left) + [pivot] + quick_sort(right)\nprint(*quick_sort(list(map(int, input().split()))))",
+      "testCases": [
+        { "stdin": "4 1 3 2", "expectedOutput": "1 2 3 4", "visible": true },
+        { "stdin": "5", "expectedOutput": "5", "visible": true },
+        { "stdin": "2 2 1", "expectedOutput": "1 2 2", "visible": true },
+        { "stdin": "-1 0 -3", "expectedOutput": "-3 -1 0", "visible": false },
+        { "stdin": "9 8 7 6", "expectedOutput": "6 7 8 9", "visible": false },
+        { "stdin": "1 3 2 5 4", "expectedOutput": "1 2 3 4 5", "visible": false }
+      ]
+    },
+    {
+      "slug": "d12-quick-select",
+      "conceptSlug": "quick-sort",
+      "dayNumber": 12,
+      "title": "Find the kth smallest value",
+      "statement": "Read a list and a one-based k. Use a partition-based quickselect approach to print the kth smallest value.",
+      "inputFormat": "Line 1: integers. Line 2: one-based k.",
+      "outputFormat": "One integer, the kth smallest value.",
+      "constraints": "1 <= number of values <= 1000; 1 <= k <= list length.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: A pivot partitions values into lower and higher groups.", "Bigger hint: Compare k with the size of the lower group.", "Near-solution: Recurse into the only partition that can contain index k-1."],
+      "referenceSolution": "def select(values, k):\n    pivot = values[-1]\n    left = [value for value in values[:-1] if value <= pivot]\n    right = [value for value in values[:-1] if value > pivot]\n    if k <= len(left):\n        return select(left, k)\n    if k == len(left) + 1:\n        return pivot\n    return select(right, k - len(left) - 1)\nvalues = list(map(int, input().split()))\nk = int(input())\nprint(select(values, k))",
+      "testCases": [
+        { "stdin": "4 1 3 2\n2", "expectedOutput": "2", "visible": true },
+        { "stdin": "9 8 7\n1", "expectedOutput": "7", "visible": true },
+        { "stdin": "5 5 1\n3", "expectedOutput": "5", "visible": true },
+        { "stdin": "10 2 8 4\n4", "expectedOutput": "10", "visible": false },
+        { "stdin": "-3 0 2\n2", "expectedOutput": "0", "visible": false },
+        { "stdin": "1\n1", "expectedOutput": "1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d12-count-linear-checks",
+      "conceptSlug": "algorithm-complexity",
+      "dayNumber": 12,
+      "title": "Count linear search checks",
+      "statement": "Read a list and target, then print how many values a left-to-right linear search checks before finding the target or reaching the end.",
+      "inputFormat": "Line 1: integers. Line 2: target.",
+      "outputFormat": "One integer number of comparisons.",
+      "constraints": "1 to 10000 values.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Increase a counter for each inspected value.", "Bigger hint: Stop when the target is found.", "Near-solution: Print the counter after the loop."],
+      "referenceSolution": "values = list(map(int, input().split()))\ntarget = int(input())\nchecks = 0\nfor value in values:\n    checks += 1\n    if value == target:\n        break\nprint(checks)",
+      "testCases": [
+        { "stdin": "4 7 9\n4", "expectedOutput": "1", "visible": true },
+        { "stdin": "4 7 9\n9", "expectedOutput": "3", "visible": true },
+        { "stdin": "4 7 9\n0", "expectedOutput": "3", "visible": true },
+        { "stdin": "1 2\n2", "expectedOutput": "2", "visible": false },
+        { "stdin": "-1 0 1\n-1", "expectedOutput": "1", "visible": false },
+        { "stdin": "5\n8", "expectedOutput": "1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d12-count-halvings",
+      "conceptSlug": "algorithm-complexity",
+      "dayNumber": 12,
+      "title": "Count binary search steps",
+      "statement": "Read n and count how many times a positive search range must be halved until its size is at most 1.",
+      "inputFormat": "One positive integer n.",
+      "outputFormat": "One integer number of halvings.",
+      "constraints": "1 <= n <= 1000000000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Start a counter at zero.", "Bigger hint: While size is greater than one, replace it with size // 2.", "Near-solution: Increment the counter on each halving and print it."],
+      "referenceSolution": "size = int(input())\nsteps = 0\nwhile size > 1:\n    size //= 2\n    steps += 1\nprint(steps)",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "0", "visible": true },
+        { "stdin": "8", "expectedOutput": "3", "visible": true },
+        { "stdin": "10", "expectedOutput": "3", "visible": true },
+        { "stdin": "2", "expectedOutput": "1", "visible": false },
+        { "stdin": "16", "expectedOutput": "4", "visible": false },
+        { "stdin": "100", "expectedOutput": "6", "visible": false }
+      ]
+    },
+    {
+      "slug": "d12-growth-class",
+      "conceptSlug": "algorithm-complexity",
+      "dayNumber": 12,
+      "title": "Classify simple growth",
+      "statement": "Read n and a label. If the label is linear, print n; if quadratic, print n*n; if logarithmic, print the number of repeated halvings until n reaches 1.",
+      "inputFormat": "Line 1: positive integer n. Line 2: linear, quadratic, or logarithmic.",
+      "outputFormat": "One integer work estimate.",
+      "constraints": "1 <= n <= 100000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Use a branch for each growth label.", "Bigger hint: Count halvings with a while loop for logarithmic.", "Near-solution: Set work to n, n*n, or the halving count and print it."],
+      "referenceSolution": "n = int(input())\nkind = input()\nif kind == \"linear\":\n    work = n\nelif kind == \"quadratic\":\n    work = n * n\nelse:\n    work = 0\n    while n > 1:\n        n //= 2\n        work += 1\nprint(work)",
+      "testCases": [
+        { "stdin": "5\nlinear", "expectedOutput": "5", "visible": true },
+        { "stdin": "4\nquadratic", "expectedOutput": "16", "visible": true },
+        { "stdin": "8\nlogarithmic", "expectedOutput": "3", "visible": true },
+        { "stdin": "1\nlogarithmic", "expectedOutput": "0", "visible": false },
+        { "stdin": "10\nlinear", "expectedOutput": "10", "visible": false },
+        { "stdin": "6\nquadratic", "expectedOutput": "36", "visible": false }
+      ]
+    }
+  ]
+}

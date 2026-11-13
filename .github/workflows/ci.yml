@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  client:
+    name: Client
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build shared contracts
+        run: npm run build --workspace @python-mastery/contracts
+
+      - name: Lint
+        run: npm run lint --workspace @python-mastery/web --if-present
+
+      - name: Build
+        run: npm run build --workspace @python-mastery/web --if-present
+
+      - name: Test
+        run: npm run test --workspace @python-mastery/web --if-present
+
+  server:
+    name: Server
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build shared contracts
+        run: npm run build --workspace @python-mastery/contracts
+
+      - name: Lint
+        run: npm run lint --workspace @python-mastery/api --if-present
+
+      - name: Build
+        run: npm run build --workspace @python-mastery/api --if-present
+
+      - name: Test
+        run: npm run test --workspace @python-mastery/api --if-present

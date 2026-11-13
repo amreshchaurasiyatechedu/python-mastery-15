@@ -23,10 +23,11 @@ test("practice submissions validate challenge keys, bounded source, and three vi
 test("practice outcomes are recomputed from normalized visible output and errors", () => {
   const summary = summarizePracticeSubmission([
     { actual: "5\r\n", expected: "5" },
+    { actual: "5 ", expected: "5" },
     { actual: "5", expected: "6" },
     { actual: "5", expected: "5", error: "NameError" },
   ]);
   assert.equal(summary.passedTests, 1);
-  assert.equal(summary.totalTests, 3);
-  assert.deepEqual(summary.testResults.map(({ passed }) => passed), [true, false, false]);
+  assert.equal(summary.totalTests, 4);
+  assert.deepEqual(summary.testResults.map(({ passed }) => passed), [true, false, false, false]);
 });

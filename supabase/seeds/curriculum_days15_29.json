@@ -1,0 +1,3725 @@
+{
+  "version": 1,
+  "days": [
+    {
+      "dayNumber": 15,
+      "title": "Reliable Records and Dataclasses",
+      "summary": "Shape related data with nested dictionaries, dataclasses, and explicit validation.",
+      "objectives": [
+        "Choose a clear structure for related records.",
+        "Use dataclasses to reduce repetitive initialization code.",
+        "Validate fields at the boundary before using a record."
+      ],
+      "theory": [
+        {
+          "title": "Model records clearly",
+          "body": "A dictionary is useful when fields may vary, while a dataclass gives a stable record a named shape. Think of a record as a labeled form: each field has a purpose and a known type. Keep parsing separate from calculations so malformed input is caught early.\n\nExample:\nfrom dataclasses import dataclass\n\n@dataclass\nclass Contact:\n    name: str\n    email: str\n\ncontact = Contact(\"Ari\", \"ari@example.test\")\nprint(contact.name)"
+        },
+        {
+          "title": "Validate nested data",
+          "body": "Nested dictionaries can represent JSON-like data, but every lookup can be missing or malformed. Check that required keys exist and that values have the expected type before using them. A small constructor or validation function gives the rest of the program a trustworthy object.\n\nExample:\nrecord = {\"name\": \"Ari\", \"scores\": [8, 10]}\nif isinstance(record.get(\"scores\"), list):\n    print(sum(record[\"scores\"]))"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "Contacts, orders, and inventory items are records with related fields. A dataclass is like a labeled storage tray: the fields stay together, and callers can use meaningful names instead of remembering positions.\n\nPractice questions:\n1. When is a dataclass clearer than a free-form dictionary?\n2. Why validate external data before calculations?\n3. What does a nested dictionary represent?\n4. Name two fields an order record might contain.\n5. Why keep parsing separate from business rules?"
+        }
+      ],
+      "quiz": [
+        [
+          "What does a dataclass primarily provide?",
+          [
+            "A convenient record class",
+            "A database server",
+            "An automatic network connection",
+            "A loop"
+          ],
+          1,
+          "easy",
+          "Dataclasses generate common record methods from declared fields."
+        ],
+        [
+          "Which syntax declares a dataclass?",
+          [
+            "@dataclass above a class",
+            "class @data",
+            "record = dataclass()",
+            "def dataclass:"
+          ],
+          3,
+          "easy",
+          "The dataclass decorator is placed immediately above the class definition."
+        ],
+        [
+          "Why validate JSON-like input at its boundary?",
+          [
+            "To reject malformed values before use",
+            "To make all values strings",
+            "To sort every key",
+            "To avoid functions"
+          ],
+          2,
+          "medium",
+          "External data is not trustworthy until required keys and types are checked."
+        ],
+        [
+          "What does record.get(\"email\") return when the key is absent?",
+          [
+            "None by default",
+            "An empty list",
+            "The key name",
+            "A syntax error"
+          ],
+          0,
+          "easy",
+          "dict.get returns None when no default is supplied and the key is missing."
+        ],
+        [
+          "Which structure is best for a fixed set of named fields?",
+          [
+            "A dataclass",
+            "A tuple of magic indexes only",
+            "A set",
+            "A string"
+          ],
+          1,
+          "medium",
+          "A dataclass names the fields and communicates the record's shape."
+        ],
+        [
+          "What is a nested dictionary?",
+          [
+            "A dictionary containing another value such as a dictionary",
+            "A dictionary sorted twice",
+            "A class without methods",
+            "A file format only"
+          ],
+          1,
+          "easy",
+          "A dictionary value can itself be another dictionary or collection."
+        ],
+        [
+          "What is a useful validation check for an expected list?",
+          [
+            "isinstance(value, list)",
+            "value == list",
+            "type(value) == \"list\"",
+            "list(value) is True"
+          ],
+          3,
+          "medium",
+          "isinstance checks whether a value has the expected runtime type."
+        ],
+        [
+          "Why avoid unexplained tuple indexes in records?",
+          [
+            "Named fields make intent clearer",
+            "Tuples cannot hold values",
+            "Indexes change randomly",
+            "Tuples are always mutable"
+          ],
+          2,
+          "medium",
+          "Named attributes are easier to read than remembering positional meanings."
+        ],
+        [
+          "What should parsing code do with an invalid required field?",
+          [
+            "Report or reject it explicitly",
+            "Silently invent a value",
+            "Continue with an unchecked value",
+            "Delete the whole program"
+          ],
+          0,
+          "hard",
+          "Explicit validation prevents invalid data from leaking into later logic."
+        ],
+        [
+          "Which design makes calculations easier to test?",
+          [
+            "Separate parsing from calculation",
+            "Put all work in input prompts",
+            "Use global mutable values",
+            "Catch every exception silently"
+          ],
+          2,
+          "hard",
+          "Pure calculation functions can be tested independently from input handling."
+        ]
+      ],
+      "dayTest": [
+        [
+          "Which tool fits a record with stable named fields?",
+          [
+            "Dataclass",
+            "Set",
+            "Range",
+            "Generator"
+          ],
+          3,
+          "easy",
+          "A dataclass makes the fields of a stable record explicit."
+        ],
+        [
+          "What should happen before using external fields?",
+          [
+            "Validate their presence and type",
+            "Assume every value is correct",
+            "Convert everything to a set",
+            "Ignore missing values"
+          ],
+          1,
+          "easy",
+          "Validation at the boundary protects later operations."
+        ],
+        [
+          "What does dict.get provide for a missing key by default?",
+          [
+            "None",
+            "0",
+            "False always",
+            "KeyError"
+          ],
+          2,
+          "medium",
+          "Without a custom default, get returns None for a missing key."
+        ],
+        [
+          "Why separate parsing from calculations?",
+          [
+            "Each part can be understood and tested alone",
+            "It removes all input",
+            "It changes Python's types",
+            "It guarantees valid external data"
+          ],
+          0,
+          "medium",
+          "Separating concerns keeps validation and business logic manageable."
+        ],
+        [
+          "What is an advantage of named record fields?",
+          [
+            "They communicate meaning directly",
+            "They prevent all invalid input",
+            "They make every field optional",
+            "They eliminate tests"
+          ],
+          3,
+          "hard",
+          "Meaningful field names reduce ambiguity for readers and callers."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Score summary",
+          "prompt": "Read a line of space-separated integer scores. Print the count and total on separate lines.",
+          "starterCode": "scores = list(map(int, input().split()))\n# Print the count and sum",
+          "testCases": [
+            {
+              "stdin": "8 10 7\n",
+              "expectedStdout": "3\n25"
+            },
+            {
+              "stdin": "4\n",
+              "expectedStdout": "1\n4"
+            },
+            {
+              "stdin": "2 2 2 2\n",
+              "expectedStdout": "4\n8"
+            }
+          ]
+        },
+        {
+          "title": "Record lookup",
+          "prompt": "Read a name and a score on separate lines. Print NAME: SCORE exactly.",
+          "starterCode": "name = input()\nscore = int(input())\n# Format the record",
+          "testCases": [
+            {
+              "stdin": "Ari\n9\n",
+              "expectedStdout": "Ari: 9"
+            },
+            {
+              "stdin": "Sam Lee\n0\n",
+              "expectedStdout": "Sam Lee: 0"
+            },
+            {
+              "stdin": "Mina\n12\n",
+              "expectedStdout": "Mina: 12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 16,
+      "title": "Properties and Object Invariants",
+      "summary": "Protect object state with properties and use class and static methods deliberately.",
+      "objectives": [
+        "Use a property to expose a derived or validated attribute.",
+        "Distinguish instance, class, and static methods.",
+        "Keep object invariants valid after every update."
+      ],
+      "theory": [
+        {
+          "title": "Properties as controlled attributes",
+          "body": "A property looks like an attribute to its caller but runs a method behind the scenes. It is useful for validation or a value derived from other fields. Think of it as a thermostat dial: the interface is simple, while the object controls acceptable changes.\n\nExample:\nclass Box:\n    def __init__(self, width):\n        self.width = width\n\n    @property\n    def width(self):\n        return self._width\n\n    @width.setter\n    def width(self, value):\n        if value <= 0:\n            raise ValueError(\"width must be positive\")\n        self._width = value"
+        },
+        {
+          "title": "Choose the right method kind",
+          "body": "An instance method receives self and works with one object's state. A class method receives cls and can create or describe the class as a whole; a static method receives neither automatically and is a related utility. Use the narrowest method type that expresses the responsibility.\n\nExample:\nclass Temperature:\n    @classmethod\n    def from_fahrenheit(cls, value):\n        return cls((value - 32) * 5 / 9)\n\n    @staticmethod\n    def is_valid(value):\n        return isinstance(value, (int, float))"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "A bank account can prevent a negative starting balance, while a property can calculate its available balance from deposits and withdrawals. Properties protect rules without forcing every caller to remember a separate validation function.\n\nPractice questions:\n1. What does a property allow a class to control?\n2. Which method receives self?\n3. When is a class method useful for constructing an object?\n4. Why should a property setter reject invalid values?\n5. Give one utility that could be a static method."
+        }
+      ],
+      "quiz": [
+        [
+          "What does @property let a caller use?",
+          [
+            "A method through attribute-style access",
+            "A module as a class",
+            "A loop as a value",
+            "A database row"
+          ],
+          3,
+          "easy",
+          "A property provides attribute syntax while executing getter logic."
+        ],
+        [
+          "What does an instance method receive automatically?",
+          [
+            "self",
+            "cls only",
+            "None",
+            "The module"
+          ],
+          2,
+          "easy",
+          "Python passes the instance as the first argument of an instance method."
+        ],
+        [
+          "What does a class method receive?",
+          [
+            "The class as cls",
+            "An instance as self only",
+            "No arguments ever",
+            "The source file"
+          ],
+          0,
+          "medium",
+          "The classmethod decorator binds the class as the first argument."
+        ],
+        [
+          "What is a static method suited for?",
+          [
+            "A related utility needing no implicit instance or class",
+            "Changing every instance",
+            "Replacing __init__",
+            "Creating a loop"
+          ],
+          1,
+          "medium",
+          "A static method has no automatically supplied self or cls."
+        ],
+        [
+          "What is an object invariant?",
+          [
+            "A rule that should remain true for valid object state",
+            "A random property",
+            "A method name",
+            "A test file"
+          ],
+          1,
+          "medium",
+          "Invariants describe conditions the object must maintain."
+        ],
+        [
+          "Why use a property setter?",
+          [
+            "To validate or control assignments",
+            "To make a value a global",
+            "To sort an object",
+            "To skip initialization"
+          ],
+          3,
+          "easy",
+          "A setter can reject values that would break the object's state."
+        ],
+        [
+          "Which naming pattern often stores a backing attribute?",
+          [
+            "_width",
+            "width()",
+            "width!",
+            "private:width"
+          ],
+          2,
+          "easy",
+          "A leading underscore signals an implementation attribute by convention."
+        ],
+        [
+          "Which method is a good classmethod use?",
+          [
+            "An alternate constructor",
+            "A per-instance balance read",
+            "A loop counter",
+            "A file extension"
+          ],
+          0,
+          "medium",
+          "An alternate constructor can receive cls and return an instance of that class."
+        ],
+        [
+          "When should a property compute a value instead of storing it?",
+          [
+            "When the value is derived from current state",
+            "Whenever a value exists",
+            "Only for strings",
+            "Never"
+          ],
+          2,
+          "hard",
+          "Derived properties avoid storing duplicate state that can become inconsistent."
+        ],
+        [
+          "What should a setter do with an invalid value?",
+          [
+            "Raise a clear exception",
+            "Silently store it",
+            "Change an unrelated field",
+            "Print a traceback and continue"
+          ],
+          1,
+          "hard",
+          "A clear exception prevents invalid state and tells callers what went wrong."
+        ]
+      ],
+      "dayTest": [
+        [
+          "Which method gets self automatically?",
+          [
+            "Instance method",
+            "Static method",
+            "Module function",
+            "Property setter only"
+          ],
+          1,
+          "easy",
+          "Instance methods are bound to an object."
+        ],
+        [
+          "Which decorator supports an alternate constructor?",
+          [
+            "@classmethod",
+            "@staticmethod",
+            "@property",
+            "@final"
+          ],
+          2,
+          "medium",
+          "A class method receives cls and can construct the class."
+        ],
+        [
+          "What is a property useful for?",
+          [
+            "Controlling attribute reads or writes",
+            "Making a variable global",
+            "Replacing every method",
+            "Creating a package"
+          ],
+          0,
+          "easy",
+          "Properties let an object manage attribute access."
+        ],
+        [
+          "Why avoid storing a value that can be derived?",
+          [
+            "Duplicate state can become inconsistent",
+            "Python cannot store numbers",
+            "Properties cannot return values",
+            "It prevents inheritance"
+          ],
+          3,
+          "medium",
+          "Derived values should usually be calculated from the source state."
+        ],
+        [
+          "How should invalid state be handled?",
+          [
+            "Reject it explicitly with a clear exception",
+            "Store it and hope",
+            "Silently replace it with zero",
+            "Ignore the setter"
+          ],
+          3,
+          "hard",
+          "Explicit rejection keeps an object's invariant intact."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Positive dimension",
+          "prompt": "Read an integer width. Print valid if it is positive; otherwise print invalid.",
+          "starterCode": "width = int(input())\n# Check the invariant",
+          "testCases": [
+            {
+              "stdin": "4\n",
+              "expectedStdout": "valid"
+            },
+            {
+              "stdin": "1\n",
+              "expectedStdout": "valid"
+            },
+            {
+              "stdin": "0\n",
+              "expectedStdout": "invalid"
+            }
+          ]
+        },
+        {
+          "title": "Derived balance",
+          "prompt": "Read opening balance, deposits, and withdrawals as integers on separate lines. Print the resulting balance.",
+          "starterCode": "opening = int(input())\ndeposits = int(input())\nwithdrawals = int(input())\n# Calculate the derived balance",
+          "testCases": [
+            {
+              "stdin": "100\n30\n20\n",
+              "expectedStdout": "110"
+            },
+            {
+              "stdin": "0\n5\n0\n",
+              "expectedStdout": "5"
+            },
+            {
+              "stdin": "50\n0\n60\n",
+              "expectedStdout": "-10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 17,
+      "title": "Composition and Polymorphism",
+      "summary": "Build flexible object models by composing behavior and sharing simple interfaces.",
+      "objectives": [
+        "Use composition to assemble objects from smaller collaborators.",
+        "Apply polymorphism through a shared method contract.",
+        "Prefer behavior-focused interfaces over type-specific branches."
+      ],
+      "theory": [
+        {
+          "title": "Compose smaller objects",
+          "body": "Composition means one object contains or uses another object to do part of its work. A car has an engine; the car does not need to inherit every engine behavior. This keeps responsibilities small and lets collaborators be replaced independently.\n\nExample:\nclass Printer:\n    def print_text(self, text):\n        return text.upper()\n\nclass Report:\n    def __init__(self, printer):\n        self.printer = printer\n\n    def render(self, text):\n        return self.printer.print_text(text)"
+        },
+        {
+          "title": "Polymorphism through behavior",
+          "body": "Polymorphism lets different objects respond to the same operation in their own way. If each notifier implements send(message), a caller can use email or SMS without branching on concrete class names. Python often relies on this behavior-based style rather than requiring a formal base class.\n\nExample:\nclass Upper:\n    def render(self, text):\n        return text.upper()\n\nclass Bracket:\n    def render(self, text):\n        return f\"[{text}]\"\n\nfor formatter in (Upper(), Bracket()):\n    print(formatter.render(\"ready\"))"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "A report generator can accept any formatter that implements render. That is like a power outlet accepting devices with the same plug: the caller needs the contract, not the device's internal design.\n\nPractice questions:\n1. What is composition?\n2. How can two unrelated classes be used polymorphically?\n3. Why is branching on every concrete type hard to maintain?\n4. Give a real-world object that contains collaborators.\n5. What method contract could a payment handler share?"
+        }
+      ],
+      "quiz": [
+        [
+          "What does composition describe?",
+          [
+            "An object using another object as a collaborator",
+            "A class copying every method",
+            "A list of source files",
+            "A sorting algorithm"
+          ],
+          2,
+          "easy",
+          "Composition assembles behavior by containing or using collaborators."
+        ],
+        [
+          "What is polymorphism?",
+          [
+            "Different objects supporting the same operation",
+            "A variable changing its name",
+            "A function with no arguments",
+            "A module import"
+          ],
+          0,
+          "easy",
+          "Polymorphism lets callers use a common behavior across different implementations."
+        ],
+        [
+          "What should a caller depend on?",
+          [
+            "The required behavior contract",
+            "Every implementation detail",
+            "A private attribute",
+            "A concrete class name always"
+          ],
+          1,
+          "medium",
+          "Depending on the needed interface makes implementations replaceable."
+        ],
+        [
+          "Why can composition reduce coupling?",
+          [
+            "Collaborators can change independently",
+            "It forbids methods",
+            "It removes all objects",
+            "It requires global state"
+          ],
+          1,
+          "medium",
+          "Small collaborators isolate responsibilities and allow substitution."
+        ],
+        [
+          "What is a behavior-based Python interface often called informally?",
+          [
+            "Duck typing",
+            "Static linking",
+            "Bytecode sorting",
+            "Tuple matching"
+          ],
+          3,
+          "medium",
+          "Duck typing focuses on whether an object supports the needed behavior."
+        ],
+        [
+          "Which is a good shared notifier contract?",
+          [
+            "send(message)",
+            "rename_file()",
+            "sort_numbers()",
+            "open_window_only()"
+          ],
+          2,
+          "easy",
+          "A shared send operation can be implemented by several notifier types."
+        ],
+        [
+          "What is a risk of many isinstance branches?",
+          [
+            "New types require editing the caller",
+            "The program becomes a dataclass",
+            "It guarantees compatibility",
+            "It removes polymorphism"
+          ],
+          0,
+          "hard",
+          "Type-specific branches make callers grow whenever new implementations are added."
+        ],
+        [
+          "A report uses any object with render(text). Which design is this?",
+          [
+            "Polymorphic behavior",
+            "Global mutation",
+            "Inheritance only",
+            "A syntax error"
+          ],
+          2,
+          "medium",
+          "The caller relies on a shared operation rather than a concrete type."
+        ],
+        [
+          "When is inheritance most appropriate?",
+          [
+            "When a true subtype relationship and shared contract exist",
+            "Whenever one object uses another",
+            "For all utility functions",
+            "Only to avoid tests"
+          ],
+          1,
+          "hard",
+          "Inheritance is strongest when the subtype genuinely supports the base contract."
+        ],
+        [
+          "How can a collaborator be substituted in a test?",
+          [
+            "Pass a small fake object with the same method",
+            "Edit Python itself",
+            "Use a global import only",
+            "Disable the method"
+          ],
+          3,
+          "hard",
+          "A test double can implement the contract and control the result."
+        ]
+      ],
+      "dayTest": [
+        [
+          "Which pattern assembles smaller collaborators?",
+          [
+            "Composition",
+            "Recursion",
+            "Slicing",
+            "Unpacking"
+          ],
+          2,
+          "easy",
+          "Composition builds larger behavior from objects that work together."
+        ],
+        [
+          "What is polymorphic code written against?",
+          [
+            "A shared behavior",
+            "One implementation's private fields",
+            "A fixed memory address",
+            "A file name"
+          ],
+          0,
+          "medium",
+          "Polymorphic callers use the operation they need."
+        ],
+        [
+          "Why use a fake collaborator in a unit test?",
+          [
+            "To control the dependency's behavior",
+            "To skip assertions",
+            "To test the network",
+            "To make a class abstract"
+          ],
+          3,
+          "medium",
+          "A fake isolates the unit from external behavior."
+        ],
+        [
+          "When is inheritance a good fit?",
+          [
+            "A genuine subtype can honor the base contract",
+            "Any time a class has a field",
+            "Only when code is duplicated",
+            "Whenever a method is static"
+          ],
+          3,
+          "hard",
+          "Inheritance should express substitutable types, not merely code reuse."
+        ],
+        [
+          "What does duck typing emphasize?",
+          [
+            "Supported behavior",
+            "Exact class names",
+            "Attribute spelling only",
+            "Database schemas"
+          ],
+          1,
+          "medium",
+          "Duck typing checks what an object can do rather than its declared type."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Formatter behavior",
+          "prompt": "Read one line and print it in uppercase inside square brackets.",
+          "starterCode": "text = input()\n# Apply both formatting behaviors",
+          "testCases": [
+            {
+              "stdin": "ready\n",
+              "expectedStdout": "[READY]"
+            },
+            {
+              "stdin": "Python 3\n",
+              "expectedStdout": "[PYTHON 3]"
+            },
+            {
+              "stdin": "a\n",
+              "expectedStdout": "[A]"
+            }
+          ]
+        },
+        {
+          "title": "Notification count",
+          "prompt": "Read a line of space-separated recipient names and print how many recipients will receive a message.",
+          "starterCode": "recipients = input().split()\n# Count recipients",
+          "testCases": [
+            {
+              "stdin": "Ari Bo Mina\n",
+              "expectedStdout": "3"
+            },
+            {
+              "stdin": "Sam\n",
+              "expectedStdout": "1"
+            },
+            {
+              "stdin": "\n",
+              "expectedStdout": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 18,
+      "title": "Iterators and Generators",
+      "summary": "Understand Python iteration and produce values lazily when data may be large.",
+      "objectives": [
+        "Explain the iterator protocol at a high level.",
+        "Create a generator with yield.",
+        "Choose lazy iteration when storing all results is unnecessary."
+      ],
+      "theory": [
+        {
+          "title": "The iterator protocol",
+          "body": "An iterable can produce an iterator, and an iterator returns one value at a time until it raises StopIteration. A for loop performs this protocol for you. Lists are reusable collections; an iterator is a stream that advances as values are consumed.\n\nExample:\nvalues = [2, 4, 6]\niterator = iter(values)\nprint(next(iterator))\nprint(next(iterator))"
+        },
+        {
+          "title": "Generate values on demand",
+          "body": "A generator function uses yield to pause and resume, producing each value only when requested. This is useful for long sequences or pipelines because you do not need to build every result in memory first. A generator is usually consumed once.\n\nExample:\ndef squares(limit):\n    for number in range(limit):\n        yield number * number\n\nprint(list(squares(4)))"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "A log reader can process one record at a time instead of loading a huge file into a list. A generator is like a conveyor belt: each item arrives when the next step asks for it.\n\nPractice questions:\n1. What does next(iterator) do?\n2. What exception signals that an iterator is exhausted?\n3. How does yield differ from return?\n4. Why can a generator save memory?\n5. Why might a generator not be reusable after it is consumed?"
+        }
+      ],
+      "quiz": [
+        [
+          "What does iter(values) return for an iterable?",
+          [
+            "An iterator",
+            "A copy of every value",
+            "A string",
+            "A function"
+          ],
+          0,
+          "easy",
+          "iter asks an iterable for an iterator."
+        ],
+        [
+          "What does next(iterator) request?",
+          [
+            "The next available value",
+            "The final value always",
+            "A new list",
+            "A type annotation"
+          ],
+          1,
+          "easy",
+          "next advances an iterator and returns its next item."
+        ],
+        [
+          "Which exception signals iterator exhaustion?",
+          [
+            "StopIteration",
+            "ValueError",
+            "IndexError",
+            "GeneratorError"
+          ],
+          1,
+          "medium",
+          "StopIteration marks that an iterator has no further values."
+        ],
+        [
+          "What keyword produces a value from a generator function?",
+          [
+            "yield",
+            "emit",
+            "next",
+            "iterate"
+          ],
+          3,
+          "easy",
+          "yield returns a value while preserving the generator's execution state."
+        ],
+        [
+          "Why can a generator reduce memory use?",
+          [
+            "It creates values on demand",
+            "It stores every result twice",
+            "It compresses Python",
+            "It removes input"
+          ],
+          2,
+          "medium",
+          "Lazy production avoids materializing all outputs at once."
+        ],
+        [
+          "What happens when a generator is exhausted?",
+          [
+            "It cannot provide those values again",
+            "It resets automatically",
+            "It becomes a list",
+            "It raises SyntaxError"
+          ],
+          0,
+          "medium",
+          "A generator object advances through its values once unless recreated."
+        ],
+        [
+          "What does a for loop do with an iterator?",
+          [
+            "Requests values until exhaustion",
+            "Sorts values by default",
+            "Copies values into a tuple",
+            "Calls return"
+          ],
+          2,
+          "medium",
+          "The loop repeatedly obtains items and stops when the iterator ends."
+        ],
+        [
+          "Which is best for processing a very large stream once?",
+          [
+            "A generator pipeline",
+            "A list of all intermediate copies",
+            "Repeated string concatenation",
+            "A global variable"
+          ],
+          1,
+          "hard",
+          "A lazy pipeline avoids storing unnecessary intermediate collections."
+        ],
+        [
+          "What does yield from iterable do?",
+          [
+            "Delegates yielding to another iterable",
+            "Ends Python",
+            "Converts values to strings",
+            "Creates a class"
+          ],
+          3,
+          "hard",
+          "yield from forwards values from a sub-iterator."
+        ],
+        [
+          "What is the key difference between a list and a generator?",
+          [
+            "A list stores values; a generator produces them lazily",
+            "A list is iterable but a generator is not",
+            "Generators always sort",
+            "Lists cannot repeat"
+          ],
+          2,
+          "medium",
+          "Lists are materialized collections, while generators yield values as consumed."
+        ]
+      ],
+      "dayTest": [
+        [
+          "Which call creates an iterator from an iterable?",
+          [
+            "iter()",
+            "next()",
+            "yield()",
+            "range()"
+          ],
+          0,
+          "easy",
+          "iter obtains an iterator from an iterable."
+        ],
+        [
+          "What keyword pauses a generator and provides a value?",
+          [
+            "yield",
+            "break",
+            "continue",
+            "pass"
+          ],
+          3,
+          "easy",
+          "yield suspends the function and returns a value."
+        ],
+        [
+          "Which exception ends iteration normally?",
+          [
+            "StopIteration",
+            "TypeError",
+            "NameError",
+            "ImportError"
+          ],
+          3,
+          "medium",
+          "Iteration stops when the iterator raises StopIteration."
+        ],
+        [
+          "Why use lazy generation?",
+          [
+            "Avoid storing all intermediate values",
+            "Force every value to be a string",
+            "Make loops recursive",
+            "Keep values sorted"
+          ],
+          1,
+          "medium",
+          "Lazy evaluation can reduce memory for one-pass processing."
+        ],
+        [
+          "Can a consumed generator generally be restarted?",
+          [
+            "No, create a new generator",
+            "Yes, next resets it",
+            "Only after sorting",
+            "Only with a tuple"
+          ],
+          2,
+          "hard",
+          "A generator object keeps its exhausted state; calling the function again creates a fresh one."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Squares stream",
+          "prompt": "Read a non-negative integer n and print the squares from 0 through n-1 on one space-separated line.",
+          "starterCode": "n = int(input())\n# Generate squares lazily and print them",
+          "testCases": [
+            {
+              "stdin": "4\n",
+              "expectedStdout": "0 1 4 9"
+            },
+            {
+              "stdin": "1\n",
+              "expectedStdout": "0"
+            },
+            {
+              "stdin": "0\n",
+              "expectedStdout": ""
+            }
+          ]
+        },
+        {
+          "title": "Filter positive values",
+          "prompt": "Read space-separated integers and print only positive values in their original order.",
+          "starterCode": "values = list(map(int, input().split()))\n# Yield or collect the positive values",
+          "testCases": [
+            {
+              "stdin": "-2 3 0 5\n",
+              "expectedStdout": "3 5"
+            },
+            {
+              "stdin": "-1 0\n",
+              "expectedStdout": ""
+            },
+            {
+              "stdin": "4\n",
+              "expectedStdout": "4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 19,
+      "title": "Decorators and Function Wrappers",
+      "summary": "Wrap functions to add reusable timing, validation, or logging behavior.",
+      "objectives": [
+        "Explain a decorator as a callable that transforms a function.",
+        "Preserve wrapped function metadata with functools.wraps.",
+        "Use wrappers without changing the wrapped function's core responsibility."
+      ],
+      "theory": [
+        {
+          "title": "A decorator wraps behavior",
+          "body": "A decorator receives a function and returns a replacement, often a wrapper that runs extra steps before or after the original call. The @syntax is shorthand for assigning the decorated result. Think of it as a reusable outer layer around a gift: the original behavior stays inside.\n\nExample:\ndef announce(function):\n    def wrapper():\n        print(\"Starting\")\n        return function()\n    return wrapper\n\n@announce\ndef greet():\n    print(\"Hello\")"
+        },
+        {
+          "title": "Preserve the callable contract",
+          "body": "A useful wrapper accepts *args and **kwargs and forwards them to the original function. functools.wraps copies important metadata such as the original name and docstring. Keep added behavior focused; a decorator should not hide unexpected side effects.\n\nExample:\nfrom functools import wraps\n\ndef trace(function):\n    @wraps(function)\n    def wrapper(*args, **kwargs):\n        print(function.__name__)\n        return function(*args, **kwargs)\n    return wrapper"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "A project can use a decorator to time a function or check a permission consistently. It is like adding the same quality-control step to several processes without copying that step into each function.\n\nPractice questions:\n1. What arguments does a basic decorator receive?\n2. What does the @name line mean?\n3. Why forward *args and **kwargs?\n4. What does functools.wraps preserve?\n5. Name one cross-cutting behavior that may fit a decorator."
+        }
+      ],
+      "quiz": [
+        [
+          "What does a decorator usually receive?",
+          [
+            "A function",
+            "A file handle only",
+            "A list index",
+            "A database row"
+          ],
+          1,
+          "easy",
+          "A function decorator typically accepts a function and returns a callable."
+        ],
+        [
+          "What does @trace above a function mean conceptually?",
+          [
+            "Pass the function through trace and bind the result",
+            "Call the function with no arguments",
+            "Import trace from Python",
+            "Make the function private"
+          ],
+          1,
+          "medium",
+          "Decorator syntax applies the decorator to the function object."
+        ],
+        [
+          "Why use *args and **kwargs in a general wrapper?",
+          [
+            "Forward positional and keyword arguments",
+            "Sort all arguments",
+            "Make arguments optional forever",
+            "Hide exceptions"
+          ],
+          3,
+          "medium",
+          "The wrapper can pass through varied call signatures."
+        ],
+        [
+          "What does functools.wraps help preserve?",
+          [
+            "The wrapped function's metadata",
+            "The user's password",
+            "The function's local variables",
+            "A database connection"
+          ],
+          2,
+          "medium",
+          "wraps copies metadata like __name__ and __doc__."
+        ],
+        [
+          "What should a decorator return for normal function use?",
+          [
+            "A callable wrapper",
+            "A syntax tree only",
+            "A string",
+            "A module"
+          ],
+          0,
+          "easy",
+          "The decorated name is bound to the returned callable."
+        ],
+        [
+          "When should a decorator be used?",
+          [
+            "For reusable behavior around multiple callables",
+            "For every single statement",
+            "To replace all tests",
+            "Only for classes"
+          ],
+          2,
+          "medium",
+          "Decorators work well for focused cross-cutting behavior."
+        ],
+        [
+          "How does a wrapper return the original result?",
+          [
+            "return function(*args, **kwargs)",
+            "print(function)",
+            "yield function",
+            "function = None"
+          ],
+          1,
+          "easy",
+          "Calling and returning the wrapped function preserves its result."
+        ],
+        [
+          "What is a risk of an overly broad decorator?",
+          [
+            "It can obscure behavior and complicate debugging",
+            "It makes Python statically typed",
+            "It prevents function calls",
+            "It removes arguments"
+          ],
+          3,
+          "hard",
+          "Hidden side effects make decorated code harder to reason about."
+        ],
+        [
+          "Which order applies stacked decorators?",
+          [
+            "The closest decorator is applied first to the function",
+            "The top decorator never runs",
+            "They run alphabetically",
+            "They are ignored"
+          ],
+          2,
+          "hard",
+          "Stacked decorators are nested, starting with the one nearest the def."
+        ],
+        [
+          "Why should a decorator preserve the function contract?",
+          [
+            "Callers should still pass expected arguments and receive expected results",
+            "It removes all errors",
+            "It sorts keyword arguments",
+            "It prevents reuse"
+          ],
+          0,
+          "hard",
+          "A wrapper should not unexpectedly alter how callers interact with the function."
+        ]
+      ],
+      "dayTest": [
+        [
+          "What does a decorator transform?",
+          [
+            "A callable",
+            "A list into a tuple",
+            "A file into a folder",
+            "A string into a number"
+          ],
+          3,
+          "easy",
+          "A decorator commonly returns a callable that wraps the original."
+        ],
+        [
+          "Which syntax applies a decorator?",
+          [
+            "@decorator above def",
+            "decorator: def",
+            "def @decorator",
+            "#decorator"
+          ],
+          3,
+          "easy",
+          "The @ form decorates the function immediately below it."
+        ],
+        [
+          "Which parameters help a wrapper forward arbitrary calls?",
+          [
+            "*args and **kwargs",
+            "self and cls only",
+            "args[] and kwargs[]",
+            "input and output"
+          ],
+          1,
+          "medium",
+          "These collect positional and keyword arguments for forwarding."
+        ],
+        [
+          "What does wraps preserve?",
+          [
+            "Function metadata",
+            "The caller's stack",
+            "The entire module state",
+            "A test database"
+          ],
+          2,
+          "medium",
+          "functools.wraps preserves identifying metadata of the wrapped callable."
+        ],
+        [
+          "What is a good decorator responsibility?",
+          [
+            "One focused, reusable cross-cutting behavior",
+            "All application logic",
+            "Silent error suppression",
+            "Changing every return value arbitrarily"
+          ],
+          0,
+          "hard",
+          "Focused wrappers remain predictable and reusable."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Decorated call label",
+          "prompt": "Implement the trace_call decorator. It must call the wrapped function and return its result prefixed with the function name and a colon. The decorated shout function converts its input to uppercase.",
+          "starterCode": "def trace_call(function):\n    def wrapper(message):\n        # Call the function and include its name in the returned label.\n        pass\n    return wrapper\n\n@trace_call\ndef shout(message):\n    return message.upper()\n\nprint(shout(input()))",
+          "testCases": [
+            {
+              "stdin": "ready\n",
+              "expectedStdout": "shout: READY"
+            },
+            {
+              "stdin": "hello, world\n",
+              "expectedStdout": "shout: HELLO, WORLD"
+            },
+            {
+              "stdin": "python\n",
+              "expectedStdout": "shout: PYTHON"
+            }
+          ]
+        },
+        {
+          "title": "Count decorated calls",
+          "prompt": "Implement the count_calls decorator with a closure and nonlocal so each call to the wrapped function returns its 1-based call number, a colon, and the function result. The say function converts each message to lowercase.",
+          "starterCode": "def count_calls(function):\n    calls = 0\n    def wrapper(message):\n        # Update the call count and return it with the function result.\n        pass\n    return wrapper\n\n@count_calls\ndef say(message):\n    return message.lower()\n\nfor _ in range(int(input())):\n    print(say(input()))",
+          "testCases": [
+            {
+              "stdin": "1\nHELLO\n",
+              "expectedStdout": "1: hello"
+            },
+            {
+              "stdin": "3\nONE\nTwo\nTHREE\n",
+              "expectedStdout": "1: one\n2: two\n3: three"
+            },
+            {
+              "stdin": "2\nPython\nMASTERY\n",
+              "expectedStdout": "1: python\n2: mastery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 20,
+      "title": "Context Managers and Resource Safety",
+      "summary": "Use context managers to acquire and release resources reliably.",
+      "objectives": [
+        "Describe the purpose of the with statement.",
+        "Use a context manager to guarantee cleanup.",
+        "Recognize when a resource should have a clear lifetime."
+      ],
+      "theory": [
+        {
+          "title": "A managed resource lifetime",
+          "body": "A context manager runs setup when entering a with block and cleanup when leaving it, including when an exception occurs. File objects are the familiar example: with open(...) closes the file automatically. Think of it as borrowing a library book with a return reminder built in.\n\nExample:\nfrom io import StringIO\n\nwith StringIO(\"one\\ntwo\") as file:\n    print(file.readline().strip())\nprint(file.closed)"
+        },
+        {
+          "title": "Build a small context manager",
+          "body": "A class-based context manager implements __enter__ and __exit__. The exit method can perform cleanup and receives exception information; returning True suppresses an exception, so do that only intentionally. Prefer built-in context managers where possible.\n\nExample:\nfrom contextlib import contextmanager\n\n@contextmanager\ndef opened_state():\n    print(\"start\")\n    try:\n        yield \"ready\"\n    finally:\n        print(\"finish\")"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "Files, locks, temporary directories, and database transactions all have lifetimes that must end cleanly. The with statement makes that boundary visible and reduces forgotten cleanup.\n\nPractice questions:\n1. When does a with block's cleanup run?\n2. What does __enter__ provide to the block?\n3. Why should __exit__ avoid suppressing exceptions by default?\n4. Name two resources with a limited lifetime.\n5. How does a context manager improve reliability?"
+        }
+      ],
+      "quiz": [
+        [
+          "What is a main purpose of a context manager?",
+          [
+            "Reliable setup and cleanup",
+            "Sorting data",
+            "Creating a package",
+            "Converting strings"
+          ],
+          1,
+          "easy",
+          "Context managers give resources a clear setup and cleanup boundary."
+        ],
+        [
+          "Which keyword starts a context-managed block?",
+          [
+            "with",
+            "using",
+            "manage",
+            "scope"
+          ],
+          3,
+          "easy",
+          "Python uses with to enter a context manager."
+        ],
+        [
+          "What does a file context manager do when the block exits?",
+          [
+            "Closes the file",
+            "Deletes the file",
+            "Reopens the file",
+            "Prints its contents"
+          ],
+          2,
+          "easy",
+          "The file is closed automatically when the with block ends."
+        ],
+        [
+          "Which method runs when entering a class-based context manager?",
+          [
+            "__enter__",
+            "__exit__",
+            "__init__only__",
+            "__start__"
+          ],
+          0,
+          "medium",
+          "__enter__ is called when the with statement enters the manager."
+        ],
+        [
+          "Which method is responsible for exit cleanup?",
+          [
+            "__exit__",
+            "__enter__",
+            "__iter__",
+            "__next__"
+          ],
+          2,
+          "medium",
+          "__exit__ is called when leaving the managed block."
+        ],
+        [
+          "What does returning True from __exit__ do?",
+          [
+            "Suppresses the active exception",
+            "Raises a new exception always",
+            "Closes Python",
+            "Repeats the block"
+          ],
+          1,
+          "hard",
+          "A true return value signals that the exception should be suppressed."
+        ],
+        [
+          "Why is finally useful in a generator-based manager?",
+          [
+            "Cleanup runs even when the block raises",
+            "It sorts yielded values",
+            "It skips entry",
+            "It changes the file mode"
+          ],
+          3,
+          "medium",
+          "The finally clause executes during normal exit and exceptional unwinding."
+        ],
+        [
+          "Which helper supports generator-based context managers?",
+          [
+            "contextlib.contextmanager",
+            "functools.wraps",
+            "itertools.count",
+            "pathlib.Path"
+          ],
+          2,
+          "medium",
+          "contextmanager adapts a generator with one yield into a context manager."
+        ],
+        [
+          "When should an exception be suppressed?",
+          [
+            "Only when suppression is intentional and documented",
+            "Always",
+            "Whenever cleanup succeeds",
+            "Never inspect it"
+          ],
+          0,
+          "hard",
+          "Suppressing errors changes behavior and should be a deliberate part of the contract."
+        ],
+        [
+          "Which resource commonly benefits from with?",
+          [
+            "A file handle",
+            "An immutable integer",
+            "A function name",
+            "A string literal"
+          ],
+          1,
+          "easy",
+          "File handles need closing and support context management."
+        ]
+      ],
+      "dayTest": [
+        [
+          "What does with make explicit?",
+          [
+            "A resource's managed lifetime",
+            "A variable's type",
+            "A loop's range",
+            "A module's version"
+          ],
+          3,
+          "easy",
+          "The block marks the period in which the resource is in use."
+        ],
+        [
+          "Which method is called at block exit?",
+          [
+            "__exit__",
+            "__enter__",
+            "__call__",
+            "__repr__"
+          ],
+          1,
+          "medium",
+          "__exit__ performs cleanup at the end of the block."
+        ],
+        [
+          "Does cleanup normally run when the block raises?",
+          [
+            "Yes",
+            "No",
+            "Only for ValueError",
+            "Only with return"
+          ],
+          2,
+          "medium",
+          "The context manager receives control while the exception unwinds."
+        ],
+        [
+          "What can __exit__ returning True do?",
+          [
+            "Suppress the exception",
+            "Restart the block",
+            "Create a file",
+            "Convert the exception to text"
+          ],
+          0,
+          "hard",
+          "A true result indicates that the exception has been handled."
+        ],
+        [
+          "What should a context manager's cleanup do?",
+          [
+            "Release the resource reliably",
+            "Silently hide every failure",
+            "Change unrelated global state",
+            "Repeat the block"
+          ],
+          3,
+          "easy",
+          "Cleanup should release what the manager acquired."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Scoped message",
+          "prompt": "Read two lines and print the first, then the second, each on its own line. Keep processing inside a clearly scoped helper function.",
+          "starterCode": "def show_lines(first, second):\n    # Print both lines\n    pass\n\nfirst = input()\nsecond = input()\nshow_lines(first, second)",
+          "testCases": [
+            {
+              "stdin": "open\nclose\n",
+              "expectedStdout": "open\nclose"
+            },
+            {
+              "stdin": "one\ntwo\n",
+              "expectedStdout": "one\ntwo"
+            },
+            {
+              "stdin": "start\nfinish\n",
+              "expectedStdout": "start\nfinish"
+            }
+          ]
+        },
+        {
+          "title": "Safe total",
+          "prompt": "Read space-separated integers and print their sum. Treat an empty line as zero.",
+          "starterCode": "line = input()\n# Parse the values and calculate the total",
+          "testCases": [
+            {
+              "stdin": "2 4 6\n",
+              "expectedStdout": "12"
+            },
+            {
+              "stdin": "\n",
+              "expectedStdout": "0"
+            },
+            {
+              "stdin": "-3 3\n",
+              "expectedStdout": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 21,
+      "title": "Type Hints and Clear Contracts",
+      "summary": "Annotate functions and data structures so interfaces are easier to use and review.",
+      "objectives": [
+        "Add parameter and return annotations to functions.",
+        "Use collection and optional types to describe data shapes.",
+        "Understand that annotations document intent but do not validate runtime input."
+      ],
+      "theory": [
+        {
+          "title": "Describe inputs and outputs",
+          "body": "A type hint records the expected shape of a value for readers and static analysis tools. It does not automatically reject a value at runtime. A function signature with clear types is like a labeled road sign: it helps callers choose the right route.\n\nExample:\ndef average(values: list[float]) -> float:\n    return sum(values) / len(values)\n\nprint(average([2.0, 4.0]))"
+        },
+        {
+          "title": "Represent optional and structured values",
+          "body": "Use None in a union when a result may be absent, and use a TypedDict or dataclass when a mapping has a known set of fields. Keep annotations aligned with actual behavior, including empty inputs and error cases. Runtime validation is still needed for untrusted data.\n\nExample:\ndef find_name(names: list[str], target: str) -> int | None:\n    for index, name in enumerate(names):\n        if name == target:\n            return index\n    return None"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "Type hints help editors catch mismatched arguments before execution and make a public helper easier to reuse. They are documentation and analysis input, not a substitute for tests or server-side validation.\n\nPractice questions:\n1. What does -> int describe?\n2. Do Python type hints validate input automatically at runtime?\n3. How can a return type express a missing result?\n4. Why should annotations match every code path?\n5. Name a situation that still needs runtime validation."
+        }
+      ],
+      "quiz": [
+        [
+          "What does -> str indicate in a function signature?",
+          [
+            "An expected return type",
+            "A conversion at runtime",
+            "A required import",
+            "A printed value"
+          ],
+          3,
+          "easy",
+          "The annotation describes the function's intended return type."
+        ],
+        [
+          "Do ordinary type hints enforce values at runtime?",
+          [
+            "No",
+            "Yes, for every function",
+            "Only for lists",
+            "Only in production"
+          ],
+          2,
+          "easy",
+          "Python does not automatically enforce standard annotations during calls."
+        ],
+        [
+          "How can a function describe an integer or no result?",
+          [
+            "int | None",
+            "int & None",
+            "optional int only",
+            "None[int]"
+          ],
+          0,
+          "medium",
+          "The union states that either an int or None can be returned."
+        ],
+        [
+          "What tool can use hints to find mismatches before running?",
+          [
+            "A static type checker",
+            "A formatter only",
+            "A database",
+            "The garbage collector"
+          ],
+          2,
+          "medium",
+          "Static analysis can compare calls and values against annotations."
+        ],
+        [
+          "What must still validate untrusted JSON?",
+          [
+            "Runtime checks",
+            "A type hint alone",
+            "A variable name",
+            "A comment"
+          ],
+          1,
+          "hard",
+          "Annotations do not validate data arriving from outside the program."
+        ],
+        [
+          "Which annotation best describes a list of strings?",
+          [
+            "list[str]",
+            "str[list]",
+            "list(str)",
+            "strings"
+          ],
+          3,
+          "easy",
+          "The generic list annotation specifies the element type."
+        ],
+        [
+          "What does a parameter annotation communicate?",
+          [
+            "The expected kind or shape of an argument",
+            "The default value always",
+            "The variable's memory address",
+            "The order of imports"
+          ],
+          2,
+          "easy",
+          "Parameter hints help callers and tools understand expected inputs."
+        ],
+        [
+          "Why should a return hint cover all branches?",
+          [
+            "Callers need a truthful contract",
+            "Python requires a return on every line",
+            "It makes exceptions impossible",
+            "It removes None"
+          ],
+          0,
+          "medium",
+          "A truthful annotation describes every possible returned value."
+        ],
+        [
+          "What is a dataclass annotation used for?",
+          [
+            "Declaring field types and record shape",
+            "Enforcing every value automatically",
+            "Opening files",
+            "Sorting fields"
+          ],
+          1,
+          "medium",
+          "Field annotations describe the dataclass record structure."
+        ],
+        [
+          "Which statement is correct about hints?",
+          [
+            "They complement tests and validation",
+            "They replace tests",
+            "They sanitize SQL automatically",
+            "They stop all exceptions"
+          ],
+          1,
+          "hard",
+          "Hints improve communication but do not replace runtime safeguards."
+        ]
+      ],
+      "dayTest": [
+        [
+          "What does a parameter type hint describe?",
+          [
+            "Expected input",
+            "A mandatory conversion",
+            "A printed message",
+            "A loop condition"
+          ],
+          1,
+          "easy",
+          "The hint documents the intended parameter type."
+        ],
+        [
+          "What does a return annotation describe?",
+          [
+            "The function's expected result",
+            "The input prompt",
+            "The function's name",
+            "A test count"
+          ],
+          2,
+          "easy",
+          "The return annotation is the expected output contract."
+        ],
+        [
+          "Which type expresses a possibly absent integer?",
+          [
+            "int | None",
+            "int and None",
+            "None only",
+            "optional[int] without import"
+          ],
+          0,
+          "medium",
+          "The union permits either an integer or None."
+        ],
+        [
+          "Do hints replace input validation?",
+          [
+            "No",
+            "Yes, always",
+            "Only for API input",
+            "Only for numbers"
+          ],
+          3,
+          "medium",
+          "External values need runtime checks even when they are annotated."
+        ],
+        [
+          "What makes an annotation useful?",
+          [
+            "It matches actual function behavior",
+            "It is as complicated as possible",
+            "It hides branches",
+            "It avoids tests"
+          ],
+          3,
+          "hard",
+          "Annotations are useful when they accurately describe the function contract."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Typed sum",
+          "prompt": "Read a line of space-separated integers and print their sum. An empty line should produce 0.",
+          "starterCode": "def total(values: list[int]) -> int:\n    # Return the sum\n    pass\n\nline = input().strip()\nvalues = [int(value) for value in line.split()] if line else []\nprint(total(values))",
+          "testCases": [
+            {
+              "stdin": "1 2 3\n",
+              "expectedStdout": "6"
+            },
+            {
+              "stdin": "\n",
+              "expectedStdout": "0"
+            },
+            {
+              "stdin": "-2 5\n",
+              "expectedStdout": "3"
+            }
+          ]
+        },
+        {
+          "title": "Optional lookup",
+          "prompt": "Read a list of names, then a target name. Print its first zero-based position or -1 if it is absent.",
+          "starterCode": "names = input().split()\ntarget = input()\n# Return an int position or no-result marker",
+          "testCases": [
+            {
+              "stdin": "Ari Bo Mina\nBo\n",
+              "expectedStdout": "1"
+            },
+            {
+              "stdin": "Ari Bo\nLee\n",
+              "expectedStdout": "-1"
+            },
+            {
+              "stdin": "Solo\nSolo\n",
+              "expectedStdout": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 22,
+      "title": "Unit Testing and Boundary Cases",
+      "summary": "Test focused functions with unittest or pytest-style assertions and meaningful edge cases.",
+      "objectives": [
+        "Write tests that isolate one behavior.",
+        "Cover typical, boundary, and invalid inputs.",
+        "Use assertions to state expected results clearly."
+      ],
+      "theory": [
+        {
+          "title": "Tests as executable examples",
+          "body": "A unit test checks one small behavior and compares the actual result with an expected result. A failing assertion points to a violated expectation. Tests are like a checklist that runs itself every time the program changes.\n\nExample:\ndef clamp(value, low, high):\n    return min(max(value, low), high)\n\nassert clamp(12, 0, 10) == 10\nassert clamp(-2, 0, 10) == 0"
+        },
+        {
+          "title": "Choose cases that reveal defects",
+          "body": "Test ordinary values, boundaries such as zero or an empty collection, and invalid values that should be rejected. unittest is included with Python; pytest is a popular third-party runner. A test should fail for a real bug, not just restate an implementation detail.\n\nExample:\nimport unittest\n\nclass ClampTests(unittest.TestCase):\n    def test_middle_value_is_unchanged(self):\n        self.assertEqual(clamp(5, 0, 10), 5)"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "A shipping calculator should be tested at the free-shipping threshold, just below it, and with an empty order. Small independent tests make refactoring safer and help explain the intended contract.\n\nPractice questions:\n1. What is the purpose of a unit test?\n2. Name a boundary case for a list-processing function.\n3. Why test an invalid value?\n4. What is the difference between unittest and pytest at a high level?\n5. What should an assertion compare?"
+        }
+      ],
+      "quiz": [
+        [
+          "What does a unit test focus on?",
+          [
+            "A small behavior in isolation",
+            "Every network on the internet",
+            "Only UI colors",
+            "A whole operating system"
+          ],
+          2,
+          "easy",
+          "A unit test targets a focused function or component."
+        ],
+        [
+          "What does an assertion compare?",
+          [
+            "Actual behavior with an expected result",
+            "Two file names",
+            "A variable with its type hint only",
+            "A comment with code"
+          ],
+          0,
+          "easy",
+          "Assertions state the expected behavior and fail when it is not met."
+        ],
+        [
+          "Which is a useful boundary case for a total function?",
+          [
+            "An empty list",
+            "A random class name",
+            "An unrelated file",
+            "A second import"
+          ],
+          2,
+          "medium",
+          "Empty input often exposes assumptions such as missing initialization."
+        ],
+        [
+          "Which testing framework is included with Python?",
+          [
+            "unittest",
+            "pytest",
+            "nose2 always",
+            "Jest"
+          ],
+          1,
+          "easy",
+          "unittest is part of the Python standard library."
+        ],
+        [
+          "What is pytest?",
+          [
+            "A popular third-party Python test runner",
+            "A Python type",
+            "A built-in loop",
+            "A database driver"
+          ],
+          3,
+          "medium",
+          "pytest is an independently installed testing framework."
+        ],
+        [
+          "Why include invalid-input tests?",
+          [
+            "To verify the documented rejection behavior",
+            "To make all tests pass",
+            "To remove validation",
+            "To avoid exceptions"
+          ],
+          2,
+          "medium",
+          "Invalid cases verify that the function fails safely and predictably."
+        ],
+        [
+          "Which test name is clearest?",
+          [
+            "test_empty_cart_has_zero_total",
+            "thing",
+            "test1",
+            "run"
+          ],
+          0,
+          "easy",
+          "A descriptive name communicates the behavior under test."
+        ],
+        [
+          "What should a unit test avoid depending on?",
+          [
+            "Unrelated external services",
+            "The result it asserts",
+            "The function under test",
+            "Its own input"
+          ],
+          1,
+          "hard",
+          "Isolation keeps a unit test fast and focused."
+        ],
+        [
+          "When should a test be updated?",
+          [
+            "When the intended behavior changes",
+            "Whenever it fails, without investigation",
+            "To hide a regression",
+            "After deleting the function"
+          ],
+          1,
+          "hard",
+          "Tests should track the contract, not be weakened to silence a defect."
+        ],
+        [
+          "What is a good test set?",
+          [
+            "Typical, boundary, and invalid cases",
+            "Only one happy path",
+            "Only random data",
+            "No assertions"
+          ],
+          3,
+          "medium",
+          "A range of cases checks more of the behavior contract."
+        ]
+      ],
+      "dayTest": [
+        [
+          "What behavior does a unit test target?",
+          [
+            "One focused unit",
+            "The entire web",
+            "A random file",
+            "Only the Python parser"
+          ],
+          2,
+          "easy",
+          "Unit tests isolate a small piece of functionality."
+        ],
+        [
+          "Which is a boundary test for a total?",
+          [
+            "An empty list",
+            "A different editor theme",
+            "A new variable name",
+            "A longer comment"
+          ],
+          0,
+          "medium",
+          "Empty input is a meaningful edge case."
+        ],
+        [
+          "What does an assertion do?",
+          [
+            "Checks an expected condition",
+            "Installs a dependency",
+            "Starts a server",
+            "Rewrites a function"
+          ],
+          3,
+          "easy",
+          "An assertion reports failure when the expected condition is false."
+        ],
+        [
+          "Which framework ships with Python?",
+          [
+            "unittest",
+            "pytest",
+            "Vitest",
+            "Mocha"
+          ],
+          3,
+          "medium",
+          "unittest is included in the standard library."
+        ],
+        [
+          "Should a failing test be weakened without understanding why?",
+          [
+            "No",
+            "Yes, always",
+            "Only on CI",
+            "Only for edge cases"
+          ],
+          1,
+          "hard",
+          "Investigate the contract and defect before changing an expectation."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Clamp a value",
+          "prompt": "Read value, low, and high as integers on separate lines. Print value limited to the inclusive interval from low to high.",
+          "starterCode": "value = int(input())\nlow = int(input())\nhigh = int(input())\n# Clamp the value",
+          "testCases": [
+            {
+              "stdin": "12\n0\n10\n",
+              "expectedStdout": "10"
+            },
+            {
+              "stdin": "-2\n0\n10\n",
+              "expectedStdout": "0"
+            },
+            {
+              "stdin": "5\n0\n10\n",
+              "expectedStdout": "5"
+            }
+          ]
+        },
+        {
+          "title": "Count matching values",
+          "prompt": "Read space-separated integers and a target integer on the next line. Print how many values equal the target.",
+          "starterCode": "values = list(map(int, input().split()))\ntarget = int(input())\n# Count matches",
+          "testCases": [
+            {
+              "stdin": "1 2 2 3\n2\n",
+              "expectedStdout": "2"
+            },
+            {
+              "stdin": "4 5\n1\n",
+              "expectedStdout": "0"
+            },
+            {
+              "stdin": "7\n7\n",
+              "expectedStdout": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 23,
+      "title": "Debugging and Safe Logging",
+      "summary": "Reproduce bugs, inspect state, and record useful diagnostics without exposing sensitive data.",
+      "objectives": [
+        "Reduce a bug to a small reproducible example.",
+        "Use traceback and logging levels to find the cause.",
+        "Keep secrets and unnecessary personal data out of logs."
+      ],
+      "theory": [
+        {
+          "title": "Reproduce before changing code",
+          "body": "A reproducible example turns a vague symptom into a reliable failing case. Read the traceback from the bottom upward to find the exception and the line where it occurred, then inspect the relevant values. Change one assumption at a time and rerun the case.\n\nExample:\ndef divide(total, count):\n    if count == 0:\n        raise ValueError(\"count must not be zero\")\n    return total / count"
+        },
+        {
+          "title": "Log useful, safe context",
+          "body": "The logging module provides levels such as DEBUG, INFO, WARNING, ERROR, and CRITICAL. Logs should explain what happened without printing passwords, tokens, or unnecessary personal data. Include a stable event description and enough non-sensitive context to diagnose the issue.\n\nExample:\nimport logging\n\nlogging.basicConfig(level=logging.INFO)\nlogging.info(\"Report generated for %d rows\", 3)"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "A support engineer needs a clear error and a safe event record, not a dump of every environment variable. Debugging is a loop: reproduce, inspect, form a hypothesis, make a focused fix, and verify.\n\nPractice questions:\n1. Why start with a reproducible case?\n2. Which traceback detail identifies the exception?\n3. When is WARNING more appropriate than INFO?\n4. Name two values that must not be logged.\n5. What should you do after a focused fix?"
+        }
+      ],
+      "quiz": [
+        [
+          "What is the first useful debugging step?",
+          [
+            "Reproduce the failure",
+            "Rewrite every file",
+            "Suppress all exceptions",
+            "Delete the logs"
+          ],
+          0,
+          "easy",
+          "A reliable reproduction gives a stable case to investigate."
+        ],
+        [
+          "Where is the exception type usually shown in a traceback?",
+          [
+            "Near the bottom",
+            "Only in the filename",
+            "At the top of every source file",
+            "Nowhere"
+          ],
+          2,
+          "medium",
+          "The final traceback line usually names the exception and message."
+        ],
+        [
+          "Which logging level is for a potential problem?",
+          [
+            "WARNING",
+            "DEBUG",
+            "NOTSET only",
+            "TRACEBACK"
+          ],
+          1,
+          "easy",
+          "WARNING indicates an unexpected situation that may need attention."
+        ],
+        [
+          "What should never be included in logs?",
+          [
+            "Passwords and secret tokens",
+            "A row count",
+            "An event name",
+            "A status code"
+          ],
+          3,
+          "easy",
+          "Credentials must not be exposed in logs."
+        ],
+        [
+          "What makes a useful error log?",
+          [
+            "A clear event and safe diagnostic context",
+            "Every environment variable",
+            "The full user's password",
+            "A stack trace with no message"
+          ],
+          2,
+          "medium",
+          "Logs should be informative while limiting sensitive information."
+        ],
+        [
+          "What does a minimal reproducer help identify?",
+          [
+            "The smallest failing assumption",
+            "The editor font",
+            "The project's logo",
+            "A random dependency"
+          ],
+          0,
+          "medium",
+          "Reducing a failure narrows the possible cause."
+        ],
+        [
+          "Which sequence is a sound debugging loop?",
+          [
+            "Reproduce, inspect, hypothesize, fix, verify",
+            "Guess, deploy, forget",
+            "Suppress, ignore, repeat",
+            "Delete, reinstall, hope"
+          ],
+          1,
+          "hard",
+          "A disciplined cycle tests assumptions and confirms the repair."
+        ],
+        [
+          "Which level commonly records normal milestones?",
+          [
+            "INFO",
+            "CRITICAL",
+            "ERROR",
+            "OFF"
+          ],
+          1,
+          "medium",
+          "INFO records expected application events."
+        ],
+        [
+          "Why avoid logging unnecessary personal data?",
+          [
+            "It reduces privacy and exposure risk",
+            "It slows type checking",
+            "It prevents imports",
+            "It changes exception types"
+          ],
+          3,
+          "hard",
+          "Minimizing personal data protects users and limits sensitive retention."
+        ],
+        [
+          "When should a fix be considered verified?",
+          [
+            "After the failing case and relevant tests pass",
+            "After editing one line",
+            "When logs are disabled",
+            "When the exception is hidden"
+          ],
+          2,
+          "hard",
+          "Verification confirms the behavior is fixed and related cases still work."
+        ]
+      ],
+      "dayTest": [
+        [
+          "What does a minimal reproducer provide?",
+          [
+            "A small reliable failure case",
+            "A faster internet connection",
+            "A new interpreter",
+            "A production database"
+          ],
+          0,
+          "easy",
+          "A small reproducible case makes the failure easier to investigate."
+        ],
+        [
+          "Which data must be kept out of logs?",
+          [
+            "Passwords and tokens",
+            "Counts",
+            "Non-sensitive event names",
+            "Status labels"
+          ],
+          3,
+          "easy",
+          "Secrets must not appear in diagnostic output."
+        ],
+        [
+          "Which level signals an unexpected but recoverable issue?",
+          [
+            "WARNING",
+            "DEBUG",
+            "INFO",
+            "NONE"
+          ],
+          3,
+          "medium",
+          "Warnings mark conditions that may deserve attention."
+        ],
+        [
+          "What should follow a code fix?",
+          [
+            "Rerun the failing case and relevant tests",
+            "Remove all logs",
+            "Skip validation",
+            "Change the error message only"
+          ],
+          1,
+          "medium",
+          "Tests confirm the failure is resolved and guard against regressions."
+        ],
+        [
+          "What does a good log balance?",
+          [
+            "Diagnostic value and data minimization",
+            "Maximum output and secrets",
+            "Only stack traces",
+            "No context at all"
+          ],
+          2,
+          "hard",
+          "Safe logs include useful context but avoid sensitive details."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Safe division",
+          "prompt": "Read two integers. Print their quotient to two decimal places, or print invalid when the divisor is zero.",
+          "starterCode": "numerator = int(input())\ndenominator = int(input())\n# Validate and format the result",
+          "testCases": [
+            {
+              "stdin": "5\n2\n",
+              "expectedStdout": "2.50"
+            },
+            {
+              "stdin": "8\n4\n",
+              "expectedStdout": "2.00"
+            },
+            {
+              "stdin": "3\n0\n",
+              "expectedStdout": "invalid"
+            }
+          ]
+        },
+        {
+          "title": "Status classification",
+          "prompt": "Read an integer status code. Print success for 200–299, client error for 400–499, and other for every other value.",
+          "starterCode": "status = int(input())\n# Classify the status",
+          "testCases": [
+            {
+              "stdin": "200\n",
+              "expectedStdout": "success"
+            },
+            {
+              "stdin": "404\n",
+              "expectedStdout": "client error"
+            },
+            {
+              "stdin": "503\n",
+              "expectedStdout": "other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 24,
+      "title": "Modules, Packages, and Command-Line Tools",
+      "summary": "Organize reusable Python code and parse command-line inputs with a clear project structure.",
+      "objectives": [
+        "Separate reusable code into modules and packages.",
+        "Use a virtual environment and install dependencies with pip.",
+        "Design command-line arguments and validate them."
+      ],
+      "theory": [
+        {
+          "title": "Organize importable code",
+          "body": "A module is a Python file that groups related definitions. A package groups modules under a directory, commonly with an __init__.py file. Keep startup code behind an if __name__ == \"__main__\" guard so importing a module does not unexpectedly run the program.\n\nExample:\ndef double(value):\n    return value * 2\n\nif __name__ == \"__main__\":\n    print(double(4))"
+        },
+        {
+          "title": "Isolate dependencies and arguments",
+          "body": "A virtual environment keeps a project's installed packages separate from other projects; pip installs packages into the selected environment. argparse parses named and positional command-line arguments and can generate help text. Pin and review dependencies deliberately instead of installing packages globally by habit.\n\nExample:\nimport argparse\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"name\")\nargs = parser.parse_args([\"Ari\"])\nprint(args.name)"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "A command-line report tool can keep parsing, calculations, and presentation in separate modules. A virtual environment is like a dedicated toolbox for one project, preventing its dependencies from interfering with another.\n\nPractice questions:\n1. What is a Python module?\n2. Why guard executable code with __main__?\n3. What does a virtual environment isolate?\n4. Which library parses command-line options?\n5. Why review dependencies before installing them?"
+        }
+      ],
+      "quiz": [
+        [
+          "What is a Python module?",
+          [
+            "A Python source file with definitions",
+            "A variable type only",
+            "A database table",
+            "A loop"
+          ],
+          2,
+          "easy",
+          "A module is an importable Python file."
+        ],
+        [
+          "Why use an if __name__ == \"__main__\" guard?",
+          [
+            "Prevent startup code from running on import",
+            "Encrypt the module",
+            "Install packages",
+            "Create a class"
+          ],
+          1,
+          "medium",
+          "The guard runs the entry-point block only when executed directly."
+        ],
+        [
+          "What does a virtual environment isolate?",
+          [
+            "Project dependencies",
+            "Python syntax",
+            "The operating system",
+            "User input"
+          ],
+          3,
+          "easy",
+          "Virtual environments keep installed packages scoped to a project."
+        ],
+        [
+          "Which tool installs Python packages?",
+          [
+            "pip",
+            "argparse",
+            "unittest",
+            "pathlib"
+          ],
+          2,
+          "easy",
+          "pip is the package installer commonly used with Python environments."
+        ],
+        [
+          "Which standard library parses command-line arguments?",
+          [
+            "argparse",
+            "csv",
+            "random",
+            "typing"
+          ],
+          0,
+          "medium",
+          "argparse handles command-line options and help."
+        ],
+        [
+          "What is a package?",
+          [
+            "A group of related modules",
+            "A single integer",
+            "A Python exception",
+            "A test assertion"
+          ],
+          1,
+          "easy",
+          "Packages organize modules under a shared namespace."
+        ],
+        [
+          "Why should imports avoid surprising side effects?",
+          [
+            "Importers should be able to reuse definitions safely",
+            "Imports are always slow",
+            "Python forbids functions",
+            "It changes pip"
+          ],
+          1,
+          "medium",
+          "Modules should generally define reusable behavior without running the application unexpectedly."
+        ],
+        [
+          "Where should pip install a project's dependencies?",
+          [
+            "In its selected virtual environment",
+            "In every user's home globally",
+            "Inside a string",
+            "In the source code"
+          ],
+          3,
+          "medium",
+          "Installing into the project's environment keeps dependencies isolated."
+        ],
+        [
+          "What does argparse help generate?",
+          [
+            "Command-line help text",
+            "Database migrations",
+            "Python bytecode only",
+            "Unit-test fixtures"
+          ],
+          2,
+          "hard",
+          "ArgumentParser can generate usage and help messages."
+        ],
+        [
+          "What is a good dependency practice?",
+          [
+            "Review and document required packages",
+            "Install unknown packages globally",
+            "Copy secrets into package names",
+            "Skip environment isolation"
+          ],
+          0,
+          "hard",
+          "Reviewed dependencies make a project more reproducible and secure."
+        ]
+      ],
+      "dayTest": [
+        [
+          "What does a module contain?",
+          [
+            "Reusable Python definitions",
+            "Only command history",
+            "A database server",
+            "An operating system"
+          ],
+          3,
+          "easy",
+          "A module groups importable Python code."
+        ],
+        [
+          "What does a virtual environment isolate?",
+          [
+            "Project packages",
+            "Function arguments",
+            "Python keywords",
+            "Test output"
+          ],
+          3,
+          "easy",
+          "It separates one project's dependencies from others."
+        ],
+        [
+          "Which library parses CLI options?",
+          [
+            "argparse",
+            "csv",
+            "typing",
+            "math"
+          ],
+          1,
+          "medium",
+          "argparse is Python's standard command-line parsing library."
+        ],
+        [
+          "What is the purpose of the main guard?",
+          [
+            "Avoid executing the entry point when imported",
+            "Hide all functions",
+            "Install dependencies",
+            "Make a package immutable"
+          ],
+          2,
+          "medium",
+          "The guard distinguishes direct execution from importing."
+        ],
+        [
+          "Why document package dependencies?",
+          [
+            "To make setup repeatable and reviewable",
+            "To make code run without Python",
+            "To remove validation",
+            "To expose credentials"
+          ],
+          0,
+          "hard",
+          "Documented dependencies support reproducible environments."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Command-line greeting",
+          "prompt": "Read a name and a count on separate lines. Print the greeting Hello, NAME! exactly COUNT times, one per line.",
+          "starterCode": "name = input()\ncount = int(input())\n# Print the requested greetings",
+          "testCases": [
+            {
+              "stdin": "Ari\n2\n",
+              "expectedStdout": "Hello, Ari!\nHello, Ari!"
+            },
+            {
+              "stdin": "Bo\n1\n",
+              "expectedStdout": "Hello, Bo!"
+            },
+            {
+              "stdin": "Mina\n0\n",
+              "expectedStdout": ""
+            }
+          ]
+        },
+        {
+          "title": "Argument summary",
+          "prompt": "Read a line of space-separated command words. Print the number of words, then the words joined by commas.",
+          "starterCode": "words = input().split()\n# Print count and a comma-separated summary",
+          "testCases": [
+            {
+              "stdin": "report today\n",
+              "expectedStdout": "2\nreport,today"
+            },
+            {
+              "stdin": "run\n",
+              "expectedStdout": "1\nrun"
+            },
+            {
+              "stdin": "\n",
+              "expectedStdout": "0\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 25,
+      "title": "Persistence with CSV, JSON, and SQLite",
+      "summary": "Choose a suitable local storage format and protect database operations with parameters.",
+      "objectives": [
+        "Choose CSV for simple rows and JSON for nested documents.",
+        "Create and query a small SQLite table.",
+        "Use parameterized SQL values instead of string interpolation."
+      ],
+      "theory": [
+        {
+          "title": "Choose a storage format",
+          "body": "CSV is convenient for flat rows that can be opened in a spreadsheet; JSON represents nested values and is common at API boundaries. SQLite stores structured records in a local relational database. Each format has tradeoffs, so match the storage model to the data and access patterns.\n\nExample:\nimport json\nrecord = {\"item\": \"notebook\", \"quantity\": 3}\ntext = json.dumps(record)\nprint(json.loads(text)[\"quantity\"])"
+        },
+        {
+          "title": "Use safe database parameters",
+          "body": "A parameterized query keeps SQL code separate from supplied values. Do not build a query by joining user text into the SQL string. A transaction groups related changes so they can be committed together or rolled back after failure.\n\nExample:\nimport sqlite3\nconnection = sqlite3.connect(\":memory:\")\nconnection.execute(\"CREATE TABLE item (name TEXT)\")\nconnection.execute(\"INSERT INTO item VALUES (?)\", (\"pen\",))\nprint(connection.execute(\"SELECT name FROM item\").fetchone()[0])"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "A small inventory app might import a CSV, validate rows, and store them in SQLite for lookups. JSON is useful for nested configuration, while relational tables are better when records need structured queries.\n\nPractice questions:\n1. Which format is suited to flat tabular rows?\n2. When is JSON useful?\n3. Why use SQL placeholders for values?\n4. What does a transaction provide?\n5. Why validate a CSV row before storing it?"
+        }
+      ],
+      "quiz": [
+        [
+          "Which format is commonly suited to flat table-like rows?",
+          [
+            "CSV",
+            "JSON only",
+            "SQLite query text",
+            "Python bytecode"
+          ],
+          1,
+          "easy",
+          "CSV stores rows and columns in a simple text format."
+        ],
+        [
+          "Which format naturally represents nested objects and arrays?",
+          [
+            "JSON",
+            "CSV",
+            "A traceback",
+            "A tuple index"
+          ],
+          3,
+          "easy",
+          "JSON supports nested objects and arrays."
+        ],
+        [
+          "What is SQLite?",
+          [
+            "An embedded relational database",
+            "A Python loop",
+            "A CSV dialect",
+            "A type checker"
+          ],
+          2,
+          "easy",
+          "SQLite stores relational tables in a local database."
+        ],
+        [
+          "How should values be supplied to SQL?",
+          [
+            "As bound parameters",
+            "By concatenating user text",
+            "By renaming the table",
+            "As Python comments"
+          ],
+          0,
+          "medium",
+          "Bound parameters keep data separate from SQL syntax."
+        ],
+        [
+          "What can a transaction do?",
+          [
+            "Group related changes for commit or rollback",
+            "Convert CSV to a class automatically",
+            "Sort every query",
+            "Encrypt every column"
+          ],
+          1,
+          "medium",
+          "Transactions make a group of database changes succeed or fail together."
+        ],
+        [
+          "Why validate imported rows?",
+          [
+            "External data may be missing or malformed",
+            "CSV values are always integers",
+            "Validation speeds up imports only",
+            "SQLite requires no fields"
+          ],
+          1,
+          "medium",
+          "Imported data can violate the application's assumptions."
+        ],
+        [
+          "What is risky about interpolating user data into SQL?",
+          [
+            "It can alter the query structure",
+            "It makes queries readable",
+            "It prevents parameters",
+            "It only affects CSV"
+          ],
+          3,
+          "hard",
+          "Untrusted text can change SQL meaning if inserted directly."
+        ],
+        [
+          "Which is a good JSON use?",
+          [
+            "Nested configuration data",
+            "A compiled Python function",
+            "A password log",
+            "A loop condition"
+          ],
+          2,
+          "medium",
+          "JSON is commonly used for nested structured data."
+        ],
+        [
+          "What should happen after a database error in a transaction?",
+          [
+            "Rollback or otherwise handle the partial work",
+            "Pretend it succeeded",
+            "Print credentials",
+            "Ignore the error"
+          ],
+          0,
+          "hard",
+          "A failed transaction should not leave unintended partial changes."
+        ],
+        [
+          "Which storage choice fits repeated relational queries?",
+          [
+            "SQLite",
+            "A single CSV string always",
+            "A Python comment",
+            "A set of file names"
+          ],
+          2,
+          "hard",
+          "A relational database supports structured queries over related records."
+        ]
+      ],
+      "dayTest": [
+        [
+          "Which format is best for simple spreadsheet rows?",
+          [
+            "CSV",
+            "JSON",
+            "SQLite",
+            "Python source"
+          ],
+          3,
+          "easy",
+          "CSV represents flat rows and columns."
+        ],
+        [
+          "Why bind SQL parameters?",
+          [
+            "Keep supplied values separate from SQL syntax",
+            "Make every query public",
+            "Convert values to comments",
+            "Skip validation"
+          ],
+          1,
+          "medium",
+          "Parameters prevent user values from being interpreted as query code."
+        ],
+        [
+          "What does a transaction group?",
+          [
+            "Related database operations",
+            "Python imports",
+            "CSV columns only",
+            "Function annotations"
+          ],
+          2,
+          "medium",
+          "Transactions provide an all-or-nothing boundary for related changes."
+        ],
+        [
+          "What format handles nested objects naturally?",
+          [
+            "JSON",
+            "CSV only",
+            "Traceback",
+            "Bytecode"
+          ],
+          0,
+          "easy",
+          "JSON supports nested structures."
+        ],
+        [
+          "What should an importer do with malformed rows?",
+          [
+            "Reject or report them explicitly",
+            "Store them without checks",
+            "Silently change them",
+            "Log sensitive data"
+          ],
+          3,
+          "hard",
+          "Explicit validation avoids corrupting persisted records."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "JSON record total",
+          "prompt": "Read two integers on separate lines, create a JSON object with keys first and second, then print the sum of those values.",
+          "starterCode": "import json\nfirst = int(input())\nsecond = int(input())\n# Serialize and read the record, then print its total",
+          "testCases": [
+            {
+              "stdin": "2\n3\n",
+              "expectedStdout": "5"
+            },
+            {
+              "stdin": "-4\n9\n",
+              "expectedStdout": "5"
+            },
+            {
+              "stdin": "0\n0\n",
+              "expectedStdout": "0"
+            }
+          ]
+        },
+        {
+          "title": "Inventory rows",
+          "prompt": "Read a line of space-separated integer quantities and print the number of items and their total quantity on separate lines.",
+          "starterCode": "quantities = list(map(int, input().split()))\n# Summarize the rows",
+          "testCases": [
+            {
+              "stdin": "2 4 1\n",
+              "expectedStdout": "3\n7"
+            },
+            {
+              "stdin": "0\n",
+              "expectedStdout": "1\n0"
+            },
+            {
+              "stdin": "5 5\n",
+              "expectedStdout": "2\n10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 26,
+      "title": "HTTP APIs and JSON Responses",
+      "summary": "Understand request and response structure and handle API data and errors explicitly.",
+      "objectives": [
+        "Identify the method, URL, status, headers, and body of an HTTP exchange.",
+        "Parse JSON only after checking the response status.",
+        "Handle network failures and unexpected response shapes."
+      ],
+      "theory": [
+        {
+          "title": "An API request has a contract",
+          "body": "An HTTP request has a method, URL, headers, and sometimes a body. The response includes a status code, headers, and content. A client should check status and validate the shape of the data instead of assuming every response is successful.\n\nExample:\nresponse = {\"status\": 200, \"body\": {\"name\": \"Ari\"}}\nif 200 <= response[\"status\"] < 300:\n    print(response[\"body\"][\"name\"])"
+        },
+        {
+          "title": "Parse and handle failures",
+          "body": "JSON parsing can fail, and a valid JSON value may still have the wrong shape. Catch only expected errors and report a useful message; do not turn every failure into a success-shaped fallback. For real network calls, set a timeout and avoid sending secrets in URLs.\n\nExample:\nimport json\npayload = json.loads('{\"count\": 3}')\nif not isinstance(payload.get(\"count\"), int):\n    raise ValueError(\"count must be an integer\")\nprint(payload[\"count\"])"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "A weather client might request a forecast, verify a successful status, parse JSON, and check that the expected fields exist before formatting a result. An API response is external input and needs the same care as a form submission.\n\nPractice questions:\n1. What information does an HTTP status code convey?\n2. Why validate a parsed response shape?\n3. What should a client do when a request times out?\n4. Why avoid credentials in a URL?\n5. Which failures should a client catch explicitly?"
+        }
+      ],
+      "quiz": [
+        [
+          "What does an HTTP status code describe?",
+          [
+            "The outcome category of a request",
+            "The Python version",
+            "A JSON key name",
+            "A file size"
+          ],
+          3,
+          "easy",
+          "Status codes summarize the result of an HTTP request."
+        ],
+        [
+          "What does a 2xx status generally indicate?",
+          [
+            "Success",
+            "Client error",
+            "Server error",
+            "Redirect only"
+          ],
+          2,
+          "easy",
+          "The 2xx range represents successful responses."
+        ],
+        [
+          "Why inspect a response before using its fields?",
+          [
+            "Its shape may differ from expectations",
+            "JSON always uses integers",
+            "Responses are trusted",
+            "It changes the URL"
+          ],
+          0,
+          "medium",
+          "External responses can omit fields or use unexpected types."
+        ],
+        [
+          "What should a network client use for a request?",
+          [
+            "A timeout",
+            "An infinite wait",
+            "A password in the URL",
+            "A global retry loop without limits"
+          ],
+          1,
+          "medium",
+          "Timeouts prevent a request from waiting indefinitely."
+        ],
+        [
+          "Why should credentials not appear in URLs?",
+          [
+            "URLs may be logged or shared",
+            "URLs cannot contain text",
+            "It changes HTTP methods",
+            "JSON will reject them"
+          ],
+          1,
+          "hard",
+          "URLs are often recorded in history, logs, and intermediaries."
+        ],
+        [
+          "Can valid JSON still contain an invalid API response?",
+          [
+            "Yes",
+            "No, valid JSON guarantees the contract",
+            "Only for arrays",
+            "Only on localhost"
+          ],
+          3,
+          "medium",
+          "Syntax validity does not guarantee that required fields and types are correct."
+        ],
+        [
+          "What should be caught around a request?",
+          [
+            "Expected network and parsing errors",
+            "Every BaseException silently",
+            "No errors ever",
+            "Only NameError"
+          ],
+          2,
+          "medium",
+          "Handle known failure modes without hiding unrelated defects."
+        ],
+        [
+          "What does a request header commonly carry?",
+          [
+            "Metadata such as content type",
+            "The Python call stack",
+            "A list index",
+            "A class method"
+          ],
+          0,
+          "easy",
+          "Headers communicate metadata about the request or response."
+        ],
+        [
+          "What is a safe failure behavior?",
+          [
+            "Return a clear error or raise an appropriate exception",
+            "Pretend missing data is valid",
+            "Print a secret",
+            "Ignore the status"
+          ],
+          2,
+          "hard",
+          "Explicit failures keep invalid data from appearing successful."
+        ],
+        [
+          "What is a response body?",
+          [
+            "The returned content",
+            "The request method",
+            "The URL scheme",
+            "A status range"
+          ],
+          1,
+          "easy",
+          "The body contains the response's data or message."
+        ]
+      ],
+      "dayTest": [
+        [
+          "What does the response status describe?",
+          [
+            "How the request was handled",
+            "The JSON indentation",
+            "The client's name",
+            "The server's file path"
+          ],
+          1,
+          "easy",
+          "The status code indicates the outcome category."
+        ],
+        [
+          "Does valid JSON guarantee expected fields?",
+          [
+            "No",
+            "Yes",
+            "Only for objects",
+            "Only with HTTPS"
+          ],
+          2,
+          "medium",
+          "A syntactically valid body can still violate the API contract."
+        ],
+        [
+          "Why set a request timeout?",
+          [
+            "Avoid waiting forever",
+            "Make JSON valid",
+            "Hide server errors",
+            "Encrypt the response"
+          ],
+          0,
+          "medium",
+          "A timeout bounds how long a client waits."
+        ],
+        [
+          "Where should credentials be kept out of?",
+          [
+            "URLs and logs",
+            "Protected credential storage",
+            "Request validation",
+            "Secret managers"
+          ],
+          3,
+          "hard",
+          "URLs can be recorded or shared, exposing embedded credentials."
+        ],
+        [
+          "What should the client do with an unexpected response?",
+          [
+            "Validate and report it explicitly",
+            "Assume success",
+            "Invent missing values",
+            "Skip status checks"
+          ],
+          3,
+          "hard",
+          "Explicit validation prevents unsafe assumptions about external data."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Validate response status",
+          "prompt": "Read an integer status code. Print ok for 200–299 and error otherwise.",
+          "starterCode": "status = int(input())\n# Check the success range",
+          "testCases": [
+            {
+              "stdin": "200\n",
+              "expectedStdout": "ok"
+            },
+            {
+              "stdin": "299\n",
+              "expectedStdout": "ok"
+            },
+            {
+              "stdin": "404\n",
+              "expectedStdout": "error"
+            }
+          ]
+        },
+        {
+          "title": "Read JSON count",
+          "prompt": "Read a JSON object with an integer count field and print that count.",
+          "starterCode": "import json\nrecord = json.loads(input())\n# Validate and print count",
+          "testCases": [
+            {
+              "stdin": "{\"count\": 3}\n",
+              "expectedStdout": "3"
+            },
+            {
+              "stdin": "{\"count\": 0}\n",
+              "expectedStdout": "0"
+            },
+            {
+              "stdin": "{\"count\": -2}\n",
+              "expectedStdout": "-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 27,
+      "title": "Regular Expressions and Text Validation",
+      "summary": "Use regular expressions for focused text matching and validate whole inputs deliberately.",
+      "objectives": [
+        "Recognize literals, character classes, and quantifiers.",
+        "Distinguish search from full-string validation.",
+        "Prefer simple parsing when a regular expression would be difficult to maintain."
+      ],
+      "theory": [
+        {
+          "title": "Match patterns, not vague text",
+          "body": "A regular expression describes a pattern in text. Character classes match a set of characters, and quantifiers control repetition. Use raw strings for patterns so backslashes are passed to the regex engine as intended.\n\nExample:\nimport re\ncode = re.compile(r\"[A-Z]{2}-\\d{3}\")\nprint(bool(code.fullmatch(\"AB-123\")))"
+        },
+        {
+          "title": "Choose the right matching operation",
+          "body": "search finds a match anywhere, match checks from the beginning, and fullmatch requires the entire string to fit. Validation often needs fullmatch so extra characters are not accidentally accepted. Keep patterns readable and test normal, boundary, and malformed strings.\n\nExample:\nimport re\npattern = re.compile(r\"\\d{4}\")\nprint(pattern.fullmatch(\"2048\") is not None)\nprint(pattern.fullmatch(\"x2048\") is not None)"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "A support tool might validate a ticket code or extract IDs from a log line. A regex is like a stencil: it checks a defined shape, but it does not prove that the matched value is meaningful in every business context.\n\nPractice questions:\n1. What does fullmatch require?\n2. Why use a raw string for many patterns?\n3. What does \\d match?\n4. Why test extra trailing characters?\n5. When might ordinary string methods be clearer than regex?"
+        }
+      ],
+      "quiz": [
+        [
+          "What does re.fullmatch require?",
+          [
+            "The whole string to match",
+            "A match at any position",
+            "A match only at the end",
+            "A compiled pattern"
+          ],
+          2,
+          "easy",
+          "fullmatch succeeds only when the entire string matches the pattern."
+        ],
+        [
+          "What does \\d match in a Python regex?",
+          [
+            "A digit",
+            "Any letter",
+            "A newline only",
+            "A comma"
+          ],
+          0,
+          "easy",
+          "\\d matches a decimal digit."
+        ],
+        [
+          "Why use a raw string for many regex patterns?",
+          [
+            "Backslashes reach the regex parser directly",
+            "It makes the pattern case-insensitive",
+            "It compiles the regex automatically",
+            "It prevents matching"
+          ],
+          1,
+          "medium",
+          "Raw strings avoid Python interpreting backslash escapes first."
+        ],
+        [
+          "What does re.search do?",
+          [
+            "Find a match anywhere in the string",
+            "Require the whole string to match",
+            "Match only the first character",
+            "Sort matches"
+          ],
+          1,
+          "medium",
+          "search scans the string for a matching location."
+        ],
+        [
+          "Which regex quantifier means exactly three repetitions?",
+          [
+            "{3}",
+            "*",
+            "+",
+            "?"
+          ],
+          3,
+          "easy",
+          "A numeric quantifier in braces specifies the repetition count."
+        ],
+        [
+          "Why test a valid pattern with extra trailing text?",
+          [
+            "To ensure validation rejects extra characters",
+            "To change the regex engine",
+            "To make it greedy",
+            "To install a package"
+          ],
+          2,
+          "medium",
+          "Full-string validation should reject unexpected suffixes."
+        ],
+        [
+          "What does re.compile provide?",
+          [
+            "A reusable compiled pattern object",
+            "A database",
+            "A Python package",
+            "A string replacement always"
+          ],
+          0,
+          "easy",
+          "compile creates a pattern object that can be reused."
+        ],
+        [
+          "What is a risk of an overly complex regex?",
+          [
+            "It becomes hard to review and maintain",
+            "It always runs in constant time",
+            "It validates business meaning",
+            "It changes input data"
+          ],
+          2,
+          "hard",
+          "Complex patterns can be difficult to understand and may behave unexpectedly."
+        ],
+        [
+          "Does a matching shape prove an identifier exists in a database?",
+          [
+            "No",
+            "Yes, always",
+            "Only with fullmatch",
+            "Only for digits"
+          ],
+          1,
+          "hard",
+          "Regex validates textual shape, not external existence or authorization."
+        ],
+        [
+          "When is a string method preferable?",
+          [
+            "For a simple fixed prefix or separator task",
+            "Never",
+            "Only after compilation",
+            "Only for numeric text"
+          ],
+          3,
+          "medium",
+          "Simple string operations are often clearer than a regular expression."
+        ]
+      ],
+      "dayTest": [
+        [
+          "Which operation checks the entire string?",
+          [
+            "fullmatch",
+            "search",
+            "find",
+            "split"
+          ],
+          2,
+          "easy",
+          "fullmatch requires the complete input to fit the pattern."
+        ],
+        [
+          "What does \\d match?",
+          [
+            "A digit",
+            "A word boundary",
+            "A space only",
+            "A quote"
+          ],
+          0,
+          "easy",
+          "\\d represents a digit."
+        ],
+        [
+          "What does re.search allow?",
+          [
+            "A match anywhere",
+            "Only the whole string",
+            "Only an empty string",
+            "Only uppercase letters"
+          ],
+          3,
+          "medium",
+          "search scans for a matching substring."
+        ],
+        [
+          "Why use fullmatch for validation?",
+          [
+            "It rejects unexpected prefixes and suffixes",
+            "It automatically validates business rules",
+            "It changes the encoding",
+            "It skips compilation"
+          ],
+          3,
+          "medium",
+          "Whole-input matching prevents accepting extra surrounding characters."
+        ],
+        [
+          "What does a regex validate?",
+          [
+            "Textual pattern shape",
+            "Database authorization",
+            "Whether a user exists",
+            "The truth of every business claim"
+          ],
+          1,
+          "hard",
+          "A pattern can validate form, not external facts or permissions."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Validate ticket code",
+          "prompt": "Read a line. Print valid only if it matches exactly two uppercase letters, a hyphen, and three digits; otherwise print invalid.",
+          "starterCode": "import re\nvalue = input()\n# Validate the complete string",
+          "testCases": [
+            {
+              "stdin": "AB-123\n",
+              "expectedStdout": "valid"
+            },
+            {
+              "stdin": "A-123\n",
+              "expectedStdout": "invalid"
+            },
+            {
+              "stdin": "AB-123x\n",
+              "expectedStdout": "invalid"
+            }
+          ]
+        },
+        {
+          "title": "Extract digits",
+          "prompt": "Read a line of text and print all decimal digit characters joined together.",
+          "starterCode": "import re\ntext = input()\n# Find and join digit characters",
+          "testCases": [
+            {
+              "stdin": "order 42 box 7\n",
+              "expectedStdout": "427"
+            },
+            {
+              "stdin": "no digits\n",
+              "expectedStdout": ""
+            },
+            {
+              "stdin": "id009\n",
+              "expectedStdout": "009"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 28,
+      "title": "Algorithm Design and Complexity",
+      "summary": "Select algorithms from their constraints and test behavior with duplicates and empty inputs.",
+      "objectives": [
+        "Compare linear and logarithmic search requirements.",
+        "Choose a sorting strategy and stable tie-breaker.",
+        "Use input size and edge cases to guide algorithm choices."
+      ],
+      "theory": [
+        {
+          "title": "Choose an algorithm from its contract",
+          "body": "Start with the exact input, output, and constraints before selecting an algorithm. Linear search handles unsorted data; binary search needs sorted data and careful boundaries. A two-pointer scan can solve some sorted-sequence problems in one pass.\n\nExample:\nvalues = [1, 3, 5, 8]\nleft, right = 0, len(values) - 1\nwhile left <= right:\n    middle = (left + right) // 2\n    if values[middle] == 5:\n        print(middle)\n        break\n    if values[middle] < 5:\n        left = middle + 1\n    else:\n        right = middle - 1"
+        },
+        {
+          "title": "Measure growth and tie-breakers",
+          "body": "Big-O describes how work grows as input size increases. O(n log n) generally scales better than O(n²) for large inputs, but actual constraints and implementation matter. A sorting key should encode a deterministic tie-breaker when equal primary values need a stable order.\n\nExample:\nplayers = [(\"Bo\", 8), (\"Ari\", 8), (\"Mina\", 10)]\nprint(sorted(players, key=lambda player: (-player[1], player[0])))"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "Ranking a large catalog or finding a target in a sorted index benefits from matching the algorithm to the data. Always test empty input, one value, duplicates, absent targets, and already sorted or reverse-sorted data.\n\nPractice questions:\n1. What prerequisite does binary search have?\n2. What is linear search's worst-case growth?\n3. When can two pointers help?\n4. Why add a tie-breaker to a sorting key?\n5. Name three edge cases for search."
+        }
+      ],
+      "quiz": [
+        [
+          "What prerequisite does binary search require?",
+          [
+            "Sorted data",
+            "Unique values",
+            "A dictionary",
+            "A generator"
+          ],
+          0,
+          "easy",
+          "Binary search needs sorted order to safely discard half the range."
+        ],
+        [
+          "What is the worst-case growth of linear search?",
+          [
+            "O(n)",
+            "O(log n)",
+            "O(1)",
+            "O(n²)"
+          ],
+          1,
+          "easy",
+          "Linear search may inspect every item."
+        ],
+        [
+          "What does O(n log n) describe?",
+          [
+            "A common efficient comparison-sort growth rate",
+            "Constant work",
+            "A regex",
+            "A Python exception"
+          ],
+          1,
+          "medium",
+          "Many efficient comparison sorts have n log n growth."
+        ],
+        [
+          "When can two pointers be useful?",
+          [
+            "Scanning an ordered sequence from both ends",
+            "Sorting a dictionary key",
+            "Opening a file",
+            "Catching exceptions"
+          ],
+          3,
+          "medium",
+          "Two pointers can reduce repeated scanning for suitable sequence problems."
+        ],
+        [
+          "Why define a tie-breaker in a sort key?",
+          [
+            "Make equal primary values order predictably",
+            "Make sorting random",
+            "Avoid comparisons entirely",
+            "Change list length"
+          ],
+          2,
+          "medium",
+          "A secondary key establishes a deterministic order among ties."
+        ],
+        [
+          "Which case should a search test?",
+          [
+            "An absent target",
+            "Only a target at index zero",
+            "Only a long name",
+            "A syntax error"
+          ],
+          0,
+          "easy",
+          "Absent values test termination and not-found behavior."
+        ],
+        [
+          "What is a common binary-search boundary bug?",
+          [
+            "Incorrectly updating left or right",
+            "Using a dictionary",
+            "Adding a type hint",
+            "Calling sorted"
+          ],
+          2,
+          "hard",
+          "Off-by-one updates can skip a candidate or prevent termination."
+        ],
+        [
+          "Why consider input constraints before optimizing?",
+          [
+            "They determine whether an approach is suitable",
+            "They change Python syntax",
+            "They are always irrelevant",
+            "They replace tests"
+          ],
+          1,
+          "medium",
+          "The size and shape of inputs affect algorithm choice."
+        ],
+        [
+          "What does Big-O describe?",
+          [
+            "Growth as input size increases",
+            "Exact runtime on every machine",
+            "The memory address",
+            "The number of Python files"
+          ],
+          3,
+          "easy",
+          "Big-O focuses on asymptotic growth, not an exact time."
+        ],
+        [
+          "Which test input reveals duplicate-handling behavior?",
+          [
+            "Repeated equal values",
+            "Only an empty code file",
+            "A different font",
+            "A missing package"
+          ],
+          2,
+          "hard",
+          "Duplicates can expose assumptions in search and sorting logic."
+        ]
+      ],
+      "dayTest": [
+        [
+          "What must be true for ordinary binary search?",
+          [
+            "The data is sorted",
+            "The data is unique",
+            "The list has even length",
+            "The values are strings"
+          ],
+          0,
+          "easy",
+          "Binary search relies on sorted data."
+        ],
+        [
+          "What does O(n) mean in a linear scan?",
+          [
+            "Work grows proportionally with input size",
+            "Work is constant",
+            "Work is quadratic",
+            "Work is zero"
+          ],
+          3,
+          "medium",
+          "A linear scan's work grows with the number of elements."
+        ],
+        [
+          "What is a sorting tie-breaker for?",
+          [
+            "Deterministic order when primary keys match",
+            "Making values unique",
+            "Reducing list length",
+            "Preventing comparisons"
+          ],
+          3,
+          "medium",
+          "Secondary keys settle the order among equal primary keys."
+        ],
+        [
+          "Which case checks not-found behavior?",
+          [
+            "Target absent from the data",
+            "Target only at the beginning",
+            "Sorted input only",
+            "One known result"
+          ],
+          1,
+          "easy",
+          "An absent target verifies the algorithm reports failure correctly."
+        ],
+        [
+          "Why inspect constraints before choosing an algorithm?",
+          [
+            "They determine the needed performance and behavior",
+            "They always require recursion",
+            "They remove edge cases",
+            "They are only documentation"
+          ],
+          2,
+          "hard",
+          "Constraints guide whether a method will be correct and efficient enough."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Binary search position",
+          "prompt": "Read sorted space-separated integers, then a target. Print its first zero-based position or -1. Use binary search.",
+          "starterCode": "values = list(map(int, input().split()))\ntarget = int(input())\n# Implement binary search and preserve the first matching index",
+          "testCases": [
+            {
+              "stdin": "1 3 5 7\n5\n",
+              "expectedStdout": "2"
+            },
+            {
+              "stdin": "2 4 6\n1\n",
+              "expectedStdout": "-1"
+            },
+            {
+              "stdin": "1 2 2 2 3\n2\n",
+              "expectedStdout": "1"
+            }
+          ]
+        },
+        {
+          "title": "Stable score ranking",
+          "prompt": "Read names and integer scores as alternating lines for two players. Print the higher score first; for equal scores, print names alphabetically.",
+          "starterCode": "first_name = input()\nfirst_score = int(input())\nsecond_name = input()\nsecond_score = int(input())\n# Apply score and name tie-breakers",
+          "testCases": [
+            {
+              "stdin": "Bo\n8\nAri\n8\n",
+              "expectedStdout": "Ari\nBo"
+            },
+            {
+              "stdin": "Mina\n10\nLee\n7\n",
+              "expectedStdout": "Mina\nLee"
+            },
+            {
+              "stdin": "Ari\n5\nBo\n9\n",
+              "expectedStdout": "Bo\nAri"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dayNumber": 29,
+      "title": "Application Capstone and Final Review",
+      "summary": "Plan and deliver a complete command-line program with clear contracts and tested edge cases.",
+      "objectives": [
+        "Break a project brief into data, behavior, and interface.",
+        "Build small functions with explicit responsibilities.",
+        "Test normal, boundary, and invalid cases before release."
+      ],
+      "theory": [
+        {
+          "title": "Plan the application",
+          "body": "Turn a brief into a list of inputs, outputs, rules, and failure cases. Choose a simple data model, then divide the work into parsing, domain logic, and presentation. A short plan prevents a single large function from becoming difficult to test.\n\nExample plan: read entries; validate each one; compute a summary; sort results; print a stable report."
+        },
+        {
+          "title": "Build and verify in small steps",
+          "body": "Implement one behavior at a time and write tests that describe the contract. Keep error handling explicit and avoid logging secrets. Before release, run tests from a clean environment and check that documentation and example output match the program.\n\nExample:\ndef summarize(values):\n    return {\"count\": len(values), \"total\": sum(values)}\n\nresult = summarize([3, 4])\nassert result == {\"count\": 2, \"total\": 7}"
+        },
+        {
+          "title": "Real-world use and practice",
+          "body": "A command-line expense tracker can combine parsing, validation, dictionaries, functions, file formats, tests, and clear output. The capstone is a rehearsal for the final exam: reason from requirements, then verify every important claim with evidence.\n\nPractice questions:\n1. What belongs in a project contract?\n2. Why separate parsing from domain logic?\n3. Which cases should a release test include?\n4. How can output be made deterministic?\n5. What evidence should you collect before calling a project complete?"
+        }
+      ],
+      "quiz": [
+        [
+          "What should a project brief clarify first?",
+          [
+            "Inputs, outputs, rules, and constraints",
+            "Only the file name",
+            "The editor theme",
+            "A random class hierarchy"
+          ],
+          1,
+          "easy",
+          "These requirements define the behavior to implement and verify."
+        ],
+        [
+          "Why separate parsing from domain logic?",
+          [
+            "Each responsibility can be tested independently",
+            "It prevents all errors",
+            "It removes input",
+            "It guarantees performance"
+          ],
+          1,
+          "medium",
+          "Separation keeps validation and core calculations easier to test."
+        ],
+        [
+          "Which cases should release tests include?",
+          [
+            "Normal, boundary, and invalid cases",
+            "Only one success case",
+            "No expected results",
+            "Only random data"
+          ],
+          3,
+          "easy",
+          "A robust set covers typical use and important edge behavior."
+        ],
+        [
+          "What makes output deterministic?",
+          [
+            "A defined ordering and formatting rule",
+            "Random iteration",
+            "Unsorted sets",
+            "Implicit defaults"
+          ],
+          2,
+          "medium",
+          "Stable ordering and formatting make results predictable and testable."
+        ],
+        [
+          "What should happen when input violates the contract?",
+          [
+            "A clear rejection or error",
+            "Silent success",
+            "Invented output",
+            "A secret printed to logs"
+          ],
+          0,
+          "medium",
+          "Explicit failure behavior protects downstream assumptions."
+        ],
+        [
+          "Why use small functions in a capstone?",
+          [
+            "They isolate responsibilities",
+            "They remove the need for tests",
+            "They make all values global",
+            "They guarantee no bugs"
+          ],
+          2,
+          "easy",
+          "Focused functions are easier to understand, reuse, and test."
+        ],
+        [
+          "What should a final verification include?",
+          [
+            "Relevant tests and example-output checks",
+            "Only a successful editor launch",
+            "A renamed folder",
+            "Deleting error cases"
+          ],
+          1,
+          "hard",
+          "Tests and examples provide evidence that behavior matches the contract."
+        ],
+        [
+          "What is a useful release practice?",
+          [
+            "Run tests from a clean environment",
+            "Assume local state is always present",
+            "Hide failures",
+            "Skip dependency setup"
+          ],
+          3,
+          "medium",
+          "A clean run reveals missing setup and undeclared dependencies."
+        ],
+        [
+          "How should a project handle secrets in logs?",
+          [
+            "Never include them",
+            "Print them on failure",
+            "Encode them in the report",
+            "Add them to test output"
+          ],
+          2,
+          "hard",
+          "Secrets should not be exposed in logs or outputs."
+        ],
+        [
+          "What is a capstone meant to demonstrate?",
+          [
+            "Integration of skills in a complete solution",
+            "One isolated syntax token",
+            "A new editor theme",
+            "The number of comments"
+          ],
+          0,
+          "easy",
+          "A capstone combines multiple concepts into a coherent application."
+        ]
+      ],
+      "dayTest": [
+        [
+          "What should a project contract describe?",
+          [
+            "Inputs, outputs, rules, and constraints",
+            "Only the program title",
+            "The author's keyboard",
+            "An unrelated database"
+          ],
+          3,
+          "easy",
+          "A contract defines expected behavior."
+        ],
+        [
+          "Why test boundary cases?",
+          [
+            "They reveal edge behavior and assumptions",
+            "They replace normal tests",
+            "They improve syntax highlighting",
+            "They make code shorter"
+          ],
+          3,
+          "medium",
+          "Boundary tests catch conditions that ordinary examples may miss."
+        ],
+        [
+          "How can a report be made deterministic?",
+          [
+            "Define stable ordering and formatting",
+            "Use random choices",
+            "Iterate over a set",
+            "Skip output rules"
+          ],
+          1,
+          "medium",
+          "Deterministic output is predictable and can be compared reliably."
+        ],
+        [
+          "What should follow a failing test?",
+          [
+            "Investigate and fix the behavior, then rerun tests",
+            "Delete the test immediately",
+            "Hide the exception",
+            "Change every expected value"
+          ],
+          2,
+          "hard",
+          "The failing expectation is evidence to analyze, not suppress."
+        ],
+        [
+          "What does a capstone assess?",
+          [
+            "Applying several skills to a complete task",
+            "Only memorizing keywords",
+            "A single print call",
+            "Network speed"
+          ],
+          0,
+          "easy",
+          "A capstone integrates concepts into a working solution."
+        ]
+      ],
+      "codingChallenges": [
+        {
+          "title": "Expense summary",
+          "prompt": "Read space-separated integer expenses. Print the number of expenses, their total, and the maximum, each on a separate line. For empty input, print 0 on all three lines.",
+          "starterCode": "line = input().strip()\nexpenses = [int(value) for value in line.split()] if line else []\n# Print count, total, and maximum with the empty case handled",
+          "testCases": [
+            {
+              "stdin": "5 2 8\n",
+              "expectedStdout": "3\n15\n8"
+            },
+            {
+              "stdin": "\n",
+              "expectedStdout": "0\n0\n0"
+            },
+            {
+              "stdin": "-3 -1\n",
+              "expectedStdout": "2\n-4\n-1"
+            }
+          ]
+        },
+        {
+          "title": "Validated report",
+          "prompt": "Read a line of space-separated integers and a threshold. Print the count of values at least the threshold, then their sum. Print 0 for the sum when none match.",
+          "starterCode": "values = list(map(int, input().split()))\nthreshold = int(input())\n# Filter and summarize",
+          "testCases": [
+            {
+              "stdin": "2 5 7 1\n5\n",
+              "expectedStdout": "2\n12"
+            },
+            {
+              "stdin": "1 2\n9\n",
+              "expectedStdout": "0\n0"
+            },
+            {
+              "stdin": "4 4 4\n4\n",
+              "expectedStdout": "3\n12"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

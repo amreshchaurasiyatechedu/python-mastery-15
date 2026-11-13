@@ -16,7 +16,7 @@ export const practiceSubmissionBody = z.object({
 export function summarizePracticeSubmission(
   results: z.infer<typeof practiceTestResultSchema>[],
 ) {
-  const normalize = (value: string) => value.replace(/\r\n/g, "\n").trimEnd();
+  const normalize = (value: string) => value.replace(/\r\n/g, "\n").replace(/\n+$/, "");
   const testResults = results.map((result) => ({
     ...result,
     passed: !result.error && normalize(result.actual) === normalize(result.expected),

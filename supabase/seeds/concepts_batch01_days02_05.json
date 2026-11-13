@@ -1,0 +1,576 @@
+{
+  "concepts": [
+    {
+      "slug": "logical-operators",
+      "dayNumber": 2,
+      "title": "Logical operators",
+      "difficulty": "Beginner",
+      "category": "Operators",
+      "explanation": "and is true when both conditions are true, or is true when at least one is true, and not reverses a Boolean value. Combine comparisons to express rules clearly.",
+      "realWorldAnalogy": "A door may require two keys (and), accept either of two badges (or), or reject a blocked account (not).",
+      "syntax": "if age >= 18 and has_ticket:\n    print(\"enter\")\nif is_member or has_invite:\n    print(\"welcome\")",
+      "syntaxNotes": [
+        { "part": "and", "explanation": "Requires both Boolean expressions to be true." },
+        { "part": "or", "explanation": "Requires at least one Boolean expression to be true." },
+        { "part": "not", "explanation": "Reverses a Boolean value." }
+      ],
+      "exampleCode": "age = int(input())\nhas_ticket = input() == \"yes\"\nprint(age >= 18 and has_ticket)",
+      "exampleStdin": "20\nyes",
+      "expectedOutput": "True",
+      "mistakes": [
+        { "wrong": "age >= 18 and has_ticket = True", "correct": "age >= 18 and has_ticket", "explanation": "Compare values in a condition; do not assign there." },
+        { "wrong": "Using or when both conditions are required.", "correct": "Use and when every requirement must be true.", "explanation": "or accepts either true condition." }
+      ],
+      "practiceSlugs": ["d2-logical-ticket", "d2-logical-scholarship", "d2-logical-alarm"],
+      "mcqs": [
+        { "prompt": "When is A and B true?", "options": ["Both A and B are true", "Only A is true", "Either may be false", "Both are false"], "correctIndex": 0, "explanation": "and requires both operands to be true." },
+        { "prompt": "When is A or B true?", "options": ["At least one is true", "Both must be false", "Only both true", "Never"], "correctIndex": 0, "explanation": "or is true if either operand is true." },
+        { "prompt": "What does not do?", "options": ["Reverses a Boolean", "Adds two numbers", "Checks identity", "Assigns a value"], "correctIndex": 0, "explanation": "not True is False and not False is True." },
+        { "prompt": "Which checks that x is between 1 and 9 inclusive?", "options": ["x >= 1 and x <= 9", "x >= 1 or x <= 9", "x = 1 and 9", "not x"], "correctIndex": 0, "explanation": "Both bounds must hold, so use and." }
+      ]
+    },
+    {
+      "slug": "assignment-operators",
+      "dayNumber": 2,
+      "title": "Assignment and augmented assignment",
+      "difficulty": "Beginner",
+      "category": "Operators",
+      "explanation": "Assignment stores a value in a name. Augmented assignment updates an existing value, such as total += amount, which is shorthand for total = total + amount.",
+      "realWorldAnalogy": "A running account balance is updated by applying each deposit or charge to the current amount.",
+      "syntax": "score = 0\nscore += 5\nscore *= 2\nprint(score)",
+      "syntaxNotes": [
+        { "part": "=", "explanation": "Assigns a value to a name." },
+        { "part": "+=", "explanation": "Adds to the current value and stores the result." },
+        { "part": "*=", "explanation": "Multiplies the current value and stores the result." }
+      ],
+      "exampleCode": "balance = int(input())\nbalance += 25\nbalance -= 5\nprint(balance)",
+      "exampleStdin": "100",
+      "expectedOutput": "120",
+      "mistakes": [
+        { "wrong": "count + 1", "correct": "count += 1", "explanation": "The first expression does not save the changed value." },
+        { "wrong": "x =+ 3", "correct": "x += 3", "explanation": "The augmented operator is written as +=." }
+      ],
+      "practiceSlugs": ["d2-assign-points", "d2-assign-total", "d2-assign-ledger"],
+      "mcqs": [
+        { "prompt": "What does x += 4 do?", "options": ["Adds 4 to x and stores it", "Compares x with 4", "Creates a new list", "Subtracts 4"], "correctIndex": 0, "explanation": "It is equivalent to x = x + 4." },
+        { "prompt": "Which operator multiplies and assigns?", "options": ["*=", "==", "=*", "**"], "correctIndex": 0, "explanation": "*= multiplies the current value and assigns the result." },
+        { "prompt": "What does x = 7 mean?", "options": ["Store 7 in x", "Check if x equals 7", "Add 7 to x", "Print x"], "correctIndex": 0, "explanation": "A single equals sign performs assignment." },
+        { "prompt": "Which updates a running total by amount?", "options": ["total += amount", "total == amount", "total and amount", "total in amount"], "correctIndex": 0, "explanation": "+= adds the amount to the existing total." }
+      ]
+    },
+    {
+      "slug": "membership-identity-operators",
+      "dayNumber": 2,
+      "title": "Membership and identity operators",
+      "difficulty": "Intermediate",
+      "category": "Operators",
+      "explanation": "in checks whether a value occurs in a sequence. is checks whether two names refer to the very same object; use == to compare ordinary values.",
+      "realWorldAnalogy": "Membership asks whether a name is on a guest list; identity asks whether two labels point to the same physical ticket.",
+      "syntax": "if \"py\" in word:\n    print(\"found\")\nif first is second:\n    print(\"same object\")",
+      "syntaxNotes": [
+        { "part": "value in sequence", "explanation": "Tests membership and returns a Boolean." },
+        { "part": "first is second", "explanation": "Tests whether both names refer to one object." },
+        { "part": "==", "explanation": "Compares values for equality." }
+      ],
+      "exampleCode": "word = input()\nletter = input()\nprint(letter in word)",
+      "exampleStdin": "python\ny",
+      "expectedOutput": "True",
+      "mistakes": [
+        { "wrong": "a is b to compare two strings' contents", "correct": "a == b", "explanation": "is checks object identity, not value equality." },
+        { "wrong": "word contains letter", "correct": "letter in word", "explanation": "in is Python's membership operator." }
+      ],
+      "practiceSlugs": ["d2-member-letter", "d2-member-word", "d2-identity-alias"],
+      "mcqs": [
+        { "prompt": "What does \"a\" in \"cat\" test?", "options": ["Whether a occurs in cat", "Whether both objects are identical", "Whether a equals cat", "Whether cat is a keyword"], "correctIndex": 0, "explanation": "in performs a membership test." },
+        { "prompt": "What does is test?", "options": ["Object identity", "Substring membership", "Numeric order", "Assignment"], "correctIndex": 0, "explanation": "is checks whether references point to the same object." },
+        { "prompt": "Which operator should usually compare values?", "options": ["==", "is", "in", "not"], "correctIndex": 0, "explanation": "== tests value equality." },
+        { "prompt": "Which expression checks that x is not in items?", "options": ["x not in items", "x is items", "x != items", "not x items"], "correctIndex": 0, "explanation": "not in negates a membership test." }
+      ]
+    },
+    {
+      "slug": "nested-conditionals",
+      "dayNumber": 3,
+      "title": "Nested conditions",
+      "difficulty": "Intermediate",
+      "category": "Control flow",
+      "explanation": "A conditional can appear inside another conditional when a second decision matters only after the first one succeeds. Indentation makes the decision structure visible.",
+      "realWorldAnalogy": "At a venue, staff first check that it is open, then check a ticket only for visitors who arrive while it is open.",
+      "syntax": "if is_open:\n    if has_ticket:\n        print(\"enter\")\n    else:\n        print(\"ticket needed\")\nelse:\n    print(\"closed\")",
+      "syntaxNotes": [
+        { "part": "outer if", "explanation": "Checks the first condition." },
+        { "part": "indented inner if", "explanation": "Makes a second decision only inside the outer branch." },
+        { "part": "else", "explanation": "Handles the corresponding unmatched case." }
+      ],
+      "exampleCode": "is_open = input() == \"yes\"\nhas_ticket = input() == \"yes\"\nif is_open:\n    if has_ticket:\n        print(\"enter\")\n    else:\n        print(\"ticket needed\")\nelse:\n    print(\"closed\")",
+      "exampleStdin": "yes\nyes",
+      "expectedOutput": "enter",
+      "mistakes": [
+        { "wrong": "Indenting the inner if at the outer level.", "correct": "Indent the inner decision inside its parent branch.", "explanation": "Indentation defines which branch contains a statement." },
+        { "wrong": "Using an else with the wrong indentation.", "correct": "Align else with the if it belongs to.", "explanation": "Python pairs branches by indentation." }
+      ],
+      "practiceSlugs": ["d3-nested-entry", "d3-nested-shipping", "d3-nested-discount"],
+      "mcqs": [
+        { "prompt": "What makes a conditional nested?", "options": ["An if inside another if branch", "An if after a comment", "Two variables", "An if without a condition"], "correctIndex": 0, "explanation": "The inner if is contained in an outer branch." },
+        { "prompt": "What defines a Python block?", "options": ["Indentation", "Parentheses only", "Semicolons", "Quotation marks"], "correctIndex": 0, "explanation": "Indentation groups statements into blocks." },
+        { "prompt": "Which statement should align with its matching if?", "options": ["else", "print inside the branch", "A comment anywhere", "input"], "correctIndex": 0, "explanation": "else aligns with the if whose alternate case it handles." },
+        { "prompt": "When is an inner decision evaluated?", "options": ["When execution reaches its containing branch", "Before the outer if", "Always after the program", "Only in a loop"], "correctIndex": 0, "explanation": "The inner statement runs only if its containing branch is entered." }
+      ]
+    },
+    {
+      "slug": "conditional-expressions",
+      "dayNumber": 3,
+      "title": "Conditional expressions",
+      "difficulty": "Intermediate",
+      "category": "Control flow",
+      "explanation": "A conditional expression chooses one of two values inside a larger expression. It is useful for short choices; use a regular if/else when the branches need several statements.",
+      "realWorldAnalogy": "It is a compact signpost that picks one label based on a condition.",
+      "syntax": "label = \"adult\" if age >= 18 else \"minor\"\nprint(label)",
+      "syntaxNotes": [
+        { "part": "value_if_true", "explanation": "Value selected when the condition is true." },
+        { "part": "if condition", "explanation": "Condition that chooses the result." },
+        { "part": "else value_if_false", "explanation": "Required alternative value." }
+      ],
+      "exampleCode": "number = int(input())\nlabel = \"even\" if number % 2 == 0 else \"odd\"\nprint(label)",
+      "exampleStdin": "8",
+      "expectedOutput": "even",
+      "mistakes": [
+        { "wrong": "result = a if condition", "correct": "result = a if condition else b", "explanation": "A conditional expression needs both alternatives." },
+        { "wrong": "Using a long nested ternary for many branches.", "correct": "Use if/elif/else for multiple cases.", "explanation": "Multi-branch logic is clearer as a statement." }
+      ],
+      "practiceSlugs": ["d3-ternary-maximum", "d3-ternary-sign", "d3-ternary-fee"],
+      "mcqs": [
+        { "prompt": "Which is the correct order?", "options": ["value if condition else other", "if condition value else other", "value else other if condition", "condition ? value"], "correctIndex": 0, "explanation": "Python's conditional expression places if and else between the two values." },
+        { "prompt": "What must a conditional expression include?", "options": ["An else alternative", "A for loop", "A colon", "A function"], "correctIndex": 0, "explanation": "Both true and false result values are required." },
+        { "prompt": "When is a conditional expression most readable?", "options": ["For a short value choice", "For ten nested branches", "For defining a class", "For reading a file"], "correctIndex": 0, "explanation": "It is intended for concise, simple choices." },
+        { "prompt": "What does \"adult\" if age >= 18 else \"minor\" produce for age 20?", "options": ["adult", "minor", "True", "20"], "correctIndex": 0, "explanation": "The condition is true, so the first value is chosen." }
+      ]
+    },
+    {
+      "slug": "match-case",
+      "dayNumber": 5,
+      "title": "Match-case selection",
+      "difficulty": "Intermediate",
+      "category": "Control flow",
+      "explanation": "match compares a value with case patterns and runs the first matching block. Use case _ as a fallback. It is useful for a fixed set of choices and is available in Python 3.10 and later.",
+      "realWorldAnalogy": "A dispatcher routes each request to the handler assigned to its label.",
+      "syntax": "match command:\n    case \"start\":\n        print(\"running\")\n    case _:\n        print(\"unknown\")",
+      "syntaxNotes": [
+        { "part": "match value:", "explanation": "Begins selection using the value." },
+        { "part": "case pattern:", "explanation": "Introduces a matching branch." },
+        { "part": "case _:", "explanation": "Matches any value not handled earlier." }
+      ],
+      "exampleCode": "command = input()\nmatch command:\n    case \"start\":\n        print(\"running\")\n    case \"stop\":\n        print(\"stopped\")\n    case _:\n        print(\"unknown\")",
+      "exampleStdin": "start",
+      "expectedOutput": "running",
+      "mistakes": [
+        { "wrong": "Writing case without an enclosing match.", "correct": "Place each case inside match value:.", "explanation": "case branches belong to a match statement." },
+        { "wrong": "Omitting the fallback and assuming unmatched input is handled.", "correct": "Add case _: when a default is needed.", "explanation": "The wildcard case handles unmatched values." }
+      ],
+      "practiceSlugs": ["d3-match-command", "d3-match-calculator", "d3-match-weekday"],
+      "mcqs": [
+        { "prompt": "What does match select on?", "options": ["A value matched against cases", "A loop count only", "A function name", "A comment"], "correctIndex": 0, "explanation": "Each case is checked against the matched value." },
+        { "prompt": "What does case _ mean?", "options": ["Any unmatched value", "Only the underscore string", "No value", "Repeat the prior case"], "correctIndex": 0, "explanation": "_ is the wildcard fallback pattern." },
+        { "prompt": "Which Python versions support match-case?", "options": ["Python 3.10 and later", "All Python 2 versions", "Only Python 3.0", "Only Python 3.5"], "correctIndex": 0, "explanation": "Structural pattern matching was introduced in Python 3.10." },
+        { "prompt": "What begins each branch?", "options": ["case", "elif", "loop", "catch"], "correctIndex": 0, "explanation": "match statements contain one or more case clauses." }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "slug": "d2-logical-ticket",
+      "conceptSlug": "logical-operators",
+      "dayNumber": 2,
+      "title": "Check ticket access",
+      "statement": "Read an age and a ticket status. Print enter only when the person is at least 18 and has a ticket; otherwise print deny.",
+      "inputFormat": "Line 1: integer age. Line 2: yes or no.",
+      "outputFormat": "enter or deny.",
+      "constraints": "0 <= age <= 120.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Convert the age to int.", "Bigger hint: Both age and ticket checks must be true.", "Near-solution: Test age >= 18 and ticket == \"yes\"."],
+      "referenceSolution": "age = int(input())\nticket = input()\nprint(\"enter\" if age >= 18 and ticket == \"yes\" else \"deny\")",
+      "testCases": [
+        { "stdin": "18\nyes", "expectedOutput": "enter", "visible": true },
+        { "stdin": "17\nyes", "expectedOutput": "deny", "visible": true },
+        { "stdin": "30\nno", "expectedOutput": "deny", "visible": true },
+        { "stdin": "120\nyes", "expectedOutput": "enter", "visible": false },
+        { "stdin": "0\nyes", "expectedOutput": "deny", "visible": false },
+        { "stdin": "40\nno", "expectedOutput": "deny", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-logical-scholarship",
+      "conceptSlug": "logical-operators",
+      "dayNumber": 2,
+      "title": "Check scholarship qualification",
+      "statement": "Read a score and annual income. Print qualifies only when score is at least 80 and income is at most 50000.",
+      "inputFormat": "Two integer lines: score and income.",
+      "outputFormat": "qualifies or does not qualify.",
+      "constraints": "0 <= score <= 100; 0 <= income <= 1000000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Convert both lines to integers.", "Bigger hint: Combine the lower score bound and upper income bound with and.", "Near-solution: Use score >= 80 and income <= 50000."],
+      "referenceSolution": "score = int(input())\nincome = int(input())\nif score >= 80 and income <= 50000:\n    print(\"qualifies\")\nelse:\n    print(\"does not qualify\")",
+      "testCases": [
+        { "stdin": "80\n50000", "expectedOutput": "qualifies", "visible": true },
+        { "stdin": "79\n10000", "expectedOutput": "does not qualify", "visible": true },
+        { "stdin": "90\n50001", "expectedOutput": "does not qualify", "visible": true },
+        { "stdin": "100\n0", "expectedOutput": "qualifies", "visible": false },
+        { "stdin": "80\n0", "expectedOutput": "qualifies", "visible": false },
+        { "stdin": "0\n1000000", "expectedOutput": "does not qualify", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-logical-alarm",
+      "conceptSlug": "logical-operators",
+      "dayNumber": 2,
+      "title": "Decide whether an alarm is active",
+      "statement": "Read sensor, armed, emergency, and maintenance statuses. The alarm is active when the sensor is on, armed or emergency is on, and maintenance is off.",
+      "inputFormat": "Four lines, each yes or no, in the order sensor, armed, emergency, maintenance.",
+      "outputFormat": "active or inactive.",
+      "constraints": "Each status is lowercase yes or no.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Convert each status to a Boolean comparison with yes.", "Bigger hint: Combine sensor AND (armed OR emergency) AND NOT maintenance.", "Near-solution: Check sensor and (armed or emergency) and not maintenance."],
+      "referenceSolution": "sensor = input() == \"yes\"\narmed = input() == \"yes\"\nemergency = input() == \"yes\"\nmaintenance = input() == \"yes\"\nprint(\"active\" if sensor and (armed or emergency) and not maintenance else \"inactive\")",
+      "testCases": [
+        { "stdin": "yes\nyes\nno\nno", "expectedOutput": "active", "visible": true },
+        { "stdin": "yes\nno\nyes\nno", "expectedOutput": "active", "visible": true },
+        { "stdin": "yes\nyes\nno\nyes", "expectedOutput": "inactive", "visible": true },
+        { "stdin": "no\nyes\nyes\nno", "expectedOutput": "inactive", "visible": false },
+        { "stdin": "yes\nno\nno\nno", "expectedOutput": "inactive", "visible": false },
+        { "stdin": "yes\nyes\nyes\nno", "expectedOutput": "active", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-assign-points",
+      "conceptSlug": "assignment-operators",
+      "dayNumber": 2,
+      "title": "Update a points total",
+      "statement": "Read the current points and points earned. Add the earned points to the total using augmented assignment and print the result.",
+      "inputFormat": "Two integer lines.",
+      "outputFormat": "One integer updated total.",
+      "constraints": "Both values are between 0 and 1000000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Store the first number as the current total.", "Bigger hint: Add the second number into that variable.", "Near-solution: Use total += earned, then print(total)."],
+      "referenceSolution": "total = int(input())\nearned = int(input())\ntotal += earned\nprint(total)",
+      "testCases": [
+        { "stdin": "10\n5", "expectedOutput": "15", "visible": true },
+        { "stdin": "0\n7", "expectedOutput": "7", "visible": true },
+        { "stdin": "100\n0", "expectedOutput": "100", "visible": true },
+        { "stdin": "999\n1", "expectedOutput": "1000", "visible": false },
+        { "stdin": "25\n25", "expectedOutput": "50", "visible": false },
+        { "stdin": "1234\n321", "expectedOutput": "1555", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-assign-total",
+      "conceptSlug": "assignment-operators",
+      "dayNumber": 2,
+      "title": "Accumulate a series of values",
+      "statement": "Read a count followed by that many integers. Add each value to a running total using += and print the total.",
+      "inputFormat": "First line: count n. Next n lines: integers.",
+      "outputFormat": "One integer sum.",
+      "constraints": "0 <= n <= 10000; each value is between -100000 and 100000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Initialize total once before the loop.", "Bigger hint: Read each value inside range(n), then update total.", "Near-solution: Use total += int(input()) for every item."],
+      "referenceSolution": "count = int(input())\ntotal = 0\nfor _ in range(count):\n    total += int(input())\nprint(total)",
+      "testCases": [
+        { "stdin": "3\n1\n2\n3", "expectedOutput": "6", "visible": true },
+        { "stdin": "2\n-5\n8", "expectedOutput": "3", "visible": true },
+        { "stdin": "0", "expectedOutput": "0", "visible": true },
+        { "stdin": "1\n100", "expectedOutput": "100", "visible": false },
+        { "stdin": "4\n5\n5\n5\n5", "expectedOutput": "20", "visible": false },
+        { "stdin": "3\n-1\n-2\n-3", "expectedOutput": "-6", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-assign-ledger",
+      "conceptSlug": "assignment-operators",
+      "dayNumber": 2,
+      "title": "Apply ledger operations",
+      "statement": "Read a starting balance and a count of operations. Each operation is add, subtract, or multiply followed by an integer amount. Apply it using augmented assignment and print the final balance.",
+      "inputFormat": "Line 1: starting integer balance. Line 2: operation count. Then one operation and integer amount per line.",
+      "outputFormat": "One integer final balance.",
+      "constraints": "0 <= count <= 100; operation is add, subtract, or multiply; intermediate values stay within 10^12.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Split each operation line into a command and amount.", "Bigger hint: Use +=, -=, or *= in the matching branch.", "Near-solution: Loop over the operations, update balance by command, and print it once at the end."],
+      "referenceSolution": "balance = int(input())\ncount = int(input())\nfor _ in range(count):\n    command, raw_amount = input().split()\n    amount = int(raw_amount)\n    if command == \"add\":\n        balance += amount\n    elif command == \"subtract\":\n        balance -= amount\n    else:\n        balance *= amount\nprint(balance)",
+      "testCases": [
+        { "stdin": "10\n2\nadd 5\nsubtract 3", "expectedOutput": "12", "visible": true },
+        { "stdin": "4\n2\nmultiply 3\nadd 2", "expectedOutput": "14", "visible": true },
+        { "stdin": "8\n1\nsubtract 10", "expectedOutput": "-2", "visible": true },
+        { "stdin": "2\n3\nadd 4\nmultiply 2\nsubtract 1", "expectedOutput": "11", "visible": false },
+        { "stdin": "5\n1\nmultiply 0", "expectedOutput": "0", "visible": false },
+        { "stdin": "0\n0", "expectedOutput": "0", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-member-letter",
+      "conceptSlug": "membership-identity-operators",
+      "dayNumber": 2,
+      "title": "Check for a letter",
+      "statement": "Read a word and a single character. Print present if the character occurs in the word; otherwise print absent.",
+      "inputFormat": "Line 1: word. Line 2: one character.",
+      "outputFormat": "present or absent.",
+      "constraints": "The word contains 1 to 100 letters; comparison is case-sensitive.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Read both lines as strings.", "Bigger hint: Use the in operator.", "Near-solution: Print present if letter in word, else absent."],
+      "referenceSolution": "word = input()\nletter = input()\nprint(\"present\" if letter in word else \"absent\")",
+      "testCases": [
+        { "stdin": "python\ny", "expectedOutput": "present", "visible": true },
+        { "stdin": "banana\nb", "expectedOutput": "present", "visible": true },
+        { "stdin": "hello\nz", "expectedOutput": "absent", "visible": true },
+        { "stdin": "Asha\na", "expectedOutput": "present", "visible": false },
+        { "stdin": "cat\nC", "expectedOutput": "absent", "visible": false },
+        { "stdin": "loop\no", "expectedOutput": "present", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-member-word",
+      "conceptSlug": "membership-identity-operators",
+      "dayNumber": 2,
+      "title": "Find a phrase in a sentence",
+      "statement": "Read a sentence and a search phrase. Print found if the phrase is a substring of the sentence; otherwise print not found.",
+      "inputFormat": "Two lines: sentence, then phrase.",
+      "outputFormat": "found or not found.",
+      "constraints": "The sentence contains 1 to 200 characters. The phrase may be empty; search is case-sensitive.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Strings support membership tests.", "Bigger hint: Test whether the phrase is in the sentence.", "Near-solution: Print found if phrase in sentence, otherwise not found."],
+      "referenceSolution": "sentence = input()\nphrase = input()\nprint(\"found\" if phrase in sentence else \"not found\")",
+      "testCases": [
+        { "stdin": "learn python today\npython", "expectedOutput": "found", "visible": true },
+        { "stdin": "hello world\nworld", "expectedOutput": "found", "visible": true },
+        { "stdin": "Python basics\npython", "expectedOutput": "not found", "visible": true },
+        { "stdin": "abc\nab", "expectedOutput": "found", "visible": false },
+        { "stdin": "membership operator\noperator", "expectedOutput": "found", "visible": false },
+        { "stdin": "short\nlonger", "expectedOutput": "not found", "visible": false }
+      ]
+    },
+    {
+      "slug": "d2-identity-alias",
+      "conceptSlug": "membership-identity-operators",
+      "dayNumber": 2,
+      "title": "Check whether two names share a list",
+      "statement": "Read a number and a mode. Create a list containing the number. In alias mode, assign the second name to the same list; in copy mode, create a separate list with the same value. Use is to report object identity.",
+      "inputFormat": "Line 1: integer value. Line 2: alias or copy.",
+      "outputFormat": "same object in alias mode; different objects in copy mode.",
+      "constraints": "The value is an integer; mode is alias or copy.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Equality and identity are different checks.", "Bigger hint: In alias mode set second = first; in copy mode use a new list.", "Near-solution: Compare first is second and print the matching message."],
+      "referenceSolution": "value = int(input())\nmode = input()\nfirst = [value]\nsecond = first if mode == \"alias\" else [value]\nprint(\"same object\" if first is second else \"different objects\")",
+      "testCases": [
+        { "stdin": "3\nalias", "expectedOutput": "same object", "visible": true },
+        { "stdin": "3\ncopy", "expectedOutput": "different objects", "visible": true },
+        { "stdin": "0\nalias", "expectedOutput": "same object", "visible": true },
+        { "stdin": "-1\ncopy", "expectedOutput": "different objects", "visible": false },
+        { "stdin": "99\nalias", "expectedOutput": "same object", "visible": false },
+        { "stdin": "42\ncopy", "expectedOutput": "different objects", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-nested-entry",
+      "conceptSlug": "nested-conditionals",
+      "dayNumber": 3,
+      "title": "Decide whether to enter",
+      "statement": "Read whether a venue is open and whether the visitor has a ticket. If closed, print closed. If open, print enter with a ticket or ticket needed without one.",
+      "inputFormat": "Two lines: open status, then ticket status; each yes or no.",
+      "outputFormat": "closed, enter, or ticket needed.",
+      "constraints": "Both values are lowercase yes or no.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Check open status first.", "Bigger hint: Put the ticket check inside the open branch.", "Near-solution: Nest an if ticket inside if open."],
+      "referenceSolution": "is_open = input() == \"yes\"\nhas_ticket = input() == \"yes\"\nif is_open:\n    if has_ticket:\n        print(\"enter\")\n    else:\n        print(\"ticket needed\")\nelse:\n    print(\"closed\")",
+      "testCases": [
+        { "stdin": "yes\nyes", "expectedOutput": "enter", "visible": true },
+        { "stdin": "yes\nno", "expectedOutput": "ticket needed", "visible": true },
+        { "stdin": "no\nyes", "expectedOutput": "closed", "visible": true },
+        { "stdin": "no\nno", "expectedOutput": "closed", "visible": false },
+        { "stdin": "yes\nyes", "expectedOutput": "enter", "visible": false },
+        { "stdin": "yes\nno", "expectedOutput": "ticket needed", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-nested-shipping",
+      "conceptSlug": "nested-conditionals",
+      "dayNumber": 3,
+      "title": "Calculate shipping by region",
+      "statement": "Read a region code and order total in cents. Domestic shipping costs 500 cents below 5000 and is free at or above 5000. International shipping costs 1500 cents below 10000 and 1000 cents otherwise. Print the shipping cost.",
+      "inputFormat": "Line 1: domestic or international. Line 2: non-negative integer total in cents.",
+      "outputFormat": "One integer shipping cost in cents.",
+      "constraints": "Total is between 0 and 1000000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Use the region as the outer choice.", "Bigger hint: Inside each region, compare the total with its threshold.", "Near-solution: Nest an if total >= threshold in each region branch."],
+      "referenceSolution": "region = input()\ntotal = int(input())\nif region == \"domestic\":\n    if total >= 5000:\n        print(0)\n    else:\n        print(500)\nelse:\n    if total >= 10000:\n        print(1000)\n    else:\n        print(1500)",
+      "testCases": [
+        { "stdin": "domestic\n4999", "expectedOutput": "500", "visible": true },
+        { "stdin": "domestic\n5000", "expectedOutput": "0", "visible": true },
+        { "stdin": "international\n9999", "expectedOutput": "1500", "visible": true },
+        { "stdin": "international\n10000", "expectedOutput": "1000", "visible": false },
+        { "stdin": "domestic\n0", "expectedOutput": "500", "visible": false },
+        { "stdin": "international\n50000", "expectedOutput": "1000", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-nested-discount",
+      "conceptSlug": "nested-conditionals",
+      "dayNumber": 3,
+      "title": "Choose a discount",
+      "statement": "Read purchase total in cents and membership status. For totals of at least 10000, members get 20 percent off and others 10 percent. For smaller totals, members get 5 percent off and others no discount. Print the final total in cents.",
+      "inputFormat": "Line 1: integer total in cents. Line 2: yes or no for membership.",
+      "outputFormat": "One integer final total after discount.",
+      "constraints": "0 <= total <= 1000000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Pick the discount rate with nested conditions.", "Bigger hint: Use four rates: 20, 10, 5, and 0.", "Near-solution: Set rate using the total branch and membership branch, then print total * (100 - rate) // 100."],
+      "referenceSolution": "total = int(input())\nmember = input() == \"yes\"\nif total >= 10000:\n    if member:\n        rate = 20\n    else:\n        rate = 10\nelse:\n    if member:\n        rate = 5\n    else:\n        rate = 0\nprint(total * (100 - rate) // 100)",
+      "testCases": [
+        { "stdin": "10000\nyes", "expectedOutput": "8000", "visible": true },
+        { "stdin": "10000\nno", "expectedOutput": "9000", "visible": true },
+        { "stdin": "9999\nyes", "expectedOutput": "9499", "visible": true },
+        { "stdin": "9999\nno", "expectedOutput": "9999", "visible": false },
+        { "stdin": "0\nyes", "expectedOutput": "0", "visible": false },
+        { "stdin": "20000\nyes", "expectedOutput": "16000", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-ternary-maximum",
+      "conceptSlug": "conditional-expressions",
+      "dayNumber": 3,
+      "title": "Choose the larger value",
+      "statement": "Read two integers and print the larger one using a conditional expression. If they are equal, print either value.",
+      "inputFormat": "Two integer lines.",
+      "outputFormat": "One integer: the maximum.",
+      "constraints": "Each integer is between -1000000 and 1000000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Compare the two values.", "Bigger hint: Choose first when first >= second.", "Near-solution: Set result = first if first >= second else second."],
+      "referenceSolution": "first = int(input())\nsecond = int(input())\nresult = first if first >= second else second\nprint(result)",
+      "testCases": [
+        { "stdin": "3\n8", "expectedOutput": "8", "visible": true },
+        { "stdin": "-4\n-9", "expectedOutput": "-4", "visible": true },
+        { "stdin": "5\n5", "expectedOutput": "5", "visible": true },
+        { "stdin": "100\n-100", "expectedOutput": "100", "visible": false },
+        { "stdin": "0\n1", "expectedOutput": "1", "visible": false },
+        { "stdin": "-1\n-1", "expectedOutput": "-1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-ternary-sign",
+      "conceptSlug": "conditional-expressions",
+      "dayNumber": 3,
+      "title": "Label a number's sign",
+      "statement": "Read an integer and print positive, negative, or zero using conditional expressions.",
+      "inputFormat": "One integer line.",
+      "outputFormat": "positive, negative, or zero.",
+      "constraints": "The integer is between -1000000 and 1000000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: First decide whether the value is positive.", "Bigger hint: Use one conditional expression as the false branch of another.", "Near-solution: Choose positive if value > 0 else negative if value < 0 else zero."],
+      "referenceSolution": "value = int(input())\nlabel = \"positive\" if value > 0 else \"negative\" if value < 0 else \"zero\"\nprint(label)",
+      "testCases": [
+        { "stdin": "8", "expectedOutput": "positive", "visible": true },
+        { "stdin": "-3", "expectedOutput": "negative", "visible": true },
+        { "stdin": "0", "expectedOutput": "zero", "visible": true },
+        { "stdin": "1000000", "expectedOutput": "positive", "visible": false },
+        { "stdin": "-1000000", "expectedOutput": "negative", "visible": false },
+        { "stdin": "1", "expectedOutput": "positive", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-ternary-fee",
+      "conceptSlug": "conditional-expressions",
+      "dayNumber": 3,
+      "title": "Choose a delivery fee",
+      "statement": "Read an order total in cents. Delivery is free for totals of at least 10000 cents and costs 499 cents otherwise. Use a conditional expression and print the fee.",
+      "inputFormat": "One non-negative integer total in cents.",
+      "outputFormat": "One integer delivery fee in cents.",
+      "constraints": "0 <= total <= 1000000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: There are only two possible fees.", "Bigger hint: The threshold is 10000 cents.", "Near-solution: Set fee = 0 if total >= 10000 else 499."],
+      "referenceSolution": "total = int(input())\nfee = 0 if total >= 10000 else 499\nprint(fee)",
+      "testCases": [
+        { "stdin": "9999", "expectedOutput": "499", "visible": true },
+        { "stdin": "10000", "expectedOutput": "0", "visible": true },
+        { "stdin": "0", "expectedOutput": "499", "visible": true },
+        { "stdin": "10001", "expectedOutput": "0", "visible": false },
+        { "stdin": "5000", "expectedOutput": "499", "visible": false },
+        { "stdin": "1000000", "expectedOutput": "0", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-match-command",
+      "conceptSlug": "match-case",
+      "dayNumber": 5,
+      "title": "Route a command",
+      "statement": "Read a command and print running for start, stopped for stop, paused for pause, or unknown for any other command.",
+      "inputFormat": "One command word.",
+      "outputFormat": "One status word.",
+      "constraints": "Command is lowercase text up to 20 characters.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Read the command as a string.", "Bigger hint: Add one case for each recognized command.", "Near-solution: Use case _ as the default output."],
+      "referenceSolution": "command = input()\nmatch command:\n    case \"start\":\n        print(\"running\")\n    case \"stop\":\n        print(\"stopped\")\n    case \"pause\":\n        print(\"paused\")\n    case _:\n        print(\"unknown\")",
+      "testCases": [
+        { "stdin": "start", "expectedOutput": "running", "visible": true },
+        { "stdin": "stop", "expectedOutput": "stopped", "visible": true },
+        { "stdin": "pause", "expectedOutput": "paused", "visible": true },
+        { "stdin": "resume", "expectedOutput": "unknown", "visible": false },
+        { "stdin": "START", "expectedOutput": "unknown", "visible": false },
+        { "stdin": "reset", "expectedOutput": "unknown", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-match-calculator",
+      "conceptSlug": "match-case",
+      "dayNumber": 5,
+      "title": "Build a small calculator",
+      "statement": "Read an operator and two integers. Use match-case to calculate +, -, or *. For any other operator print invalid.",
+      "inputFormat": "Line 1: operator. Lines 2 and 3: integers.",
+      "outputFormat": "The arithmetic result, or invalid.",
+      "constraints": "Operands are between -1000000 and 1000000; operator is +, -, or *.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Read the operator and convert both operands.", "Bigger hint: Make one case per supported operator.", "Near-solution: Put the calculation in the matching case and invalid in case _."],
+      "referenceSolution": "operator = input()\na = int(input())\nb = int(input())\nmatch operator:\n    case \"+\":\n        print(a + b)\n    case \"-\":\n        print(a - b)\n    case \"*\":\n        print(a * b)\n    case _:\n        print(\"invalid\")",
+      "testCases": [
+        { "stdin": "+\n3\n4", "expectedOutput": "7", "visible": true },
+        { "stdin": "-\n9\n2", "expectedOutput": "7", "visible": true },
+        { "stdin": "*\n-3\n5", "expectedOutput": "-15", "visible": true },
+        { "stdin": "/\n8\n2", "expectedOutput": "invalid", "visible": false },
+        { "stdin": "+\n0\n0", "expectedOutput": "0", "visible": false },
+        { "stdin": "*\n100\n100", "expectedOutput": "10000", "visible": false }
+      ]
+    },
+    {
+      "slug": "d3-match-weekday",
+      "conceptSlug": "match-case",
+      "dayNumber": 5,
+      "title": "Name a weekday",
+      "statement": "Read a number from 1 to 7 and use match-case to print the corresponding weekday, where 1 is Monday. Print invalid for any other number.",
+      "inputFormat": "One integer line.",
+      "outputFormat": "Weekday name or invalid.",
+      "constraints": "The input may be any integer.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Convert input to int before matching.", "Bigger hint: Add cases for 1 through 7.", "Near-solution: Use case 1 for Monday through case 7 for Sunday, then case _."],
+      "referenceSolution": "day = int(input())\nmatch day:\n    case 1:\n        print(\"Monday\")\n    case 2:\n        print(\"Tuesday\")\n    case 3:\n        print(\"Wednesday\")\n    case 4:\n        print(\"Thursday\")\n    case 5:\n        print(\"Friday\")\n    case 6:\n        print(\"Saturday\")\n    case 7:\n        print(\"Sunday\")\n    case _:\n        print(\"invalid\")",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "Monday", "visible": true },
+        { "stdin": "5", "expectedOutput": "Friday", "visible": true },
+        { "stdin": "7", "expectedOutput": "Sunday", "visible": true },
+        { "stdin": "0", "expectedOutput": "invalid", "visible": false },
+        { "stdin": "2", "expectedOutput": "Tuesday", "visible": false },
+        { "stdin": "8", "expectedOutput": "invalid", "visible": false }
+      ]
+    }
+  ]
+}

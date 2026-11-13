@@ -1,0 +1,979 @@
+{
+  "concepts": [
+    {
+      "slug": "errors-and-exceptions",
+      "dayNumber": 13,
+      "title": "Errors, exceptions, and custom exception classes",
+      "difficulty": "Intermediate",
+      "category": "Errors and files",
+      "explanation": "Syntax errors prevent a program from parsing; runtime exceptions happen during execution. try/except handles expected failures, else runs after success, finally always runs, and raise signals an invalid condition. Define a custom exception by subclassing Exception or a more specific built-in exception.",
+      "realWorldAnalogy": "Exception handling is a safety plan: try the task, handle known problems, run success-only steps, and always perform cleanup.",
+      "syntax": "class InvalidScoreError(ValueError):\n    pass\n\ntry:\n    value = int(raw)\n    if value < 0:\n        raise InvalidScoreError(\"score cannot be negative\")\nexcept (ValueError, InvalidScoreError):\n    print(\"invalid\")\nelse:\n    print(value)\nfinally:\n    print(\"done\")",
+      "syntaxNotes": [
+        { "part": "try", "explanation": "Contains code that may raise an exception." },
+        { "part": "except", "explanation": "Handles a matching exception type." },
+        { "part": "else", "explanation": "Runs only if the try block succeeds." },
+        { "part": "finally", "explanation": "Runs whether an exception occurred or not." },
+        { "part": "class InvalidScoreError(ValueError)", "explanation": "Defines a domain-specific exception that can be caught as ValueError." },
+        { "part": "raise InvalidScoreError(...)", "explanation": "Raises the custom exception when the program's rule is violated." }
+      ],
+      "exampleCode": "raw = input()\ntry:\n    value = int(raw)\nexcept ValueError:\n    print(\"invalid\")\nelse:\n    print(value * 2)\nfinally:\n    print(\"done\")",
+      "exampleStdin": "7",
+      "expectedOutput": "14\ndone",
+      "mistakes": [
+        { "wrong": "except: pass for every error", "correct": "Catch the expected exception type and handle it.", "explanation": "Broad silent handling hides programming errors." },
+        { "wrong": "Putting success-only code in finally.", "correct": "Use else for code that should run only after success.", "explanation": "finally runs even when the try block fails." }
+      ],
+      "practiceSlugs": ["d13-exception-convert", "d13-exception-divide", "d13-exception-raise"],
+      "mcqs": [
+        { "prompt": "How do you define a custom exception?", "options": ["Subclass Exception or a suitable built-in exception", "Call print() with an error message", "Add an except block without a class", "Use a list comprehension"], "correctIndex": 0, "explanation": "Custom exception types are classes derived from Exception or a suitable subclass." },
+        { "prompt": "Which block runs only when try succeeds?", "options": ["else", "finally", "except", "raise"], "correctIndex": 0, "explanation": "else is for the no-exception path." },
+        { "prompt": "Which block always runs?", "options": ["finally", "else", "except", "case"], "correctIndex": 0, "explanation": "finally executes on both success and failure." },
+        { "prompt": "What does raise do?", "options": ["Signals an exception", "Silently returns", "Creates a loop", "Imports a module"], "correctIndex": 0, "explanation": "raise deliberately reports an exceptional condition." }
+      ]
+    },
+    {
+      "slug": "text-file-handling",
+      "dayNumber": 13,
+      "title": "Reading and writing files",
+      "difficulty": "Intermediate",
+      "category": "Errors and files",
+      "explanation": "open() returns a file object. Use modes r, w, and a to read, overwrite, or append, and use with so the file closes reliably. This example needs a local filesystem and is not run in the browser.",
+      "realWorldAnalogy": "A file handle is like borrowing a book: open it, read or write, then return it even if something goes wrong.",
+      "syntax": "with open(\"notes.txt\", \"a\", encoding=\"utf-8\") as file:\n    file.write(\"new note\\n\")\nwith open(\"notes.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read())",
+      "syntaxNotes": [
+        { "part": "open(path, mode)", "explanation": "Opens a file for a chosen operation." },
+        { "part": "with ... as file", "explanation": "Closes the file automatically when the block ends." },
+        { "part": "read/write", "explanation": "Reads text or writes text to the open file." }
+      ],
+      "exampleCode": "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Python notes\\n\")\nwith open(\"notes.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read(), end=\"\")",
+      "expectedOutput": "Python notes",
+      "runnable": false,
+      "runLocalNote": "Run locally: save this example as file_demo.py in a writable folder, then run `python file_demo.py` in PowerShell. It creates notes.txt beside the script. The browser runner is disabled because Pyodide examples should not write to the learner's filesystem.",
+      "mistakes": [
+        { "wrong": "Opening a file and never closing it.", "correct": "Use with open(...) as file.", "explanation": "The context manager closes the file on every exit path." },
+        { "wrong": "Using w when old contents must be preserved.", "correct": "Use a to append or r+ for deliberate read/write work.", "explanation": "w truncates an existing file." }
+      ],
+      "practiceSlugs": ["d13-file-lines", "d13-file-append-model", "d13-file-word-report"],
+      "mcqs": [
+        { "prompt": "What does mode w do to an existing file?", "options": ["Truncates it before writing", "Only reads it", "Appends without changing old text", "Deletes the folder"], "correctIndex": 0, "explanation": "w opens a file for writing and replaces previous contents." },
+        { "prompt": "What does mode a do?", "options": ["Appends", "Reads only", "Creates a tuple", "Runs Python"], "correctIndex": 0, "explanation": "a writes at the end of the file." },
+        { "prompt": "Why use with open(...) as file?", "options": ["It closes the file automatically", "It encrypts the file", "It parses JSON", "It sorts lines"], "correctIndex": 0, "explanation": "The context manager handles file cleanup." },
+        { "prompt": "Which mode is for reading text?", "options": ["r", "w", "a", "x"], "correctIndex": 0, "explanation": "r opens a file for reading." }
+      ]
+    },
+    {
+      "slug": "csv-and-json",
+      "dayNumber": 13,
+      "title": "Working with CSV and JSON",
+      "difficulty": "Intermediate",
+      "category": "Errors and files",
+      "explanation": "CSV stores tabular rows; the csv module handles separators and quoting. JSON represents structured values; json.loads and json.dumps convert between JSON text and Python values.",
+      "realWorldAnalogy": "CSV is a spreadsheet exported as rows, while JSON is a labeled package that can contain nested data.",
+      "syntax": "import json\nrecord = json.loads('{\"score\": 8}')\nprint(record[\"score\"])\nprint(json.dumps(record, sort_keys=True))",
+      "syntaxNotes": [
+        { "part": "json.loads(text)", "explanation": "Parses JSON text into Python values." },
+        { "part": "json.dumps(value)", "explanation": "Serializes Python values as JSON text." },
+        { "part": "csv.DictReader(file)", "explanation": "Reads CSV rows as dictionaries keyed by column names." }
+      ],
+      "exampleCode": "import csv\nimport io\nimport json\nrows = list(csv.DictReader(io.StringIO(\"name,score\\nAsha,8\\nRavi,9\\n\")))\ndata = {\"names\": [row[\"name\"] for row in rows], \"total\": sum(int(row[\"score\"]) for row in rows)}\nprint(json.dumps(data, sort_keys=True))",
+      "expectedOutput": "{\"names\": [\"Asha\", \"Ravi\"], \"total\": 17}",
+      "mistakes": [
+        { "wrong": "Using json.load(text)", "correct": "Use json.loads(text) for text and json.load(file) for a file object.", "explanation": "The s suffix means the input is a string." },
+        { "wrong": "Assuming CSV values are already numbers.", "correct": "Convert numeric fields with int() or float().", "explanation": "CSV fields are read as text." }
+      ],
+      "practiceSlugs": ["d13-json-name", "d13-csv-total", "d13-csv-json-report"],
+      "mcqs": [
+        { "prompt": "What does json.loads parse?", "options": ["JSON text", "A Python file", "A CSV row only", "A class"], "correctIndex": 0, "explanation": "loads converts a JSON string to Python data." },
+        { "prompt": "What does json.dumps produce?", "options": ["JSON text", "A file handle", "A generator", "A CSV reader"], "correctIndex": 0, "explanation": "dumps serializes Python values into a JSON string." },
+        { "prompt": "What type does csv.DictReader yield for each row?", "options": ["A dictionary", "An integer", "A set", "A class"], "correctIndex": 0, "explanation": "Each row maps column names to field strings." },
+        { "prompt": "What type is a numeric CSV field before conversion?", "options": ["str", "int", "float", "bool"], "correctIndex": 0, "explanation": "CSV fields are text and should be converted when needed." }
+      ]
+    },
+    {
+      "slug": "standard-library-toolkit",
+      "dayNumber": 14,
+      "title": "Useful standard-library modules, os, and sys",
+      "difficulty": "Intermediate",
+      "category": "Modules",
+      "explanation": "Modules group reusable tools. math handles numeric functions, random generates pseudo-random values, datetime represents dates, collections offers specialized containers, itertools provides iterator building blocks, os provides operating-system interfaces, and sys exposes interpreter information and process settings.",
+      "realWorldAnalogy": "The standard library is a toolbox: choose a specialized tool instead of rebuilding it for every project.",
+      "syntax": "import math\nimport os\nimport sys\nfrom collections import Counter\nfrom itertools import islice, count\nprint(math.gcd(18, 12))\nprint(os.path.basename(\"notes.txt\"))\nprint(sys.version_info.major)\nprint(Counter(\"aba\")[\"a\"])\nprint(list(islice(count(1), 3)))",
+      "syntaxNotes": [
+        { "part": "import module", "explanation": "Makes a module available by its name." },
+        { "part": "from module import name", "explanation": "Imports a selected name directly." },
+        { "part": "Counter", "explanation": "Counts hashable values." },
+        { "part": "itertools", "explanation": "Provides efficient iterator tools." },
+        { "part": "os", "explanation": "Provides portable operating-system interfaces such as path helpers." },
+        { "part": "sys", "explanation": "Provides access to interpreter and runtime information." }
+      ],
+      "exampleCode": "import math\nimport os\nimport sys\nfrom collections import Counter\nfrom itertools import islice, count\nfrom datetime import date\nprint(math.gcd(18, 12))\nprint(os.path.basename(\"notes.txt\"))\nprint(sys.version_info.major)\nprint(Counter(\"aba\")[\"a\"])\nprint(list(islice(count(1), 3)))\nprint(date(2024, 1, 1).weekday())",
+      "expectedOutput": "6\nnotes.txt\n3\n2\n[1, 2, 3]\n0",
+      "mistakes": [
+        { "wrong": "Assuming random output is repeatable without a seed.", "correct": "Call random.seed(value) for reproducible exercises.", "explanation": "Pseudo-random sequences depend on their seed." },
+        { "wrong": "Importing a module and using a name without its module prefix.", "correct": "Use math.sqrt(...) or import sqrt explicitly.", "explanation": "The import form determines how a name is accessed." }
+      ],
+      "practiceSlugs": ["d14-module-gcd", "d14-module-counter", "d14-module-date"],
+      "mcqs": [
+        { "prompt": "Which module contains gcd?", "options": ["math", "random", "csv", "sys"], "correctIndex": 0, "explanation": "math provides numeric functions including gcd." },
+        { "prompt": "Which collection counts repeated items?", "options": ["collections.Counter", "datetime.date", "itertools.count", "random.seed"], "correctIndex": 0, "explanation": "Counter builds a frequency mapping." },
+        { "prompt": "What does datetime.date represent?", "options": ["A calendar date", "A random number", "A file mode", "A regex"], "correctIndex": 0, "explanation": "date stores year, month, and day." },
+        { "prompt": "Which module offers path helpers and interpreter metadata?", "options": ["os and sys", "csv and json", "math and random", "typing and re"], "correctIndex": 0, "explanation": "os provides operating-system helpers; sys exposes interpreter and runtime information." }
+      ]
+    },
+    {
+      "slug": "classes-objects-encapsulation",
+      "dayNumber": 14,
+      "title": "Classes, objects, and encapsulation",
+      "difficulty": "Intermediate",
+      "category": "Object-oriented programming",
+      "explanation": "A class defines a kind of object. __init__ initializes each instance, self refers to that instance, and methods operate on its attributes. Properties and methods help control access to state.",
+      "realWorldAnalogy": "A class is a blueprint; each object is a built device with its own settings and controls.",
+      "syntax": "class Counter:\n    def __init__(self, value=0):\n        self._value = value\n    @classmethod\n    def from_value(cls, value):\n        return cls(value)\n    @staticmethod\n    def is_valid(value):\n        return value >= 0\n    @property\n    def value(self):\n        return self._value",
+      "syntaxNotes": [
+        { "part": "class Name:", "explanation": "Defines a reusable object blueprint." },
+        { "part": "__init__(self, ...)", "explanation": "Initializes a newly created instance." },
+        { "part": "self", "explanation": "Refers to the current object." },
+        { "part": "@property", "explanation": "Exposes a method using attribute access." },
+        { "part": "@classmethod", "explanation": "Receives the class as cls and can construct or otherwise operate on the class." },
+        { "part": "@staticmethod", "explanation": "Groups a function with a class without receiving self or cls automatically." }
+      ],
+      "exampleCode": "class Counter:\n    def __init__(self, value=0):\n        self._value = value\n    @classmethod\n    def from_value(cls, value):\n        return cls(value)\n    @staticmethod\n    def is_valid(value):\n        return value >= 0\n    @property\n    def value(self):\n        return self._value\ncounter = Counter.from_value(5)\nprint(counter.value)\nprint(Counter.is_valid(counter.value))",
+      "expectedOutput": "5\nTrue",
+      "mistakes": [
+        { "wrong": "Defining an instance method without self.", "correct": "Include self as the first parameter.", "explanation": "Python passes the instance to an instance method." },
+        { "wrong": "Using a class attribute for data unique to each object.", "correct": "Initialize per-object state on self.", "explanation": "Class attributes are shared by instances unless shadowed." }
+      ],
+      "practiceSlugs": ["d14-class-greeting", "d14-class-circle", "d14-class-wallet"],
+      "mcqs": [
+        { "prompt": "What is self?", "options": ["The current instance", "The class name", "A global variable", "A constructor keyword"], "correctIndex": 0, "explanation": "self refers to the instance receiving the method call." },
+        { "prompt": "What does __init__ do?", "options": ["Initializes an instance", "Deletes the class", "Imports a module", "Sorts attributes"], "correctIndex": 0, "explanation": "__init__ sets initial object state." },
+        { "prompt": "What does @property allow?", "options": ["Method access with attribute syntax", "Multiple inheritance", "A static import", "A loop"], "correctIndex": 0, "explanation": "A property presents a method as an attribute." },
+        { "prompt": "Which statement correctly compares class and static methods?", "options": ["A class method receives cls; a static method receives no automatic instance or class argument", "Both always receive self", "A static method must return a class", "A class method cannot construct objects"], "correctIndex": 0, "explanation": "classmethod binds the class as its first argument; staticmethod is a namespaced function." }
+      ]
+    },
+    {
+      "slug": "inheritance-and-polymorphism",
+      "dayNumber": 14,
+      "title": "Inheritance and polymorphism",
+      "difficulty": "Advanced",
+      "category": "Object-oriented programming",
+      "explanation": "Inheritance lets a subclass reuse and specialize a base class. Polymorphism lets different objects respond to the same method call in their own way. Dunder methods such as __str__ define built-in behavior.",
+      "realWorldAnalogy": "Different payment methods share a pay() interface but each processes a payment differently.",
+      "syntax": "class Animal:\n    def speak(self):\n        return \"sound\"\nclass Dog(Animal):\n    def speak(self):\n        return \"woof\"",
+      "syntaxNotes": [
+        { "part": "class Child(Parent)", "explanation": "Declares inheritance from a parent class." },
+        { "part": "override", "explanation": "A subclass supplies its own method implementation." },
+        { "part": "__str__", "explanation": "Controls the readable string representation of an object." }
+      ],
+      "exampleCode": "class Animal:\n    def speak(self):\n        return \"sound\"\nclass Dog(Animal):\n    def speak(self):\n        return \"woof\"\nanimals = [Animal(), Dog()]\nprint(\" \".join(animal.speak() for animal in animals))",
+      "expectedOutput": "sound woof",
+      "mistakes": [
+        { "wrong": "Copying a parent method when a subclass needs different behavior.", "correct": "Override the method in the subclass.", "explanation": "Method overriding specializes inherited behavior." },
+        { "wrong": "Checking every object's class before calling the shared method.", "correct": "Call the common method and let polymorphism dispatch it.", "explanation": "Polymorphism reduces type-specific branching." }
+      ],
+      "practiceSlugs": ["d14-inherit-speak", "d14-poly-shapes", "d14-dunder-string"],
+      "mcqs": [
+        { "prompt": "What does a subclass inherit?", "options": ["Accessible behavior and attributes from its parent", "Only local variables", "Only comments", "A database"], "correctIndex": 0, "explanation": "Inheritance reuses and extends a base class." },
+        { "prompt": "What is method overriding?", "options": ["A subclass defines a method with the same name", "A function returns twice", "A variable is renamed", "A class is deleted"], "correctIndex": 0, "explanation": "The subclass implementation replaces the inherited method for its instances." },
+        { "prompt": "What does polymorphism allow?", "options": ["Different types to respond to the same operation", "Only one object per class", "Methods without parameters", "Only numeric values"], "correctIndex": 0, "explanation": "A common interface can have type-specific behavior." },
+        { "prompt": "What does __str__ customize?", "options": ["Human-readable string conversion", "Object construction only", "Inheritance order", "A list index"], "correctIndex": 0, "explanation": "__str__ provides the string representation used by str()." }
+      ]
+    },
+    {
+      "slug": "iterators-and-generators",
+      "track": "beyond",
+      "dayNumber": null,
+      "title": "Iterators and generators",
+      "difficulty": "Advanced",
+      "category": "Beyond 15 Days",
+      "explanation": "An iterator supplies values one at a time through __iter__ and __next__. A generator function uses yield to produce values lazily, which can save memory for large sequences.",
+      "realWorldAnalogy": "An iterator is a ticket dispenser that hands out the next ticket only when asked.",
+      "syntax": "def squares(limit):\n    for number in range(limit):\n        yield number * number\nfor value in squares(3):\n    print(value)",
+      "syntaxNotes": [
+        { "part": "__iter__", "explanation": "Returns an iterator." },
+        { "part": "__next__", "explanation": "Returns the next item or raises StopIteration." },
+        { "part": "yield", "explanation": "Produces a value and suspends the generator." }
+      ],
+      "exampleCode": "def squares(limit):\n    for number in range(limit):\n        yield number * number\nprint(list(squares(4)))",
+      "expectedOutput": "[0, 1, 4, 9]",
+      "mistakes": [
+        { "wrong": "Using return for every item in a generator.", "correct": "Use yield to produce successive values.", "explanation": "return ends the function; yield pauses it." },
+        { "wrong": "Calling next forever without handling exhaustion.", "correct": "Iterate with for or handle StopIteration.", "explanation": "An exhausted iterator has no next value." }
+      ],
+      "practiceSlugs": ["beyond-iter-even", "beyond-iter-running", "beyond-iter-chunks"],
+      "mcqs": [
+        { "prompt": "What does yield do?", "options": ["Produces a value and pauses", "Ends the program", "Imports a module", "Sorts a list"], "correctIndex": 0, "explanation": "A generator resumes after each yielded value." },
+        { "prompt": "What signals an exhausted iterator?", "options": ["StopIteration", "ValueError always", "IndexError only", "NoneType"], "correctIndex": 0, "explanation": "next raises StopIteration when no values remain." },
+        { "prompt": "Why use a generator for a large sequence?", "options": ["It can produce values lazily", "It always sorts values", "It stores every result twice", "It avoids functions"], "correctIndex": 0, "explanation": "Lazy production can reduce memory use." },
+        { "prompt": "What does iter(obj) request?", "options": ["An iterator", "A sorted copy", "A string", "A class method"], "correctIndex": 0, "explanation": "iter obtains an iterator from an iterable." }
+      ]
+    },
+    {
+      "slug": "decorators-and-context-managers",
+      "track": "beyond",
+      "dayNumber": null,
+      "title": "Decorators and context managers",
+      "difficulty": "Advanced",
+      "category": "Beyond 15 Days",
+      "explanation": "A decorator wraps a function to add behavior. A context manager brackets work with setup and cleanup; with statements use __enter__/__exit__ or a contextmanager generator.",
+      "realWorldAnalogy": "A decorator is a reusable wrapper around a task; a context manager prepares a workspace and tidies it afterward.",
+      "syntax": "from contextlib import contextmanager\n\ndef twice(function):\n    return lambda: function() * 2\n\n@contextmanager\ndef work():\n    print(\"start\")\n    yield\n    print(\"finish\")",
+      "syntaxNotes": [
+        { "part": "@decorator", "explanation": "Rebinds a function through a wrapper." },
+        { "part": "yield in contextmanager", "explanation": "Separates setup from the managed block and cleanup." },
+        { "part": "with manager:", "explanation": "Ensures managed cleanup when the block exits." }
+      ],
+      "exampleCode": "from contextlib import contextmanager\n\ndef twice(function):\n    return lambda: function() * 2\n\n@contextmanager\ndef work():\n    print(\"start\")\n    yield\n    print(\"finish\")\n\ndef word():\n    return \"go\"\nword = twice(word)\nwith work():\n    print(word())",
+      "expectedOutput": "start\ngogo\nfinish",
+      "mistakes": [
+        { "wrong": "Calling the decorated function while defining the decorator.", "correct": "Return a wrapper that calls it later.", "explanation": "The decorator should replace the function with callable behavior." },
+        { "wrong": "Skipping cleanup after yield.", "correct": "Put cleanup after yield or in finally.", "explanation": "The context manager must release resources when the block exits." }
+      ],
+      "practiceSlugs": ["beyond-decor-prefix", "beyond-decor-count", "beyond-context-bracket"],
+      "mcqs": [
+        { "prompt": "What does a decorator receive?", "options": ["A function or callable to wrap", "Only a string", "A database row", "A loop index"], "correctIndex": 0, "explanation": "Decorators transform or wrap callables." },
+        { "prompt": "What does a context manager provide?", "options": ["Setup and cleanup around a block", "Only sorting", "A global variable", "A parser"], "correctIndex": 0, "explanation": "It manages entry and exit behavior." },
+        { "prompt": "Which statement uses a context manager?", "options": ["with resource:", "match resource:", "yield resource:", "assert resource:"], "correctIndex": 0, "explanation": "with invokes the context manager protocol." },
+        { "prompt": "What is a decorator commonly written with?", "options": ["@name", "#name", "$name", "&name"], "correctIndex": 0, "explanation": "The @ syntax applies a decorator to the following definition." }
+      ]
+    },
+    {
+      "slug": "regex-type-hints-testing",
+      "track": "beyond",
+      "dayNumber": null,
+      "title": "Regular expressions, type hints, and testing",
+      "difficulty": "Advanced",
+      "category": "Beyond 15 Days",
+      "explanation": "Regular expressions describe text patterns. Type hints document expected types for readers and tools. unittest and pytest organize repeatable checks. The small assert-based example runs in Pyodide; use unittest or pytest locally to run a full suite.",
+      "realWorldAnalogy": "A regex is a text stencil, type hints are labels on function inputs, and tests are a checklist that catches regressions.",
+      "syntax": "import re\nimport unittest\n\ndef is_code(value: str) -> bool:\n    return re.fullmatch(r\"[A-Z]{2}\\d{3}\", value) is not None\n\nclass CodeTests(unittest.TestCase):\n    def test_valid_code(self):\n        self.assertTrue(is_code(\"AB123\"))\n\n# With pytest, test functions named test_... are discovered automatically.\ndef test_is_code():\n    assert is_code(\"AB123\")",
+      "syntaxNotes": [
+        { "part": "re.fullmatch(pattern, text)", "explanation": "Requires the whole string to match." },
+        { "part": "value: str", "explanation": "Documents a parameter's intended type." },
+        { "part": "assert condition", "explanation": "Fails a test when the condition is false." },
+        { "part": "unittest.TestCase", "explanation": "Groups tests in methods whose names begin with test_." },
+        { "part": "pytest test_... functions", "explanation": "pytest discovers test functions and files by their test naming conventions." }
+      ],
+      "exampleCode": "import re\n\ndef is_code(value: str) -> bool:\n    return re.fullmatch(r\"[A-Z]{2}\\d{3}\", value) is not None\n\ndef test_is_code():\n    assert is_code(\"AB123\")\n    assert not is_code(\"A123\")\n\nif __name__ == \"__main__\":\n    test_is_code()\n    print(\"tests passed\")",
+      "expectedOutput": "tests passed",
+      "mistakes": [
+        { "wrong": "Using re.search when the entire string must match.", "correct": "Use re.fullmatch for a whole-string check.", "explanation": "search accepts a match anywhere inside the text." },
+        { "wrong": "Treating a type hint as runtime validation.", "correct": "Validate untrusted input explicitly.", "explanation": "Type hints primarily support documentation and static analysis." }
+      ],
+      "runnable": true,
+      "practiceSlugs": ["beyond-regex-code", "beyond-regex-email-shape", "beyond-type-check"],
+      "mcqs": [
+        { "prompt": "What does re.fullmatch require?", "options": ["The entire string matches", "A match anywhere", "Only a prefix matches", "No characters match"], "correctIndex": 0, "explanation": "fullmatch succeeds only when the whole string fits the pattern." },
+        { "prompt": "Do type hints automatically validate input at runtime?", "options": ["No", "Yes, always", "Only for strings", "Only in pytest"], "correctIndex": 0, "explanation": "Type hints do not enforce runtime checks by themselves." },
+        { "prompt": "What does assert do in a test?", "options": ["Raises an assertion failure if false", "Converts a type", "Installs pytest", "Creates a regex"], "correctIndex": 0, "explanation": "A failed assertion signals that an expected condition was not met." },
+        { "prompt": "Which tool commonly runs pytest tests?", "options": ["python -m pytest", "python -m json", "python -m csv", "python -m random"], "correctIndex": 0, "explanation": "The pytest module is commonly invoked through Python's -m option." }
+      ]
+    },
+    {
+      "slug": "numpy-pandas-intro",
+      "track": "beyond",
+      "dayNumber": null,
+      "title": "Introduction to NumPy and pandas",
+      "difficulty": "Beginner",
+      "category": "Beyond 15 Days",
+      "explanation": "NumPy provides efficient multidimensional arrays and vectorized numeric operations. pandas provides labeled Series and DataFrames for tabular data. These packages require a local scientific Python environment and are not run in this browser playground.",
+      "realWorldAnalogy": "NumPy is a fast numerical grid; pandas is a spreadsheet-like table with labeled rows and columns.",
+      "syntax": "import numpy as np\nimport pandas as pd\nvalues = np.array([1, 2, 3])\ntable = pd.DataFrame({\"score\": values})\nprint(table[\"score\"].sum())",
+      "syntaxNotes": [
+        { "part": "np.array(values)", "explanation": "Creates a NumPy array." },
+        { "part": "pd.DataFrame(data)", "explanation": "Creates a labeled two-dimensional table." },
+        { "part": "table[column].sum()", "explanation": "Selects a column and aggregates it." }
+      ],
+      "exampleCode": "import numpy as np\nimport pandas as pd\nvalues = np.array([2, 3, 5])\ntable = pd.DataFrame({\"score\": values})\nprint(table[\"score\"].sum())",
+      "expectedOutput": "10",
+      "mistakes": [
+        { "wrong": "Assuming NumPy arrays behave exactly like nested lists.", "correct": "Check array shape and dtype when using NumPy.", "explanation": "NumPy arrays have uniform dtypes and vectorized operations." },
+        { "wrong": "Treating a DataFrame column label as a row number.", "correct": "Select columns by label and rows with the appropriate indexer.", "explanation": "pandas separates labels from positional indexing." }
+      ],
+      "runnable": false,
+      "runLocalNote": "Run locally: create a virtual environment, install with `python -m pip install numpy pandas`, save the example as data_intro.py, then run `python data_intro.py`. These libraries are intentionally not loaded in Pyodide.",
+      "practiceSlugs": ["beyond-data-array-sum", "beyond-data-column-total", "beyond-data-mean"],
+      "mcqs": [
+        { "prompt": "What is a NumPy ndarray?", "options": ["A multidimensional array", "A CSV file", "A Python exception", "A test runner"], "correctIndex": 0, "explanation": "NumPy arrays store homogeneous multidimensional data." },
+        { "prompt": "What does a pandas DataFrame represent?", "options": ["A labeled two-dimensional table", "A decorator", "A generator", "A regular expression"], "correctIndex": 0, "explanation": "A DataFrame organizes labeled columns and rows." },
+        { "prompt": "What is vectorization?", "options": ["Applying operations to arrays without writing an explicit Python loop", "Sorting a list of strings", "Creating a class", "Opening a file"], "correctIndex": 0, "explanation": "Vectorized operations work across array values efficiently." },
+        { "prompt": "Why is this example marked Run locally?", "options": ["NumPy and pandas are not loaded in the browser runtime", "Python has no arrays", "DataFrames require a password", "The code contains input()"], "correctIndex": 0, "explanation": "The browser playground does not bundle these external packages." }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "slug": "d13-exception-convert",
+      "conceptSlug": "errors-and-exceptions",
+      "dayNumber": 13,
+      "title": "Handle invalid integer input",
+      "statement": "Read one line. Print doubled integer input, or invalid when it cannot be converted to an integer.",
+      "inputFormat": "One line of text.",
+      "outputFormat": "Doubled integer or invalid.",
+      "constraints": "Input length is at most 50.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Convert inside a try block.", "Bigger hint: Catch ValueError.", "Near-solution: Print value * 2 in else and invalid in except."],
+      "referenceSolution": "raw = input()\ntry:\n    value = int(raw)\nexcept ValueError:\n    print(\"invalid\")\nelse:\n    print(value * 2)",
+      "testCases": [
+        { "stdin": "4", "expectedOutput": "8", "visible": true },
+        { "stdin": "-3", "expectedOutput": "-6", "visible": true },
+        { "stdin": "x", "expectedOutput": "invalid", "visible": true },
+        { "stdin": "0", "expectedOutput": "0", "visible": false },
+        { "stdin": "12", "expectedOutput": "24", "visible": false },
+        { "stdin": "4.5", "expectedOutput": "invalid", "visible": false }
+      ]
+    },
+    {
+      "slug": "d13-exception-divide",
+      "conceptSlug": "errors-and-exceptions",
+      "dayNumber": 13,
+      "title": "Catch division by zero",
+      "statement": "Read two integers. Print the quotient to two decimal places, or cannot divide if the denominator is zero.",
+      "inputFormat": "Two integer lines: numerator and denominator.",
+      "outputFormat": "Quotient formatted to two decimal places or cannot divide.",
+      "constraints": "Absolute value of each integer is at most 100000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Put the division in try.", "Bigger hint: Catch ZeroDivisionError.", "Near-solution: Use an f-string with :.2f in the success path."],
+      "referenceSolution": "numerator = int(input())\ndenominator = int(input())\ntry:\n    result = numerator / denominator\nexcept ZeroDivisionError:\n    print(\"cannot divide\")\nelse:\n    print(f\"{result:.2f}\")",
+      "testCases": [
+        { "stdin": "5\n2", "expectedOutput": "2.50", "visible": true },
+        { "stdin": "7\n0", "expectedOutput": "cannot divide", "visible": true },
+        { "stdin": "-3\n2", "expectedOutput": "-1.50", "visible": true },
+        { "stdin": "0\n5", "expectedOutput": "0.00", "visible": false },
+        { "stdin": "1\n4", "expectedOutput": "0.25", "visible": false },
+        { "stdin": "-8\n0", "expectedOutput": "cannot divide", "visible": false }
+      ]
+    },
+    {
+      "slug": "d13-exception-raise",
+      "conceptSlug": "errors-and-exceptions",
+      "dayNumber": 13,
+      "title": "Raise a validation error",
+      "statement": "Define validate_age(age). Raise ValueError for a negative age; otherwise return adult for ages 18 and over or minor. Print invalid when the error is raised.",
+      "inputFormat": "One integer age.",
+      "outputFormat": "adult, minor, or invalid.",
+      "constraints": "Age is between -120 and 120.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Raise ValueError when age is negative.", "Bigger hint: Catch ValueError around the function call.", "Near-solution: Use a conditional expression for adult/minor after validating."],
+      "referenceSolution": "def validate_age(age):\n    if age < 0:\n        raise ValueError(\"negative age\")\n    return \"adult\" if age >= 18 else \"minor\"\ntry:\n    print(validate_age(int(input())))\nexcept ValueError:\n    print(\"invalid\")",
+      "testCases": [
+        { "stdin": "-1", "expectedOutput": "invalid", "visible": true },
+        { "stdin": "17", "expectedOutput": "minor", "visible": true },
+        { "stdin": "18", "expectedOutput": "adult", "visible": true },
+        { "stdin": "0", "expectedOutput": "minor", "visible": false },
+        { "stdin": "120", "expectedOutput": "adult", "visible": false },
+        { "stdin": "-120", "expectedOutput": "invalid", "visible": false }
+      ]
+    },
+    {
+      "slug": "d13-file-lines",
+      "conceptSlug": "text-file-handling",
+      "dayNumber": 13,
+      "title": "Read lines from a text stream",
+      "statement": "Read three lines of text, write them to an in-memory text stream with a newline after each, then use a with block to read and print them back.",
+      "inputFormat": "Three text lines.",
+      "outputFormat": "The same three lines.",
+      "constraints": "Each line has at most 100 characters.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: io.StringIO behaves like a text file in memory.", "Bigger hint: Use with to manage the stream and seek(0) before reading.", "Near-solution: Write each line plus newline, rewind, then print(read(), end=\"\")."],
+      "referenceSolution": "import io\nlines = [input(), input(), input()]\nwith io.StringIO() as file:\n    file.write(\"\\n\".join(lines))\n    file.seek(0)\n    print(file.read())",
+      "testCases": [
+        { "stdin": "one\ntwo\nthree", "expectedOutput": "one\ntwo\nthree", "visible": true },
+        { "stdin": "a\nb\nc", "expectedOutput": "a\nb\nc", "visible": true },
+        { "stdin": "red\ngreen\nblue", "expectedOutput": "red\ngreen\nblue", "visible": true },
+        { "stdin": "first\nsecond\nthird", "expectedOutput": "first\nsecond\nthird", "visible": false },
+        { "stdin": "x\ny\nz", "expectedOutput": "x\ny\nz", "visible": false },
+        { "stdin": "open\nread\nclose", "expectedOutput": "open\nread\nclose", "visible": false }
+      ]
+    },
+    {
+      "slug": "d13-file-append-model",
+      "conceptSlug": "text-file-handling",
+      "dayNumber": 13,
+      "title": "Model appending lines",
+      "statement": "Read existing text and a new line. Use an in-memory file opened for append to add the new line, then print the complete content.",
+      "inputFormat": "Two lines: existing text, then appended text.",
+      "outputFormat": "Existing and appended text on separate lines.",
+      "constraints": "Each line has at most 100 characters.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Start the in-memory file with the old line and a newline.", "Bigger hint: Seek to the end before writing the appended line.", "Near-solution: Use StringIO, seek(0, 2), write, rewind, and read."],
+      "referenceSolution": "import io\nexisting = input()\nnew_line = input()\nwith io.StringIO(existing + \"\\n\") as file:\n    file.seek(0, 2)\n    file.write(new_line)\n    file.seek(0)\n    print(file.read())",
+      "testCases": [
+        { "stdin": "old\nnew", "expectedOutput": "old\nnew", "visible": true },
+        { "stdin": "alpha\nbeta", "expectedOutput": "alpha\nbeta", "visible": true },
+        { "stdin": "one\n two", "expectedOutput": "one\n two", "visible": true },
+        { "stdin": "first\nlast", "expectedOutput": "first\nlast", "visible": false },
+        { "stdin": "a\nb", "expectedOutput": "a\nb", "visible": false },
+        { "stdin": "note\nextra", "expectedOutput": "note\nextra", "visible": false }
+      ]
+    },
+    {
+      "slug": "d13-file-word-report",
+      "conceptSlug": "text-file-handling",
+      "dayNumber": 13,
+      "title": "Count lines and words",
+      "statement": "Read a line count followed by that many text lines. Store them in an in-memory file, then print the line count and total word count.",
+      "inputFormat": "First line n, then n lines of text.",
+      "outputFormat": "Lines: N then Words: COUNT.",
+      "constraints": "0 <= n <= 100; each line has at most 200 characters.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Read all lines into a list.", "Bigger hint: Write the joined lines to StringIO and read them back.", "Near-solution: Count len(text.splitlines()) and len(text.split())."],
+      "referenceSolution": "import io\ncount = int(input())\nlines = [input() for _ in range(count)]\nwith io.StringIO(\"\\n\".join(lines)) as file:\n    text = file.read()\nprint(f\"Lines: {len(lines)}\")\nprint(f\"Words: {len(text.split())}\")",
+      "testCases": [
+        { "stdin": "2\nhello world\npython", "expectedOutput": "Lines: 2\nWords: 3", "visible": true },
+        { "stdin": "1\none two three", "expectedOutput": "Lines: 1\nWords: 3", "visible": true },
+        { "stdin": "0", "expectedOutput": "Lines: 0\nWords: 0", "visible": true },
+        { "stdin": "3\na\nb c\nd", "expectedOutput": "Lines: 3\nWords: 4", "visible": false },
+        { "stdin": "1\n\n", "expectedOutput": "Lines: 1\nWords: 0", "visible": false },
+        { "stdin": "2\nred blue\ngreen gold", "expectedOutput": "Lines: 2\nWords: 4", "visible": false }
+      ]
+    },
+    {
+      "slug": "d13-json-name",
+      "conceptSlug": "csv-and-json",
+      "dayNumber": 13,
+      "title": "Read a JSON field",
+      "statement": "Read a JSON object and print its name field.",
+      "inputFormat": "One line containing a JSON object with a string name field.",
+      "outputFormat": "The name value.",
+      "constraints": "Input is valid JSON and includes name.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Parse the line with json.loads.", "Bigger hint: Access the parsed dictionary's name key.", "Near-solution: Print json.loads(input())[\"name\"]."],
+      "referenceSolution": "import json\ndata = json.loads(input())\nprint(data[\"name\"])",
+      "testCases": [
+        { "stdin": "{\"name\":\"Asha\"}", "expectedOutput": "Asha", "visible": true },
+        { "stdin": "{\"name\":\"Ravi\"}", "expectedOutput": "Ravi", "visible": true },
+        { "stdin": "{\"name\":\"Mina\"}", "expectedOutput": "Mina", "visible": true },
+        { "stdin": "{\"name\":\"Bo\"}", "expectedOutput": "Bo", "visible": false },
+        { "stdin": "{\"name\":\"Tara\",\"score\":8}", "expectedOutput": "Tara", "visible": false },
+        { "stdin": "{\"name\":\"Lee\"}", "expectedOutput": "Lee", "visible": false }
+      ]
+    },
+    {
+      "slug": "d13-csv-total",
+      "conceptSlug": "csv-and-json",
+      "dayNumber": 13,
+      "title": "Sum a CSV column",
+      "statement": "Read a CSV header and rows with name and amount columns. Sum the integer amount field.",
+      "inputFormat": "First line n, then one CSV header line and n CSV data lines.",
+      "outputFormat": "One integer total.",
+      "constraints": "0 <= n <= 100; amounts are non-negative integers.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Build one CSV text string from the input lines.", "Bigger hint: Use csv.DictReader with io.StringIO.", "Near-solution: Convert each row[\"amount\"] to int and sum."],
+      "referenceSolution": "import csv\nimport io\nn = int(input())\ntext = \"\\n\".join([input()] + [input() for _ in range(n)])\nrows = csv.DictReader(io.StringIO(text))\nprint(sum(int(row[\"amount\"]) for row in rows))",
+      "testCases": [
+        { "stdin": "2\nname,amount\nA,3\nB,4", "expectedOutput": "7", "visible": true },
+        { "stdin": "1\nname,amount\nX,0", "expectedOutput": "0", "visible": true },
+        { "stdin": "3\nname,amount\nA,1\nB,2\nC,3", "expectedOutput": "6", "visible": true },
+        { "stdin": "0\nname,amount", "expectedOutput": "0", "visible": false },
+        { "stdin": "2\nname,amount\nTea,10\nCoffee,5", "expectedOutput": "15", "visible": false },
+        { "stdin": "1\nname,amount\nPen,9", "expectedOutput": "9", "visible": false }
+      ]
+    },
+    {
+      "slug": "d13-csv-json-report",
+      "conceptSlug": "csv-and-json",
+      "dayNumber": 13,
+      "title": "Convert CSV rows to JSON",
+      "statement": "Read CSV rows containing item and quantity. Parse quantities as integers and output a JSON list of records with sorted keys.",
+      "inputFormat": "First line n, then CSV header item,quantity and n data lines.",
+      "outputFormat": "One compact JSON array; keys are sorted alphabetically.",
+      "constraints": "0 <= n <= 50; item is a single word; quantity is a non-negative integer.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Read rows with csv.DictReader.", "Bigger hint: Build dictionaries with item and integer quantity.", "Near-solution: json.dumps(records, sort_keys=True) serializes the list."],
+      "referenceSolution": "import csv\nimport io\nimport json\nn = int(input())\ntext = \"\\n\".join([input()] + [input() for _ in range(n)])\nrows = csv.DictReader(io.StringIO(text))\nrecords = [{\"item\": row[\"item\"], \"quantity\": int(row[\"quantity\"])} for row in rows]\nprint(json.dumps(records, sort_keys=True))",
+      "testCases": [
+        { "stdin": "2\nitem,quantity\npen,2\nbook,1", "expectedOutput": "[{\"item\": \"pen\", \"quantity\": 2}, {\"item\": \"book\", \"quantity\": 1}]", "visible": true },
+        { "stdin": "1\nitem,quantity\ntea,0", "expectedOutput": "[{\"item\": \"tea\", \"quantity\": 0}]", "visible": true },
+        { "stdin": "0\nitem,quantity", "expectedOutput": "[]", "visible": true },
+        { "stdin": "2\nitem,quantity\na,5\nb,6", "expectedOutput": "[{\"item\": \"a\", \"quantity\": 5}, {\"item\": \"b\", \"quantity\": 6}]", "visible": false },
+        { "stdin": "1\nitem,quantity\nx,9", "expectedOutput": "[{\"item\": \"x\", \"quantity\": 9}]", "visible": false },
+        { "stdin": "1\nitem,quantity\nnotebook,3", "expectedOutput": "[{\"item\": \"notebook\", \"quantity\": 3}]", "visible": false }
+      ]
+    },
+    {
+      "slug": "d14-module-gcd",
+      "conceptSlug": "standard-library-toolkit",
+      "dayNumber": 14,
+      "title": "Use math.gcd",
+      "statement": "Read two integers and use the math module to print their greatest common divisor.",
+      "inputFormat": "Two integer lines.",
+      "outputFormat": "One integer GCD.",
+      "constraints": "At least one input is non-zero.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Import the math module.", "Bigger hint: Call math.gcd with both inputs.", "Near-solution: Print math.gcd(a, b)."],
+      "referenceSolution": "import math\na = int(input())\nb = int(input())\nprint(math.gcd(a, b))",
+      "testCases": [
+        { "stdin": "12\n8", "expectedOutput": "4", "visible": true },
+        { "stdin": "7\n3", "expectedOutput": "1", "visible": true },
+        { "stdin": "9\n0", "expectedOutput": "9", "visible": true },
+        { "stdin": "48\n18", "expectedOutput": "6", "visible": false },
+        { "stdin": "100\n25", "expectedOutput": "25", "visible": false },
+        { "stdin": "1\n1000", "expectedOutput": "1", "visible": false }
+      ]
+    },
+    {
+      "slug": "d14-module-counter",
+      "conceptSlug": "standard-library-toolkit",
+      "dayNumber": 14,
+      "title": "Count characters with Counter",
+      "statement": "Read a line and print the number of occurrences of a requested character using collections.Counter.",
+      "inputFormat": "Line 1: text. Line 2: one character.",
+      "outputFormat": "One integer frequency.",
+      "constraints": "Text has at most 1000 characters; matching is case-sensitive.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Import Counter from collections.", "Bigger hint: Create a Counter from the text.", "Near-solution: Print Counter(text)[character]."],
+      "referenceSolution": "from collections import Counter\ntext = input()\ncharacter = input()\nprint(Counter(text)[character])",
+      "testCases": [
+        { "stdin": "banana\na", "expectedOutput": "3", "visible": true },
+        { "stdin": "python\ny", "expectedOutput": "1", "visible": true },
+        { "stdin": "hello\nz", "expectedOutput": "0", "visible": true },
+        { "stdin": "aaaa\na", "expectedOutput": "4", "visible": false },
+        { "stdin": "Asha\na", "expectedOutput": "1", "visible": false },
+        { "stdin": "mississippi\ns", "expectedOutput": "4", "visible": false }
+      ]
+    },
+    {
+      "slug": "d14-module-date",
+      "conceptSlug": "standard-library-toolkit",
+      "dayNumber": 14,
+      "title": "Find a date's weekday",
+      "statement": "Read year, month, and day. Use datetime.date to print the weekday name.",
+      "inputFormat": "Three integer lines: year, month, day.",
+      "outputFormat": "Weekday name in English.",
+      "constraints": "Input is a valid date from 1900 through 2100.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Import date from datetime.", "Bigger hint: date.weekday() returns 0 for Monday.", "Near-solution: Index a Monday-first weekday-name list with the weekday value."],
+      "referenceSolution": "from datetime import date\nyear = int(input())\nmonth = int(input())\nday = int(input())\nnames = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"]\nprint(names[date(year, month, day).weekday()])",
+      "testCases": [
+        { "stdin": "2024\n1\n1", "expectedOutput": "Monday", "visible": true },
+        { "stdin": "2024\n1\n7", "expectedOutput": "Sunday", "visible": true },
+        { "stdin": "2024\n2\n29", "expectedOutput": "Thursday", "visible": true },
+        { "stdin": "2000\n1\n1", "expectedOutput": "Saturday", "visible": false },
+        { "stdin": "2025\n1\n1", "expectedOutput": "Wednesday", "visible": false },
+        { "stdin": "2023\n12\n25", "expectedOutput": "Monday", "visible": false }
+      ]
+    },
+    {
+      "slug": "d14-class-greeting",
+      "conceptSlug": "classes-objects-encapsulation",
+      "dayNumber": 14,
+      "title": "Create a greeter object",
+      "statement": "Create a Greeter class that stores a name and has a method returning Hello, NAME!. Read a name and print the method result.",
+      "inputFormat": "One line containing a name.",
+      "outputFormat": "Hello, NAME!",
+      "constraints": "Name is one word.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Store the name on self in __init__.", "Bigger hint: Define a method that returns an f-string.", "Near-solution: Create Greeter(input()) and print its greeting method."],
+      "referenceSolution": "class Greeter:\n    def __init__(self, name):\n        self.name = name\n    def greeting(self):\n        return f\"Hello, {self.name}!\"\nprint(Greeter(input()).greeting())",
+      "testCases": [
+        { "stdin": "Asha", "expectedOutput": "Hello, Asha!", "visible": true },
+        { "stdin": "Ravi", "expectedOutput": "Hello, Ravi!", "visible": true },
+        { "stdin": "Mina", "expectedOutput": "Hello, Mina!", "visible": true },
+        { "stdin": "Bo", "expectedOutput": "Hello, Bo!", "visible": false },
+        { "stdin": "Tara", "expectedOutput": "Hello, Tara!", "visible": false },
+        { "stdin": "Lee", "expectedOutput": "Hello, Lee!", "visible": false }
+      ]
+    },
+    {
+      "slug": "d14-class-circle",
+      "conceptSlug": "classes-objects-encapsulation",
+      "dayNumber": 14,
+      "title": "Calculate a circle area with a property",
+      "statement": "Create a Circle class that stores its radius and exposes area as a property. Print the area to two decimal places.",
+      "inputFormat": "One positive floating-point radius.",
+      "outputFormat": "Area rounded to two decimal places.",
+      "constraints": "0 < radius <= 10000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Store radius in __init__.", "Bigger hint: Mark area with @property and use math.pi.", "Near-solution: Return math.pi * self.radius ** 2."],
+      "referenceSolution": "import math\nclass Circle:\n    def __init__(self, radius):\n        self.radius = radius\n    @property\n    def area(self):\n        return math.pi * self.radius ** 2\ncircle = Circle(float(input()))\nprint(f\"{circle.area:.2f}\")",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "3.14", "visible": true },
+        { "stdin": "2", "expectedOutput": "12.57", "visible": true },
+        { "stdin": "0.5", "expectedOutput": "0.79", "visible": true },
+        { "stdin": "3", "expectedOutput": "28.27", "visible": false },
+        { "stdin": "10", "expectedOutput": "314.16", "visible": false },
+        { "stdin": "1.5", "expectedOutput": "7.07", "visible": false }
+      ]
+    },
+    {
+      "slug": "d14-class-wallet",
+      "conceptSlug": "classes-objects-encapsulation",
+      "dayNumber": 14,
+      "title": "Encapsulate a wallet balance",
+      "statement": "Create a Wallet class with a private balance, a deposit method, and a read-only balance property. Read an opening balance and deposit, then print the result.",
+      "inputFormat": "Two non-negative integer lines: opening balance and deposit.",
+      "outputFormat": "One integer balance.",
+      "constraints": "Both values are at most 1000000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Store state in self.__balance.", "Bigger hint: Update it only through deposit().", "Near-solution: Expose a @property balance that returns the private value."],
+      "referenceSolution": "class Wallet:\n    def __init__(self, balance):\n        self.__balance = balance\n    def deposit(self, amount):\n        self.__balance += amount\n    @property\n    def balance(self):\n        return self.__balance\nwallet = Wallet(int(input()))\nwallet.deposit(int(input()))\nprint(wallet.balance)",
+      "testCases": [
+        { "stdin": "10\n5", "expectedOutput": "15", "visible": true },
+        { "stdin": "0\n7", "expectedOutput": "7", "visible": true },
+        { "stdin": "100\n0", "expectedOutput": "100", "visible": true },
+        { "stdin": "999\n1", "expectedOutput": "1000", "visible": false },
+        { "stdin": "25\n25", "expectedOutput": "50", "visible": false },
+        { "stdin": "1234\n321", "expectedOutput": "1555", "visible": false }
+      ]
+    },
+    {
+      "slug": "d14-inherit-speak",
+      "conceptSlug": "inheritance-and-polymorphism",
+      "dayNumber": 14,
+      "title": "Override an inherited method",
+      "statement": "Define a base Animal with speak() returning sound and a Dog subclass overriding it to return woof. Read animal or dog and print the matching method result.",
+      "inputFormat": "One line: animal or dog.",
+      "outputFormat": "sound or woof.",
+      "constraints": "Input is animal or dog.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Define Dog(Animal).", "Bigger hint: Give Dog its own speak method.", "Near-solution: Create the selected class and call speak()."],
+      "referenceSolution": "class Animal:\n    def speak(self):\n        return \"sound\"\nclass Dog(Animal):\n    def speak(self):\n        return \"woof\"\nkind = input()\ncreature = Dog() if kind == \"dog\" else Animal()\nprint(creature.speak())",
+      "testCases": [
+        { "stdin": "animal", "expectedOutput": "sound", "visible": true },
+        { "stdin": "dog", "expectedOutput": "woof", "visible": true },
+        { "stdin": "dog", "expectedOutput": "woof", "visible": true },
+        { "stdin": "animal", "expectedOutput": "sound", "visible": false },
+        { "stdin": "dog", "expectedOutput": "woof", "visible": false },
+        { "stdin": "animal", "expectedOutput": "sound", "visible": false }
+      ]
+    },
+    {
+      "slug": "d14-poly-shapes",
+      "conceptSlug": "inheritance-and-polymorphism",
+      "dayNumber": 14,
+      "title": "Use polymorphic shapes",
+      "statement": "Create Square and Rectangle classes with area() methods. Read shape and dimensions, then call area() polymorphically.",
+      "inputFormat": "Line 1: square or rectangle. Next line: one side for square or width and height for rectangle.",
+      "outputFormat": "One integer area.",
+      "constraints": "Dimensions are positive integers at most 10000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Give each class an area method.", "Bigger hint: Construct the selected object, then call the same method name.", "Near-solution: Print shape.area() without checking its class afterward."],
+      "referenceSolution": "class Square:\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side * self.side\nclass Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n    def area(self):\n        return self.width * self.height\nkind = input()\nvalues = list(map(int, input().split()))\nshape = Square(values[0]) if kind == \"square\" else Rectangle(values[0], values[1])\nprint(shape.area())",
+      "testCases": [
+        { "stdin": "square\n4", "expectedOutput": "16", "visible": true },
+        { "stdin": "rectangle\n3 5", "expectedOutput": "15", "visible": true },
+        { "stdin": "square\n1", "expectedOutput": "1", "visible": true },
+        { "stdin": "rectangle\n2 8", "expectedOutput": "16", "visible": false },
+        { "stdin": "square\n10", "expectedOutput": "100", "visible": false },
+        { "stdin": "rectangle\n7 6", "expectedOutput": "42", "visible": false }
+      ]
+    },
+    {
+      "slug": "d14-dunder-string",
+      "conceptSlug": "inheritance-and-polymorphism",
+      "dayNumber": 14,
+      "title": "Customize object text",
+      "statement": "Create a Point class with x and y values and implement __str__ to display (x, y).",
+      "inputFormat": "Two integer lines: x, y.",
+      "outputFormat": "One line in the format (x, y).",
+      "constraints": "Each coordinate is between -100000 and 100000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Define __str__(self).", "Bigger hint: Return a string; do not print inside __str__.", "Near-solution: Return f\"({self.x}, {self.y})\"."],
+      "referenceSolution": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\npoint = Point(int(input()), int(input()))\nprint(point)",
+      "testCases": [
+        { "stdin": "2\n3", "expectedOutput": "(2, 3)", "visible": true },
+        { "stdin": "-1\n0", "expectedOutput": "(-1, 0)", "visible": true },
+        { "stdin": "0\n0", "expectedOutput": "(0, 0)", "visible": true },
+        { "stdin": "10\n-5", "expectedOutput": "(10, -5)", "visible": false },
+        { "stdin": "-8\n-9", "expectedOutput": "(-8, -9)", "visible": false },
+        { "stdin": "100\n200", "expectedOutput": "(100, 200)", "visible": false }
+      ]
+    },
+    {
+      "slug": "beyond-iter-even",
+      "track": "beyond",
+      "dayNumber": null,
+      "conceptSlug": "iterators-and-generators",
+      "title": "Generate even numbers",
+      "statement": "Write a generator that yields the even numbers from 0 up to but not including n. Print the generated values.",
+      "inputFormat": "One non-negative integer n.",
+      "outputFormat": "Space-separated even values.",
+      "constraints": "0 <= n <= 100000.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Use yield inside a loop.", "Bigger hint: Iterate over range(0, n, 2).", "Near-solution: Print the result of list(evens(n)) with unpacking."],
+      "referenceSolution": "def evens(n):\n    for value in range(0, n, 2):\n        yield value\nprint(*evens(int(input())))",
+      "testCases": [
+        { "stdin": "1", "expectedOutput": "0", "visible": true },
+        { "stdin": "6", "expectedOutput": "0 2 4", "visible": true },
+        { "stdin": "0", "expectedOutput": "", "visible": true },
+        { "stdin": "2", "expectedOutput": "0", "visible": false },
+        { "stdin": "10", "expectedOutput": "0 2 4 6 8", "visible": false },
+        { "stdin": "7", "expectedOutput": "0 2 4 6", "visible": false }
+      ]
+    },
+    {
+      "slug": "beyond-iter-running",
+      "track": "beyond",
+      "dayNumber": null,
+      "conceptSlug": "iterators-and-generators",
+      "title": "Yield running totals",
+      "statement": "Read values and use a generator to yield the running total after each value.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "Space-separated cumulative sums.",
+      "constraints": "1 to 1000 values.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Keep a total inside the generator.", "Bigger hint: Add each value and yield the new total.", "Near-solution: Print the generator output with unpacking."],
+      "referenceSolution": "def running(values):\n    total = 0\n    for value in values:\n        total += value\n        yield total\nvalues = list(map(int, input().split()))\nprint(*running(values))",
+      "testCases": [
+        { "stdin": "1 2 3", "expectedOutput": "1 3 6", "visible": true },
+        { "stdin": "5 -2", "expectedOutput": "5 3", "visible": true },
+        { "stdin": "0", "expectedOutput": "0", "visible": true },
+        { "stdin": "-1 -2", "expectedOutput": "-1 -3", "visible": false },
+        { "stdin": "10 10 10", "expectedOutput": "10 20 30", "visible": false },
+        { "stdin": "3 0 4", "expectedOutput": "3 3 7", "visible": false }
+      ]
+    },
+    {
+      "slug": "beyond-iter-chunks",
+      "track": "beyond",
+      "dayNumber": null,
+      "conceptSlug": "iterators-and-generators",
+      "title": "Yield fixed-size chunks",
+      "statement": "Read a list and positive chunk size. Use a generator to yield successive chunks, including a shorter final chunk, and print each chunk on a line.",
+      "inputFormat": "Line 1: space-separated integers. Line 2: chunk size.",
+      "outputFormat": "One space-separated chunk per line.",
+      "constraints": "1 to 100 values; 1 <= chunk size <= 100.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Advance through the list by chunk size.", "Bigger hint: Yield values[start:start + size].", "Near-solution: Loop start over range(0, len(values), size)."],
+      "referenceSolution": "def chunks(values, size):\n    for start in range(0, len(values), size):\n        yield values[start:start + size]\nvalues = list(map(int, input().split()))\nsize = int(input())\nfor chunk in chunks(values, size):\n    print(*chunk)",
+      "testCases": [
+        { "stdin": "1 2 3 4 5\n2", "expectedOutput": "1 2\n3 4\n5", "visible": true },
+        { "stdin": "7\n1", "expectedOutput": "7", "visible": true },
+        { "stdin": "1 2 3 4\n4", "expectedOutput": "1 2 3 4", "visible": true },
+        { "stdin": "1 2 3 4 5 6\n3", "expectedOutput": "1 2 3\n4 5 6", "visible": false },
+        { "stdin": "8 9 10\n2", "expectedOutput": "8 9\n10", "visible": false },
+        { "stdin": "-1 0 1\n2", "expectedOutput": "-1 0\n1", "visible": false }
+      ]
+    },
+    {
+      "slug": "beyond-decor-prefix",
+      "track": "beyond",
+      "dayNumber": null,
+      "conceptSlug": "decorators-and-context-managers",
+      "title": "Decorate output with a prefix",
+      "statement": "Write a decorator that prefixes a function's returned string with [LOG]. Read a word and print the decorated result.",
+      "inputFormat": "One word.",
+      "outputFormat": "[LOG] followed by the word.",
+      "constraints": "Input is one word.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: The decorator accepts a function.", "Bigger hint: Return a wrapper that calls the function.", "Near-solution: Return \"[LOG]\" + function()."],
+      "referenceSolution": "def logged(function):\n    def wrapper():\n        return \"[LOG]\" + function()\n    return wrapper\n@logged\ndef message():\n    return input()\nprint(message())",
+      "testCases": [
+        { "stdin": "hello", "expectedOutput": "[LOG]hello", "visible": true },
+        { "stdin": "python", "expectedOutput": "[LOG]python", "visible": true },
+        { "stdin": "ok", "expectedOutput": "[LOG]ok", "visible": true },
+        { "stdin": "run", "expectedOutput": "[LOG]run", "visible": false },
+        { "stdin": "test", "expectedOutput": "[LOG]test", "visible": false },
+        { "stdin": "done", "expectedOutput": "[LOG]done", "visible": false }
+      ]
+    },
+    {
+      "slug": "beyond-decor-count",
+      "track": "beyond",
+      "dayNumber": null,
+      "conceptSlug": "decorators-and-context-managers",
+      "title": "Count function calls",
+      "statement": "Create a decorator that counts calls to a function. Call it n times and print the final call count.",
+      "inputFormat": "One non-negative integer n.",
+      "outputFormat": "One integer number of calls.",
+      "constraints": "0 <= n <= 1000.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Store a counter in the decorator's enclosing scope.", "Bigger hint: Use nonlocal inside the wrapper.", "Near-solution: Increment on every wrapper call and return the count after the loop."],
+      "referenceSolution": "def counted(function):\n    calls = 0\n    def wrapper():\n        nonlocal calls\n        calls += 1\n        function()\n    wrapper.count = lambda: calls\n    return wrapper\n@counted\ndef work():\n    pass\nfor _ in range(int(input())):\n    work()\nprint(work.count())",
+      "testCases": [
+        { "stdin": "0", "expectedOutput": "0", "visible": true },
+        { "stdin": "1", "expectedOutput": "1", "visible": true },
+        { "stdin": "5", "expectedOutput": "5", "visible": true },
+        { "stdin": "2", "expectedOutput": "2", "visible": false },
+        { "stdin": "10", "expectedOutput": "10", "visible": false },
+        { "stdin": "100", "expectedOutput": "100", "visible": false }
+      ]
+    },
+    {
+      "slug": "beyond-context-bracket",
+      "track": "beyond",
+      "dayNumber": null,
+      "conceptSlug": "decorators-and-context-managers",
+      "title": "Bracket work with a context manager",
+      "statement": "Use contextlib.contextmanager to print enter, then the input message inside the with block, then exit.",
+      "inputFormat": "One line of text.",
+      "outputFormat": "Three lines: enter, the message, exit.",
+      "constraints": "Input has at most 100 characters.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: A contextmanager function yields once.", "Bigger hint: Put setup before yield and cleanup after it.", "Near-solution: Print enter, yield, then print exit inside the manager."],
+      "referenceSolution": "from contextlib import contextmanager\n@contextmanager\ndef bracket():\n    print(\"enter\")\n    yield\n    print(\"exit\")\nmessage = input()\nwith bracket():\n    print(message)",
+      "testCases": [
+        { "stdin": "work", "expectedOutput": "enter\nwork\nexit", "visible": true },
+        { "stdin": "hello", "expectedOutput": "enter\nhello\nexit", "visible": true },
+        { "stdin": "done", "expectedOutput": "enter\ndone\nexit", "visible": true },
+        { "stdin": "task", "expectedOutput": "enter\ntask\nexit", "visible": false },
+        { "stdin": "inside", "expectedOutput": "enter\ninside\nexit", "visible": false },
+        { "stdin": "python", "expectedOutput": "enter\npython\nexit", "visible": false }
+      ]
+    },
+    {
+      "slug": "beyond-regex-code",
+      "track": "beyond",
+      "dayNumber": null,
+      "conceptSlug": "regex-type-hints-testing",
+      "title": "Validate a product code",
+      "statement": "Read a code and use a regular expression to check for exactly two uppercase letters followed by three digits.",
+      "inputFormat": "One line of text.",
+      "outputFormat": "valid or invalid.",
+      "constraints": "Input length is at most 20.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Use re.fullmatch.", "Bigger hint: [A-Z]{2} matches two capitals and \\\\d{3} matches three digits.", "Near-solution: Print valid when re.fullmatch(pattern, text) is not None."],
+      "referenceSolution": "import re\ntext = input()\nprint(\"valid\" if re.fullmatch(r\"[A-Z]{2}\\d{3}\", text) else \"invalid\")",
+      "testCases": [
+        { "stdin": "AB123", "expectedOutput": "valid", "visible": true },
+        { "stdin": "A123", "expectedOutput": "invalid", "visible": true },
+        { "stdin": "ab123", "expectedOutput": "invalid", "visible": true },
+        { "stdin": "XY000", "expectedOutput": "valid", "visible": false },
+        { "stdin": "ABC123", "expectedOutput": "invalid", "visible": false },
+        { "stdin": "AA12x", "expectedOutput": "invalid", "visible": false }
+      ]
+    },
+    {
+      "slug": "beyond-regex-email-shape",
+      "track": "beyond",
+      "dayNumber": null,
+      "conceptSlug": "regex-type-hints-testing",
+      "title": "Check a simple identifier pattern",
+      "statement": "Read text and check whether it contains only lowercase letters, digits, or underscores and starts with a lowercase letter.",
+      "inputFormat": "One line of text.",
+      "outputFormat": "valid or invalid.",
+      "constraints": "Input length is from 1 to 40.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Use a character class for allowed characters.", "Bigger hint: Require a lowercase letter at the start, then zero or more allowed characters.", "Near-solution: Use re.fullmatch(r\"[a-z][a-z0-9_]*\", text)."],
+      "referenceSolution": "import re\ntext = input()\nprint(\"valid\" if re.fullmatch(r\"[a-z][a-z0-9_]*\", text) else \"invalid\")",
+      "testCases": [
+        { "stdin": "student_2", "expectedOutput": "valid", "visible": true },
+        { "stdin": "2student", "expectedOutput": "invalid", "visible": true },
+        { "stdin": "has-dash", "expectedOutput": "invalid", "visible": true },
+        { "stdin": "x", "expectedOutput": "valid", "visible": false },
+        { "stdin": "name123", "expectedOutput": "valid", "visible": false },
+        { "stdin": "Upper", "expectedOutput": "invalid", "visible": false }
+      ]
+    },
+    {
+      "slug": "beyond-type-check",
+      "track": "beyond",
+      "dayNumber": null,
+      "conceptSlug": "regex-type-hints-testing",
+      "title": "Validate an integer with a typed function",
+      "statement": "Define a typed function is_even(value: int) -> bool. Read an integer and print yes for even or no for odd.",
+      "inputFormat": "One integer line.",
+      "outputFormat": "yes or no.",
+      "constraints": "The input is an integer between -1000000 and 1000000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Add parameter and return annotations.", "Bigger hint: An integer is even when its remainder modulo 2 is zero.", "Near-solution: Return value % 2 == 0."],
+      "referenceSolution": "def is_even(value: int) -> bool:\n    return value % 2 == 0\nprint(\"yes\" if is_even(int(input())) else \"no\")",
+      "testCases": [
+        { "stdin": "2", "expectedOutput": "yes", "visible": true },
+        { "stdin": "-3", "expectedOutput": "no", "visible": true },
+        { "stdin": "0", "expectedOutput": "yes", "visible": true },
+        { "stdin": "9", "expectedOutput": "no", "visible": false },
+        { "stdin": "-8", "expectedOutput": "yes", "visible": false },
+        { "stdin": "100", "expectedOutput": "yes", "visible": false }
+      ]
+    },
+    {
+      "slug": "beyond-data-array-sum",
+      "track": "beyond",
+      "dayNumber": null,
+      "conceptSlug": "numpy-pandas-intro",
+      "title": "Sum array-like values",
+      "statement": "Read integers and print their sum. The task models the reduction performed by a NumPy array's sum method.",
+      "inputFormat": "One line of space-separated integers.",
+      "outputFormat": "One integer total.",
+      "constraints": "1 to 1000 values.",
+      "difficulty": "Easy",
+      "position": 1,
+      "hints": ["Nudge: Convert the values to integers.", "Bigger hint: NumPy sum reduces all array elements to one value.", "Near-solution: Print sum(values)."],
+      "referenceSolution": "values = list(map(int, input().split()))\nprint(sum(values))",
+      "testCases": [
+        { "stdin": "1 2 3", "expectedOutput": "6", "visible": true },
+        { "stdin": "-1 1", "expectedOutput": "0", "visible": true },
+        { "stdin": "5", "expectedOutput": "5", "visible": true },
+        { "stdin": "10 20", "expectedOutput": "30", "visible": false },
+        { "stdin": "0 0 0", "expectedOutput": "0", "visible": false },
+        { "stdin": "-4 -6", "expectedOutput": "-10", "visible": false }
+      ]
+    },
+    {
+      "slug": "beyond-data-column-total",
+      "track": "beyond",
+      "dayNumber": null,
+      "conceptSlug": "numpy-pandas-intro",
+      "title": "Aggregate a table column",
+      "statement": "Read rows of name and score values, then print the total score as a simple DataFrame column aggregation.",
+      "inputFormat": "Line 1: row count. Next n lines: name and integer score.",
+      "outputFormat": "One integer score total.",
+      "constraints": "0 <= n <= 1000; scores are integers.",
+      "difficulty": "Medium",
+      "position": 2,
+      "hints": ["Nudge: Read each row and keep its score.", "Bigger hint: A DataFrame column sum adds all values in that column.", "Near-solution: Accumulate each parsed score and print the total."],
+      "referenceSolution": "count = int(input())\ntotal = 0\nfor _ in range(count):\n    name, score = input().split()\n    total += int(score)\nprint(total)",
+      "testCases": [
+        { "stdin": "2\nA 3\nB 4", "expectedOutput": "7", "visible": true },
+        { "stdin": "1\nX 0", "expectedOutput": "0", "visible": true },
+        { "stdin": "0", "expectedOutput": "0", "visible": true },
+        { "stdin": "3\nA 1\nB 2\nC 3", "expectedOutput": "6", "visible": false },
+        { "stdin": "2\nTea 10\nCoffee 5", "expectedOutput": "15", "visible": false },
+        { "stdin": "1\nPen 9", "expectedOutput": "9", "visible": false }
+      ]
+    },
+    {
+      "slug": "beyond-data-mean",
+      "track": "beyond",
+      "dayNumber": null,
+      "conceptSlug": "numpy-pandas-intro",
+      "title": "Calculate a column mean",
+      "statement": "Read scores and print their mean to two decimal places, modeling a DataFrame or array aggregation.",
+      "inputFormat": "One line of one or more integer scores.",
+      "outputFormat": "Mean formatted with two decimal places.",
+      "constraints": "1 to 1000 scores between 0 and 1000.",
+      "difficulty": "Hard",
+      "position": 3,
+      "hints": ["Nudge: Convert the scores to integers.", "Bigger hint: Mean is sum divided by count.", "Near-solution: Format sum(scores) / len(scores) with :.2f."],
+      "referenceSolution": "scores = list(map(int, input().split()))\nprint(f\"{sum(scores) / len(scores):.2f}\")",
+      "testCases": [
+        { "stdin": "2 4", "expectedOutput": "3.00", "visible": true },
+        { "stdin": "5", "expectedOutput": "5.00", "visible": true },
+        { "stdin": "0 1 2", "expectedOutput": "1.00", "visible": true },
+        { "stdin": "10 20 30", "expectedOutput": "20.00", "visible": false },
+        { "stdin": "1 2", "expectedOutput": "1.50", "visible": false },
+        { "stdin": "100 0", "expectedOutput": "50.00", "visible": false }
+      ]
+    }
+  ]
+}

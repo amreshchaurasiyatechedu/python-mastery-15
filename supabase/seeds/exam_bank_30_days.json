@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "questionsPerSourceConcept": 4,
+  "categorySources": {
+    "variables": [
+      "python-print-variables-types",
+      "input-conversion",
+      "assignment-operators",
+      "operators-expressions",
+      "conditionals",
+      "nested-conditionals",
+      "for-range",
+      "while-loops"
+    ],
+    "collections": [
+      "lists-and-methods",
+      "list-slicing",
+      "nested-lists-matrices",
+      "tuples",
+      "sets",
+      "dictionaries",
+      "strings-methods-slicing-formatting",
+      "functions-basics"
+    ],
+    "logic": [
+      "searching-linear-binary",
+      "elementary-sorts",
+      "merge-sort",
+      "quick-sort"
+    ]
+  },
+  "mcqUsesRemainingCoreConcepts": true,
+  "codingQuestions": [
+    {
+      "slug": "exam-word-frequency",
+      "prompt": "Read one line of space-separated words. Count each distinct word with a dictionary and print one `word count` pair per line, sorted by word. Words are case-sensitive.",
+      "referenceSolution": "counts = {}\nfor word in input().split():\n    counts[word] = counts.get(word, 0) + 1\nfor word in sorted(counts):\n    print(word, counts[word])",
+      "testCases": [
+        { "stdin": "red blue red\n", "expectedOutput": "blue 1\nred 2" },
+        { "stdin": "pear pear pear\n", "expectedOutput": "pear 3" },
+        { "stdin": "z a z b a\n", "expectedOutput": "a 2\nb 1\nz 2" },
+        { "stdin": "Sun moon Sun\n", "expectedOutput": "Sun 2\nmoon 1" },
+        { "stdin": "one\n", "expectedOutput": "one 1" },
+        { "stdin": "c b a c b a\n", "expectedOutput": "a 2\nb 2\nc 2" }
+      ]
+    },
+    {
+      "slug": "exam-set-intersection",
+      "prompt": "Read two lines of space-separated integers. Print the unique values present in both lines in ascending order, separated by spaces. Print EMPTY when the intersection is empty.",
+      "referenceSolution": "first = set(map(int, input().split()))\nsecond = set(map(int, input().split()))\ncommon = sorted(first & second)\nprint(\" \".join(map(str, common)) if common else \"EMPTY\")",
+      "testCases": [
+        { "stdin": "1 2 3\n2 3 4\n", "expectedOutput": "2 3" },
+        { "stdin": "5 5 1\n5 2 1\n", "expectedOutput": "1 5" },
+        { "stdin": "1 2\n3 4\n", "expectedOutput": "EMPTY" },
+        { "stdin": "-3 0 8\n8 -3 8\n", "expectedOutput": "-3 8" },
+        { "stdin": "7\n7 7 7\n", "expectedOutput": "7" },
+        { "stdin": "0 -1 4\n-1 0 4\n", "expectedOutput": "-1 0 4" }
+      ]
+    },
+    {
+      "slug": "exam-tuple-summary",
+      "prompt": "Read one line of one or more integers, store them in a tuple, and print `count=... min=... max=... sum=...` using the input values.",
+      "referenceSolution": "values = tuple(map(int, input().split()))\nprint(f\"count={len(values)} min={min(values)} max={max(values)} sum={sum(values)}\")",
+      "testCases": [
+        { "stdin": "3 1 4\n", "expectedOutput": "count=3 min=1 max=4 sum=8" },
+        { "stdin": "-2 5\n", "expectedOutput": "count=2 min=-2 max=5 sum=3" },
+        { "stdin": "9\n", "expectedOutput": "count=1 min=9 max=9 sum=9" },
+        { "stdin": "0 0 0 0\n", "expectedOutput": "count=4 min=0 max=0 sum=0" },
+        { "stdin": "10 -10 2\n", "expectedOutput": "count=3 min=-10 max=10 sum=2" },
+        { "stdin": "6 7 8 9\n", "expectedOutput": "count=4 min=6 max=9 sum=30" }
+      ]
+    },
+    {
+      "slug": "exam-csv-total",
+      "prompt": "Read CSV text from standard input. The first row contains the headers `item,amount`; print the sum of the integer values in the `amount` column. Use Python's csv module.",
+      "referenceSolution": "import csv\nimport sys\nrows = csv.DictReader(sys.stdin)\nprint(sum(int(row[\"amount\"]) for row in rows))",
+      "testCases": [
+        { "stdin": "item,amount\npen,2\nbook,5\n", "expectedOutput": "7" },
+        { "stdin": "item,amount\n", "expectedOutput": "0" },
+        { "stdin": "item,amount\napple,3\npear,4\nplum,1\n", "expectedOutput": "8" },
+        { "stdin": "item,amount\nx,0\ny,0\n", "expectedOutput": "0" },
+        { "stdin": "item,amount\nx,-2\ny,5\n", "expectedOutput": "3" },
+        { "stdin": "item,amount\n\"red, blue\",6\nplain,2\n", "expectedOutput": "8" }
+      ]
+    },
+    {
+      "slug": "exam-json-total",
+      "prompt": "Read one JSON object from standard input. Its values are integers; print their sum. Use Python's json module.",
+      "referenceSolution": "import json\nvalues = json.loads(input())\nprint(sum(values.values()))",
+      "testCases": [
+        { "stdin": "{\"a\": 2, \"b\": 3}\n", "expectedOutput": "5" },
+        { "stdin": "{\"count\": 0}\n", "expectedOutput": "0" },
+        { "stdin": "{\"x\": -4, \"y\": 9, \"z\": 1}\n", "expectedOutput": "6" },
+        { "stdin": "{\"first\": 10}\n", "expectedOutput": "10" },
+        { "stdin": "{\"a\": 1, \"b\": 1, \"c\": 1, \"d\": 1}\n", "expectedOutput": "4" },
+        { "stdin": "{\"low\": -10, \"high\": 10}\n", "expectedOutput": "0" }
+      ]
+    },
+    {
+      "slug": "exam-rectangle-class",
+      "prompt": "Read width and height as integers. Create a Rectangle class that stores them and provides area and perimeter methods. Print `area=<value> perimeter=<value>`.",
+      "referenceSolution": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n    def perimeter(self):\n        return 2 * (self.width + self.height)\n\nwidth, height = map(int, input().split())\nrectangle = Rectangle(width, height)\nprint(f\"area={rectangle.area()} perimeter={rectangle.perimeter()}\")",
+      "testCases": [
+        { "stdin": "3 4\n", "expectedOutput": "area=12 perimeter=14" },
+        { "stdin": "1 1\n", "expectedOutput": "area=1 perimeter=4" },
+        { "stdin": "5 2\n", "expectedOutput": "area=10 perimeter=14" },
+        { "stdin": "0 7\n", "expectedOutput": "area=0 perimeter=14" },
+        { "stdin": "10 10\n", "expectedOutput": "area=100 perimeter=40" },
+        { "stdin": "2 9\n", "expectedOutput": "area=18 perimeter=22" }
+      ]
+    }
+  ]
+}

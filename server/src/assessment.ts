@@ -5,8 +5,8 @@ export interface GradedAssessmentQuestion {
   explanation: string;
 }
 
-export function getAssessmentPassMark(quizType: "quiz" | "day_test", configuredPassMark: number) {
-  return quizType === "quiz" ? 70 : configuredPassMark;
+export function getAssessmentPassMark(quizType: "warmup" | "quiz" | "day_test", configuredPassMark: number) {
+  return quizType === "warmup" || quizType === "quiz" ? 70 : configuredPassMark;
 }
 
 export function gradeAssessment(

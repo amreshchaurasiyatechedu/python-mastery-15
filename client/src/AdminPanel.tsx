@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
+import { LEARNING_DAYS } from "@python-mastery/contracts";
 import { api } from "./lib/api";
+import { normalizeArrayField } from "./lib/normalizers";
 
-type AdminTab = "students" | "content" | "exam-results";
-type ResourceKind = "lessons" | "sections" | "quizzes" | "questions" | "examQuestions" | "codingProblems" | "testCases";
+type AdminTab = "students" | "content" | "exam-results" | "analytics";
+type ResourceKind = "lessons" | "sections" | "quizzes" | "questions" | "examQuestions" | "codingProblems" | "testCases" | "concepts" | "conceptExamples" | "conceptQuizQuestions" | "practiceProblems" | "practiceTestCases";
 type AdminRecord = Record<string, unknown>;
 
 const resourceDefinitions: Array<{ key: ResourceKind; title: string; endpoint: string }> = [
@@ -14,6 +16,11 @@ const resourceDefinitions: Array<{ key: ResourceKind; title: string; endpoint: s
   { key: "examQuestions", title: "Exam questions", endpoint: "exam-questions" },
   { key: "codingProblems", title: "Coding problems", endpoint: "coding-problems" },
   { key: "testCases", title: "Test cases", endpoint: "test-cases" },
+  { key: "concepts", title: "Concepts", endpoint: "concepts" },
+  { key: "conceptExamples", title: "Concept examples", endpoint: "concept-examples" },
+  { key: "conceptQuizQuestions", title: "Concept quiz questions", endpoint: "concept-quiz-questions" },
+  { key: "practiceProblems", title: "Practice bank problems", endpoint: "practice-problems" },
+  { key: "practiceTestCases", title: "Practice test cases", endpoint: "practice-test-cases" },
 ];
 
 interface StudentSummary {
@@ -48,6 +55,19 @@ interface AdminContent {
   examQuestions: AdminRecord[];
   codingProblems: AdminRecord[];
   testCases: AdminRecord[];
+  concepts: AdminRecord[];
+  conceptExamples: AdminRecord[];
+  conceptQuizQuestions: AdminRecord[];
+  practiceProblems: AdminRecord[];
+  practiceTestCases: AdminRecord[];
+}
+
+interface AdminAnalytics {
+  activeUsers: number;
+  dayDropoff: Array<{ dayNumber: number; completedLearners: number; droppedAfterDay: number }>;
+  averageQuizScore: number;
+  hardestQuestions: Array<{ questionId: string; prompt: string; misses: number }>;
+  examPassRate: number;
 }
 
 const emptyContent: AdminContent = {
@@ -59,6 +79,11 @@ const emptyContent: AdminContent = {
   examQuestions: [],
   codingProblems: [],
   testCases: [],
+  concepts: [],
+  conceptExamples: [],
+  conceptQuizQuestions: [],
+  practiceProblems: [],
+  practiceTestCases: [],
 };
 
 function blankRecord(kind: ResourceKind): AdminRecord {
@@ -74,9 +99,19 @@ function blankRecord(kind: ResourceKind): AdminRecord {
     case "examQuestions":
       return { category: "mcq", prompt: "", options: ["Option A", "Option B", "Option C", "Option D"], correct_answer: "Option A", published: false };
     case "codingProblems":
-      return { day_number: 1, title: "", prompt: "", starter_code: "", position: 1, published: false };
+      return { day_number: 1, title: "", prompt: "", starter_code: "", difficulty: "Easy", input_format: "Read standard input as described in the problem statement.", output_format: "Print the requested result to standard output.", hint_nudge: null, hint_bigger: null, hint_solution: null, position: 1, published: false };
     case "testCases":
-      return { coding_problem_id: null, exam_question_id: null, stdin: "", expected_stdout: "", position: 1 };
+      return { coding_problem_id: null, exam_question_id: null, stdin: "", expected_stdout: "", position: 1, is_visible: false };
+    case "concepts":
+      return { slug: "", title: "", difficulty: "Beginner", track: "core", day_number: 1, summary: "", explanation: "", analogy: "", syntax_code: "", syntax_notes: [], common_mistakes: [], published: false, position: 1 };
+    case "conceptExamples":
+      return { concept_id: "", title: "", code: "", stdin: "", expected_output: "", runnable: true, run_local_note: null, position: 1 };
+    case "conceptQuizQuestions":
+      return { concept_id: "", prompt: "", options: ["Option A", "Option B", "Option C", "Option D"], correct_index: 0, explanation: "", position: 1 };
+    case "practiceProblems":
+      return { slug: "", concept_id: "", track: "core", day_number: 1, title: "", statement: "", input_format: "", output_format: "", constraints: "", difficulty: "Easy", starter_code: "", hint_ladder: ["", "", ""], reference_solution: "", published: false, position: 1 };
+    case "practiceTestCases":
+      return { problem_id: "", stdin: "", expected_stdout: "", is_visible: true, position: 1 };
   }
 }
 
@@ -102,6 +137,7 @@ export default function AdminPanel({ session, onBack }: { session: Session; onBa
   const [editorText, setEditorText] = useState("");
   const [creating, setCreating] = useState(false);
   const [examResults, setExamResults] = useState<Array<AdminRecord & { email: string }>>([]);
+  const [analytics, setAnalytics] = useState<AdminAnalytics | null>(null);
   const [examPage, setExamPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -109,28 +145,64 @@ export default function AdminPanel({ session, onBack }: { session: Session; onBa
   const [message, setMessage] = useState("");
 
   const loadStudents = useCallback(async (page: number) => {
-    const response = await api<{
-      students: StudentSummary[];
-      page: number;
-      nextPage: number | null;
-    }>(session, `/admin/students?page=${page}`);
-    setStudents(response.students);
-    setStudentPage(response.page);
-    setNextStudentPage(response.nextPage);
+    const response = await api<unknown>(session, `/admin/students?page=${page}`);
+    setStudents(normalizeArrayField<StudentSummary>(response, "students"));
+    if (typeof response === "object" && response !== null && !Array.isArray(response)) {
+      const values = response as Record<string, unknown>;
+      setStudentPage(typeof values.page === "number" ? values.page : page);
+      setNextStudentPage(typeof values.nextPage === "number" ? values.nextPage : null);
+    } else {
+      throw new Error("The student list response was incomplete.");
+    }
     setSelectedStudent(null);
   }, [session]);
 
   const loadContent = useCallback(async () => {
-    const response = await api<AdminContent>(session, "/admin/content");
-    setContent(response);
+    const response = await api<unknown>(session, "/admin/content");
+    setContent({
+      days: normalizeArrayField<AdminContent["days"][number]>(response, "days"),
+      lessons: normalizeArrayField<AdminRecord>(response, "lessons"),
+      sections: normalizeArrayField<AdminRecord>(response, "sections"),
+      quizzes: normalizeArrayField<AdminRecord>(response, "quizzes"),
+      questions: normalizeArrayField<AdminRecord>(response, "questions"),
+      examQuestions: normalizeArrayField<AdminRecord>(response, "examQuestions"),
+      codingProblems: normalizeArrayField<AdminRecord>(response, "codingProblems"),
+      testCases: normalizeArrayField<AdminRecord>(response, "testCases"),
+      concepts: normalizeArrayField<AdminRecord>(response, "concepts"),
+      conceptExamples: normalizeArrayField<AdminRecord>(response, "conceptExamples"),
+      conceptQuizQuestions: normalizeArrayField<AdminRecord>(response, "conceptQuizQuestions"),
+      practiceProblems: normalizeArrayField<AdminRecord>(response, "practiceProblems"),
+      practiceTestCases: normalizeArrayField<AdminRecord>(response, "practiceTestCases"),
+    });
   }, [session]);
 
   const loadExamResults = useCallback(async (page: number) => {
-    const response = await api<{
-      results: Array<AdminRecord & { email: string }>;
-    }>(session, `/admin/exam-results?page=${page}`);
-    setExamResults(response.results);
+    const response = await api<unknown>(session, `/admin/exam-results?page=${page}`);
+    setExamResults(normalizeArrayField<AdminRecord & { email: string }>(response, "results").map((result) => {
+      const details = result.details;
+      if (!details || typeof details !== "object" || Array.isArray(details)) return result;
+      return {
+        ...result,
+        details: {
+          ...details,
+          sections: normalizeArrayField(details, "sections"),
+        },
+      };
+    }));
     setExamPage(page);
+  }, [session]);
+
+  const loadAnalytics = useCallback(async () => {
+    const response = await api<unknown>(session, "/admin/analytics");
+    if (!response || typeof response !== "object" || Array.isArray(response)) {
+      throw new Error("The analytics response was incomplete.");
+    }
+    const values = response as Record<string, unknown>;
+    setAnalytics({
+      ...(values as unknown as AdminAnalytics),
+      dayDropoff: normalizeArrayField(values, "dayDropoff"),
+      hardestQuestions: normalizeArrayField(values, "hardestQuestions"),
+    });
   }, [session]);
 
   const runLoad = useCallback(async () => {
@@ -140,12 +212,13 @@ export default function AdminPanel({ session, onBack }: { session: Session; onBa
       if (tab === "students") await loadStudents(studentPage);
       if (tab === "content") await loadContent();
       if (tab === "exam-results") await loadExamResults(examPage);
+      if (tab === "analytics") await loadAnalytics();
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Could not load the admin workspace.");
     } finally {
       setLoading(false);
     }
-  }, [examPage, loadContent, loadExamResults, loadStudents, studentPage, tab]);
+  }, [examPage, loadAnalytics, loadContent, loadExamResults, loadStudents, studentPage, tab]);
 
   useEffect(() => { void runLoad(); }, [runLoad]);
 
@@ -165,7 +238,22 @@ export default function AdminPanel({ session, onBack }: { session: Session; onBa
     setBusy(true);
     setError("");
     try {
-      setSelectedStudent(await api<StudentDetails>(session, `/admin/students/${studentId}/progress`));
+      const response = await api<unknown>(session, `/admin/students/${studentId}/progress`);
+      if (!response || typeof response !== "object" || Array.isArray(response)) {
+        throw new Error("The student progress response was incomplete.");
+      }
+      const values = response as Record<string, unknown>;
+      const streak = values.streak && typeof values.streak === "object" && !Array.isArray(values.streak)
+        ? values.streak
+        : null;
+      if (!streak) throw new Error("The student progress response was missing streak data.");
+      setSelectedStudent({
+        ...(values as unknown as StudentDetails),
+        dayProgress: normalizeArrayField(values, "dayProgress"),
+        quizAttempts: normalizeArrayField(values, "quizAttempts"),
+        codingAttempts: normalizeArrayField(values, "codingAttempts"),
+        streak: streak as StudentDetails["streak"],
+      });
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Could not load student progress.");
     } finally {
@@ -177,7 +265,7 @@ export default function AdminPanel({ session, onBack }: { session: Session; onBa
     const student = selectedStudent?.student;
     if (!student) return;
     const confirmed = window.confirm(
-      `Reset all learning, practice, and exam history for ${student.email}? This also deletes any issued certificate and cannot be undone.`,
+      `Reset all learning, practice, exam, and motivation history for ${student.email}? This also deletes any issued certificate and cannot be undone.`,
     );
     if (!confirmed) return;
     setBusy(true);
@@ -185,7 +273,7 @@ export default function AdminPanel({ session, onBack }: { session: Session; onBa
     setMessage("");
     try {
       await api(session, `/admin/students/${student.id}/reset`, { method: "POST" });
-      setMessage(`Learning and practice history, exam attempt, and certificates reset for ${student.email}.`);
+      setMessage(`Learning, practice, exam, XP, badges, streaks, goals, hints, revision, mini projects, and certificates reset for ${student.email}.`);
       await Promise.all([loadStudents(studentPage), openStudent(student.id)]);
     } catch (resetError) {
       setError(resetError instanceof Error ? resetError.message : "Could not reset student progress.");
@@ -258,6 +346,7 @@ export default function AdminPanel({ session, onBack }: { session: Session; onBa
         <button className={tab === "students" ? "admin-tab active" : "admin-tab"} onClick={() => setTab("students")}>Students</button>
         <button className={tab === "content" ? "admin-tab active" : "admin-tab"} onClick={() => setTab("content")}>Learning content</button>
         <button className={tab === "exam-results" ? "admin-tab active" : "admin-tab"} onClick={() => setTab("exam-results")}>Exam results</button>
+        <button className={tab === "analytics" ? "admin-tab active" : "admin-tab"} onClick={() => setTab("analytics")}>Analytics</button>
       </nav>
       {error && <div className="notice error-notice" role="alert">{error}</div>}
       {message && <div className="notice success-notice" role="status">{message}</div>}
@@ -273,7 +362,7 @@ export default function AdminPanel({ session, onBack }: { session: Session; onBa
                     <tbody>{students.map((student) => (
                       <tr key={student.id}>
                         <td><strong>{student.displayName || student.email || "Unnamed user"}</strong><small>{student.email} · {student.role}</small></td>
-                        <td>{student.completedDays}/14 days · {student.courseProgressPercent}%</td>
+                        <td>{student.completedDays}/{LEARNING_DAYS} days · {student.courseProgressPercent}%</td>
                         <td>{student.examScore === null ? student.examStatus : `${student.examScore}/100`}</td>
                         <td><button className="quiet-button" onClick={() => void openStudent(student.id)}>Details</button></td>
                       </tr>
@@ -302,7 +391,7 @@ export default function AdminPanel({ session, onBack }: { session: Session; onBa
                       <span>Exam<strong>{selectedStudent.exam?.score ?? selectedStudent.exam?.state ?? "Not started"}</strong></span>
                     </div>
                     <div className="admin-reset-warning">
-                      <p>Reset clears course progress, practice submissions, quiz/coding history, exam attempt, and issued certificates. The operation is audited and cannot be undone.</p>
+                      <p>Reset clears course progress, practice submissions, quiz/coding history, exam attempt, XP, badges, streaks, goals, hints, revision cards, mini-project submissions, and issued certificates. The operation is audited and cannot be undone.</p>
                       <button className="danger-button" disabled={busy || selectedStudent.student.role !== "student"} onClick={() => void resetStudent()}>
                         {busy ? "Working…" : "Reset all progress"}
                       </button>
@@ -342,6 +431,7 @@ export default function AdminPanel({ session, onBack }: { session: Session; onBa
                 {creating || selectedRecord ? (
                   <>
                     <p className="muted">Edit the JSON fields. IDs and timestamps are managed by the server.</p>
+                    {activeResource.key === "practiceProblems" && <p className="muted">Reference solutions are write-only and are never returned to the browser. Add or replace `reference_solution` in the JSON when needed.</p>}
                     <textarea className="admin-json-input" value={editorText} onChange={(event) => setEditorText(event.target.value)} spellCheck={false} />
                     <button className="primary-button" onClick={() => void saveRecord()} disabled={busy}>{busy ? "Saving…" : "Save content"}</button>
                   </>
@@ -374,6 +464,37 @@ export default function AdminPanel({ session, onBack }: { session: Session; onBa
                 <button className="secondary-button compact" disabled={examPage <= 1} onClick={() => setExamPage((page) => page - 1)}>Previous</button>
                 <button className="secondary-button compact" disabled={examResults.length < 100} onClick={() => setExamPage((page) => page + 1)}>Next</button>
               </div>
+            </section>
+          )}
+          {tab === "analytics" && analytics && (
+            <section className="admin-analytics">
+              <div className="dashboard-stat-grid">
+                <article className="glass-card stat-card"><span className="stat-label">Active learners · 7 days</span><strong className="analytics-value">{analytics.activeUsers}</strong></article>
+                <article className="glass-card stat-card"><span className="stat-label">Average quiz score</span><strong className="analytics-value">{analytics.averageQuizScore}%</strong></article>
+                <article className="glass-card stat-card"><span className="stat-label">Final exam pass rate</span><strong className="analytics-value">{analytics.examPassRate}%</strong></article>
+              </div>
+              <section className="glass-card admin-panel-card">
+                <div className="section-title-row"><h2>Day-wise drop-off</h2><span className="small-muted">Learners complete → stop before next day</span></div>
+                <div className="analytics-day-grid">
+                  {analytics.dayDropoff.map((day) => (
+                    <article key={day.dayNumber}>
+                      <span>Day {String(day.dayNumber).padStart(2, "0")}</span>
+                      <strong>{day.completedLearners} completed</strong>
+                      <small>{day.droppedAfterDay} drop-off</small>
+                    </article>
+                  ))}
+                </div>
+              </section>
+              <section className="glass-card admin-panel-card">
+                <div className="section-title-row"><h2>Hardest questions</h2><span className="small-muted">Most often missed</span></div>
+                {analytics.hardestQuestions.length ? (
+                  <ol className="hardest-question-list">
+                    {analytics.hardestQuestions.map((question) => (
+                      <li key={question.questionId}><span>{question.prompt}</span><strong>{question.misses} misses</strong></li>
+                    ))}
+                  </ol>
+                ) : <p className="muted">No revision data is available yet.</p>}
+              </section>
             </section>
           )}
         </>

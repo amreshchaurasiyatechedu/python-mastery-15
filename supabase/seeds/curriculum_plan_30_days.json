@@ -1,0 +1,498 @@
+{
+  "version": 2,
+  "days": [
+    {
+      "dayNumber": 1, "week": 1, "title": "Python and Your First Program",
+      "summary": "Meet Python, set up a local editor, and run a first print() program.",
+      "goal": "Install and run Python, then explain what your first script does.",
+      "build": "A short welcome message you can run in a terminal.",
+      "concepts": ["python-overview-install", "python-syntax-comments"],
+      "examples": ["python-overview-install"],
+      "challengeConcepts": ["python-overview-install"],
+      "sourceDays": [1],
+      "sections": ["What Python does", "Set up Python and VS Code", "Run a first script", "Print clear output"],
+      "assignment": {
+        "title": "Make a welcome program",
+        "prompt": "Create a short script that prints a welcome message on two lines. Add a comment that tells a reader what the script does.",
+        "checklist": ["The output has two readable lines.", "A comment describes the script.", "The script runs without an error."],
+        "cheatSheet": "print('Hello')\n# A comment explains code\nname = 'Ari'\nprint(f'Hello, {name}!')"
+      }
+    },
+    {
+      "dayNumber": 2, "week": 1, "title": "Syntax, Indentation, and Names",
+      "summary": "Read Python statements, use indentation and comments, and follow identifier rules.",
+      "goal": "Write clean, valid Python statements with meaningful names.",
+      "build": "A small script with readable names and properly indented blocks.",
+      "concepts": ["python-syntax-comments", "python-print-variables-types"],
+      "examples": ["python-syntax-comments"],
+      "challengeConcepts": ["python-syntax-comments", "python-print-variables-types"],
+      "sourceDays": [1],
+      "sections": ["Statements and keywords", "Indentation and comments", "Identifiers and naming rules", "Readability checks"],
+      "assignment": {
+        "title": "Clean up a short script",
+        "prompt": "Rewrite a short script with unclear variable names. Use snake_case names, add one useful comment, and keep each block consistently indented.",
+        "checklist": ["Names follow Python identifier rules.", "Indentation is consistent.", "The comment adds useful context."],
+        "cheatSheet": "user_name = 'Ari'  # snake_case\nif user_name:\n    print(user_name)\n# Keywords such as if and for cannot be identifiers."
+      }
+    },
+    {
+      "dayNumber": 3, "week": 1, "title": "Variables and Data Types",
+      "summary": "Store values in names, recognize core Python types, and inspect values with type().",
+      "goal": "Choose suitable names and identify str, int, float, and bool values.",
+      "build": "A profile card made from variables of several types.",
+      "concepts": ["python-print-variables-types"],
+      "examples": ["python-print-variables-types"],
+      "challengeConcepts": ["python-print-variables-types"],
+      "sourceDays": [1],
+      "sections": ["Names and values", "Core built-in types", "Constants by convention", "Inspect a value with type()"],
+      "assignment": {
+        "title": "Create a learner profile",
+        "prompt": "Store a learner name, completed lesson count, study time, and enrollment status in variables. Print a readable summary and inspect one value with type().",
+        "checklist": ["Text, whole-number, decimal, and Boolean values are represented correctly.", "Names describe their values.", "The summary is readable."],
+        "cheatSheet": "name = 'Ari'      # str\nlessons = 3      # int\nhours = 1.5      # float\nenrolled = True  # bool\nprint(type(hours))"
+      }
+    },
+    {
+      "dayNumber": 4, "week": 1, "title": "Input, Conversion, and f-Strings",
+      "summary": "Read text from input(), convert it intentionally, and format helpful output.",
+      "goal": "Turn user input into the right type and present the result clearly.",
+      "build": "A small program that reads a name and a number, then prints a formatted line.",
+      "concepts": ["input-conversion", "python-print-variables-types"],
+      "examples": ["input-conversion"],
+      "challengeConcepts": ["input-conversion"],
+      "sourceDays": [2],
+      "sections": ["Read text with input()", "Convert values at the boundary", "Format output with f-strings", "Handle invalid assumptions"],
+      "assignment": {
+        "title": "Build a personalized message",
+        "prompt": "Read a name and a whole number on separate lines. Print one f-string that includes the name and the number increased by one.",
+        "checklist": ["input() is used for both values.", "The number is converted before arithmetic.", "The output is one clearly formatted line."],
+        "cheatSheet": "name = input()\ncount = int(input())\nprice = float(input())\nprint(f'{name}: {count + 1}')"
+      }
+    },
+    {
+      "dayNumber": 5, "week": 1, "title": "Arithmetic and Comparison Operators",
+      "summary": "Calculate with arithmetic and assignment operators, then compare values.",
+      "goal": "Choose operators that match a calculation and verify boundary comparisons.",
+      "build": "A simple receipt total with a clear comparison result.",
+      "concepts": ["operators-expressions", "assignment-operators"],
+      "examples": ["operators-expressions"],
+      "challengeConcepts": ["operators-expressions", "assignment-operators"],
+      "sourceDays": [2],
+      "sections": ["Arithmetic operators", "Assignment and augmented assignment", "Comparison operators", "Order of operations"],
+      "assignment": {
+        "title": "Calculate a mini receipt",
+        "prompt": "Read a price and quantity. Calculate the subtotal, apply a 10% discount when the subtotal is at least 50, and print the final amount to two decimal places.",
+        "checklist": ["Arithmetic and comparisons are used correctly.", "The discount condition includes the exact boundary.", "The amount is formatted to two decimal places."],
+        "cheatSheet": "total += amount\nsubtotal = price * quantity\neligible = subtotal >= 50\nfinal = subtotal * 0.9 if eligible else subtotal\nprint(f'{final:.2f}')"
+      }
+    },
+    {
+      "dayNumber": 6, "week": 1, "title": "Logic, Bitwise, Membership, and Identity",
+      "summary": "Combine conditions and distinguish value comparisons from membership and identity checks.",
+      "goal": "Select the right operator and use parentheses to make precedence clear.",
+      "build": "A rule checker that combines several independent conditions.",
+      "concepts": ["logical-operators", "membership-identity-operators"],
+      "examples": ["logical-operators"],
+      "challengeConcepts": ["logical-operators", "membership-identity-operators"],
+      "sourceDays": [2],
+      "sections": ["and, or, and not", "Bitwise operators on integer bits", "Membership with in", "Identity with is and precedence"],
+      "assignment": {
+        "title": "Write a rule checker",
+        "prompt": "Read an age and a membership word. Print whether the person qualifies under a rule that requires age at least 18 and membership set to yes. Add a separate membership test using in.",
+        "checklist": ["Conditions are grouped clearly.", "Value comparison uses == or >=.", "Membership and identity are not confused."],
+        "cheatSheet": "allowed = age >= 18 and member == 'yes'\nfound = 'py' in 'python'\nmask = 0b1101 & 0b0101\nsame_object = left is right"
+      }
+    },
+    {
+      "dayNumber": 7, "week": 2, "title": "if, elif, else, and Nested Conditions",
+      "summary": "Choose between branches, order conditions carefully, and make nested decisions readable.",
+      "goal": "Translate a written rule into clear conditional branches.",
+      "build": "A score labeler that handles boundaries and special cases.",
+      "concepts": ["conditionals", "nested-conditionals"],
+      "examples": ["conditionals"],
+      "challengeConcepts": ["conditionals", "nested-conditionals"],
+      "sourceDays": [3],
+      "sections": ["Start a decision with if", "Add elif and else", "Nest a decision only when useful", "Test branch boundaries"],
+      "assignment": {
+        "title": "Label a score",
+        "prompt": "Read a score from 0 to 100. Print a grade using ordered if/elif branches and handle an invalid range with a separate message.",
+        "checklist": ["The most specific threshold is checked first.", "All valid ranges are covered.", "Boundary scores are tested."],
+        "cheatSheet": "if score >= 90:\n    grade = 'A'\nelif score >= 80:\n    grade = 'B'\nelse:\n    grade = 'Keep practicing'"
+      }
+    },
+    {
+      "dayNumber": 8, "week": 2, "title": "Short-Hand Conditions and match-case",
+      "summary": "Use a conditional expression for a simple choice and match-case for clear fixed alternatives.",
+      "goal": "Choose a compact conditional form without making the code harder to read.",
+      "build": "A command menu that responds to a small set of exact choices.",
+      "concepts": ["conditional-expressions", "match-case"],
+      "examples": ["conditional-expressions"],
+      "challengeConcepts": ["conditional-expressions", "match-case"],
+      "sourceDays": [3],
+      "sections": ["Short-hand if expressions", "Ternary expression shape", "Select fixed values with match-case", "When a full if block is clearer"],
+      "assignment": {
+        "title": "Create a command menu",
+        "prompt": "Read one command such as start, help, or quit. Use match-case to print a response for each option and a default response for unknown commands.",
+        "checklist": ["Each fixed command has a case.", "The default case handles unknown input.", "The code remains easy to scan."],
+        "cheatSheet": "label = 'adult' if age >= 18 else 'minor'\nmatch command:\n    case 'start': print('Starting')\n    case 'quit': print('Goodbye')\n    case _: print('Unknown command')"
+      }
+    },
+    {
+      "dayNumber": 9, "week": 2, "title": "for Loops and range()",
+      "summary": "Repeat a task over a sequence or a numeric range without copying statements.",
+      "goal": "Choose range() boundaries deliberately and process each loop item.",
+      "build": "A number summary calculated from a range of input values.",
+      "concepts": ["for-range"],
+      "examples": ["for-range"],
+      "challengeConcepts": ["for-range"],
+      "sourceDays": [4],
+      "sections": ["Iterate over a sequence", "Build ranges with range()", "Track a running total", "Avoid off-by-one errors"],
+      "assignment": {
+        "title": "Summarize a range",
+        "prompt": "Read a positive integer n. Use a for loop and range() to print the sum of the integers from 1 through n.",
+        "checklist": ["The loop visits both endpoints as required.", "The running total starts at zero.", "Input is handled as an integer."],
+        "cheatSheet": "for item in items:\n    print(item)\nfor number in range(1, n + 1):\n    total += number\nprint(total)"
+      }
+    },
+    {
+      "dayNumber": 10, "week": 2, "title": "while Loops and Loop Control",
+      "summary": "Repeat while a condition is true, control loop exits, and understand loop else.",
+      "goal": "Write loops that make progress and stop for a clear reason.",
+      "build": "A small number-processing program with deliberate loop control.",
+      "concepts": ["while-loops", "loop-controls-nesting"],
+      "examples": ["while-loops"],
+      "challengeConcepts": ["while-loops", "loop-controls-nesting"],
+      "sourceDays": [4],
+      "sections": ["Repeat with while", "Make progress toward stopping", "break, continue, and pass", "Nested loops and loop else"],
+      "assignment": {
+        "title": "Process digits safely",
+        "prompt": "Read a non-negative integer and use a while loop to count its digits. Handle zero as a one-digit number.",
+        "checklist": ["The loop condition eventually becomes false.", "Each iteration updates the value.", "Zero is handled explicitly."],
+        "cheatSheet": "while condition:\n    # update state so the loop can stop\n    ...\nif should_skip:\n    continue\nif should_stop:\n    break"
+      }
+    },
+    {
+      "dayNumber": 11, "week": 2, "title": "Checkpoint 1: Days 1–10",
+      "summary": "Review the first ten days with mixed practice and a timed knowledge check.",
+      "goal": "Connect the first ten days into one reliable foundation.",
+      "build": "A short mixed-skill review plan and a timed checkpoint result.",
+      "concepts": [],
+      "examples": ["python-print-variables-types"],
+      "challengeConcepts": ["python-overview-install", "python-syntax-comments", "input-conversion", "operators-expressions", "conditionals", "for-range", "while-loops"],
+      "sourceDays": [1, 2, 3, 4],
+      "sections": [],
+      "assignment": {
+        "title": "Write a foundation reflection",
+        "prompt": "Choose one mistake you corrected during Days 1–10. Explain the cause, write a corrected example, and list one boundary test you would add.",
+        "checklist": ["The mistake is specific.", "The corrected code is included.", "A useful test case is named."],
+        "cheatSheet": "Read input -> convert type -> calculate -> format output\nCheck boundaries and branch order\nUse range(start, stop) where stop is excluded\nMake every while loop progress toward stopping"
+      }
+    },
+    {
+      "dayNumber": 12, "week": 3, "title": "Strings and Text Processing",
+      "summary": "Index, slice, format, and transform text with common string methods.",
+      "goal": "Process text safely while remembering that strings are immutable.",
+      "build": "A cleaned-up text label with a predictable format.",
+      "concepts": ["strings-methods-slicing-formatting"],
+      "examples": ["strings-methods-slicing-formatting"],
+      "challengeConcepts": ["strings-methods-slicing-formatting"],
+      "sourceDays": [5],
+      "sections": ["Index and slice text", "Use common string methods", "Format text and escape characters", "Raw strings and docstrings"],
+      "assignment": {
+        "title": "Clean a text label",
+        "prompt": "Read a line containing extra spaces and mixed-case text. Strip the outer spaces, normalize the case, and print the cleaned value and its length.",
+        "checklist": ["The original string is not assumed to mutate.", "A string method result is stored or printed.", "The length matches the cleaned value."],
+        "cheatSheet": "text = input().strip()\nclean = text.lower()\npart = text[1:4]\nprint(f'{clean} ({len(clean)})')\npath = r'C:\\\\new\\\\file.txt'"
+      }
+    },
+    {
+      "dayNumber": 13, "week": 3, "title": "Lists, Methods, and Sorting",
+      "summary": "Store ordered collections, update them with list methods, and sort with a key.",
+      "goal": "Choose a list operation that matches the intended update or ordering.",
+      "build": "A sorted list of records with a clear tie-breaking rule.",
+      "concepts": ["lists-and-methods", "sorting-and-iteration-tools"],
+      "examples": ["lists-and-methods"],
+      "challengeConcepts": ["lists-and-methods", "sorting-and-iteration-tools"],
+      "sourceDays": [6],
+      "sections": ["Create and index a list", "Add, remove, and update items", "Sort in place or create a sorted copy", "Sort records with key"],
+      "assignment": {
+        "title": "Sort a small score board",
+        "prompt": "Read several name-and-score pairs. Store them in a list and print them ordered from highest score to lowest, using the name as a tie-breaker.",
+        "checklist": ["Related values stay together.", "The sort key expresses the requested order.", "Equal scores are handled consistently."],
+        "cheatSheet": "items.append(value)\nlast = items.pop()\nitems.sort(key=str.lower)\nordered = sorted(records, key=lambda row: (-row[1], row[0]))"
+      }
+    },
+    {
+      "dayNumber": 14, "week": 3, "title": "Comprehensions, Nested Lists, and Matrices",
+      "summary": "Build collections with comprehensions and represent rows and columns as nested lists.",
+      "goal": "Transform a collection clearly and index a two-dimensional structure.",
+      "build": "A compact matrix summary with row-level results.",
+      "concepts": ["list-slicing", "nested-lists-matrices", "comprehensions"],
+      "examples": ["nested-lists-matrices"],
+      "challengeConcepts": ["list-slicing", "nested-lists-matrices", "comprehensions"],
+      "sourceDays": [6, 11],
+      "sections": ["Slice a sequence", "Read rows and columns", "Build a comprehension", "Choose clarity over cleverness"],
+      "assignment": {
+        "title": "Summarize a small matrix",
+        "prompt": "Read a rectangular grid of integers. Print the sum of each row on its own line, then print a list of the row sums.",
+        "checklist": ["Rows and columns are indexed consistently.", "The grid dimensions are respected.", "The output format is exact."],
+        "cheatSheet": "first_three = values[:3]\ncell = matrix[row][column]\nrow_sums = [sum(row) for row in matrix]\nflat = [value for row in matrix for value in row]"
+      }
+    },
+    {
+      "dayNumber": 15, "week": 3, "title": "Tuples and Sets",
+      "summary": "Use tuples for fixed grouped values and sets for unique membership and set operations.",
+      "goal": "Select a collection based on ordering, mutability, and uniqueness.",
+      "build": "A compact report of unique values and shared items.",
+      "concepts": ["tuples", "sets"],
+      "examples": ["tuples"],
+      "challengeConcepts": ["tuples", "sets"],
+      "sourceDays": [7],
+      "sections": ["Pack and unpack tuples", "Use immutable grouped values", "Remove duplicates with a set", "Compare sets"],
+      "assignment": {
+        "title": "Compare two groups",
+        "prompt": "Read two lines of names separated by spaces. Print the names appearing in both groups and the names appearing in either group, sorted alphabetically.",
+        "checklist": ["Inputs become collections of names.", "Set intersection and union are used correctly.", "Output order is made explicit."],
+        "cheatSheet": "point = (x, y)\nx_value, y_value = point\nshared = set(a) & set(b)\nall_names = set(a) | set(b)"
+      }
+    },
+    {
+      "dayNumber": 16, "week": 3, "title": "Dictionaries",
+      "summary": "Store key-value relationships and update, retrieve, and count values with dictionaries.",
+      "goal": "Choose keys that identify values and handle missing keys deliberately.",
+      "build": "A frequency table from a line of input.",
+      "concepts": ["dictionaries", "comprehensions"],
+      "examples": ["dictionaries"],
+      "challengeConcepts": ["dictionaries", "comprehensions"],
+      "sourceDays": [7],
+      "sections": ["Create key-value mappings", "Read and update values", "Count frequencies", "Choose get() or explicit membership"],
+      "assignment": {
+        "title": "Count word frequencies",
+        "prompt": "Read a line of words and print each distinct word with its count, ordered alphabetically.",
+        "checklist": ["A dictionary stores each count.", "Repeated words increment the count.", "Output has a predictable order."],
+        "cheatSheet": "counts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\nfor key in sorted(counts):\n    print(key, counts[key])"
+      }
+    },
+    {
+      "dayNumber": 17, "week": 4, "title": "Functions: def, Parameters, and return",
+      "summary": "Package reusable logic into functions with clear inputs and return values.",
+      "goal": "Separate a calculation from input/output and test it with several arguments.",
+      "build": "A reusable function for a small calculation.",
+      "concepts": ["functions-basics"],
+      "examples": ["functions-basics"],
+      "challengeConcepts": ["functions-basics"],
+      "sourceDays": [8],
+      "sections": ["Define a function with def", "Pass information with parameters", "Return a value", "Keep input/output at the edges"],
+      "assignment": {
+        "title": "Write a reusable calculator",
+        "prompt": "Write a function that accepts a price and quantity and returns the total. Call it for at least three cases and print each result.",
+        "checklist": ["The function has parameters.", "It returns instead of only printing.", "Multiple calls reuse the same logic."],
+        "cheatSheet": "def total(price, quantity):\n    return price * quantity\nresult = total(2.5, 4)\nprint(result)"
+      }
+    },
+    {
+      "dayNumber": 18, "week": 4, "title": "Flexible Arguments, Scope, and lambda",
+      "summary": "Use default and keyword arguments, understand local scope, and recognize lambda expressions.",
+      "goal": "Make function calls readable and avoid surprising shared state.",
+      "build": "A small configurable formatter with a reusable sort key.",
+      "concepts": ["function-arguments", "function-scope-lambda"],
+      "examples": ["function-arguments"],
+      "challengeConcepts": ["function-arguments", "function-scope-lambda"],
+      "sourceDays": [8],
+      "sections": ["Default and keyword arguments", "*args and **kwargs", "Local and global scope", "lambda and higher-order functions"],
+      "assignment": {
+        "title": "Build a configurable formatter",
+        "prompt": "Write a function with a default separator and keyword arguments for two values. Add a lambda key that sorts a list of strings by length.",
+        "checklist": ["Optional parameters have useful defaults.", "Keyword arguments make the call readable.", "The lambda stays short and understandable."],
+        "cheatSheet": "def join_values(*values, sep=', '):\n    return sep.join(values)\nkey = lambda text: len(text)\nsorted(words, key=key)"
+      }
+    },
+    {
+      "dayNumber": 19, "week": 4, "title": "Recursion and Built-in Iteration Tools",
+      "summary": "Trace a recursive base case and use built-ins such as map, filter, zip, and enumerate.",
+      "goal": "Choose between a simple loop, a built-in iterator tool, and recursion.",
+      "build": "A transformed collection with paired or indexed values.",
+      "concepts": ["recursion-number-algorithms", "sorting-and-iteration-tools"],
+      "examples": ["sorting-and-iteration-tools"],
+      "challengeConcepts": ["recursion-number-algorithms", "sorting-and-iteration-tools", "function-scope-lambda"],
+      "sourceDays": [8, 11],
+      "sections": ["Base cases and recursive steps", "Trace a recursive call", "Pair and index data with zip/enumerate", "Transform and filter values"],
+      "assignment": {
+        "title": "Transform paired data",
+        "prompt": "Read two equal-length lists of values. Use zip() to pair them and enumerate() to print each pair with a one-based row number.",
+        "checklist": ["zip() pairs corresponding items.", "enumerate() supplies an index.", "The displayed numbering starts at one."],
+        "cheatSheet": "for index, value in enumerate(values, start=1):\n    print(index, value)\npaired = list(zip(names, scores))\nfiltered = list(filter(predicate, values))\ntransformed = list(map(function, values))"
+      }
+    },
+    {
+      "dayNumber": 20, "week": 4, "title": "Checkpoint 2: Days 11–19",
+      "summary": "Review text, collections, functions, and iteration with mixed practice and a timed test.",
+      "goal": "Connect data structures and reusable functions to solve a new problem.",
+      "build": "A short review plan and a timed checkpoint result.",
+      "concepts": [],
+      "examples": ["dictionaries"],
+      "challengeConcepts": ["strings-methods-slicing-formatting", "lists-and-methods", "tuples", "dictionaries", "functions-basics", "function-arguments", "recursion-number-algorithms"],
+      "sourceDays": [5, 6, 7, 8, 11],
+      "sections": [],
+      "assignment": {
+        "title": "Explain a collection choice",
+        "prompt": "Choose a small problem from Days 11–19. Explain which collection and function design you chose, then name one edge case and how you would test it.",
+        "checklist": ["The problem is concrete.", "The collection choice is justified.", "An edge case and test are included."],
+        "cheatSheet": "Use list for ordered mutable items; tuple for fixed groups; set for uniqueness; dict for key-value lookup.\nKeep functions focused and return values for reuse.\nTest empty input, duplicates, and boundaries."
+      }
+    },
+    {
+      "dayNumber": 21, "week": 4, "title": "Pattern Programming",
+      "summary": "Use nested loops and spacing rules to print star, number, pyramid, and diamond patterns.",
+      "goal": "Translate a visual pattern into row and column rules.",
+      "build": "A centered text pattern with predictable spacing.",
+      "concepts": ["pattern-star-number", "pattern-pyramid-diamond"],
+      "examples": ["pattern-pyramid-diamond"],
+      "challengeConcepts": ["pattern-star-number", "pattern-pyramid-diamond"],
+      "sourceDays": [10],
+      "sections": ["Describe the rows first", "Use nested loops for columns", "Calculate spaces and symbols", "Check small and odd-sized patterns"],
+      "assignment": {
+        "title": "Print a centered pyramid",
+        "prompt": "Read a positive height and print a centered pyramid of stars. Each row has one more star than the previous row and no trailing spaces.",
+        "checklist": ["Each row has the correct number of symbols.", "Leading spaces center each row.", "The last row has no extra trailing spaces."],
+        "cheatSheet": "for row in range(height):\n    spaces = height - row - 1\n    stars = 2 * row + 1\n    print(' ' * spaces + '*' * stars)"
+      }
+    },
+    {
+      "dayNumber": 22, "week": 5, "title": "Classic Number Problems",
+      "summary": "Practice factorial, prime, Fibonacci, palindrome, Armstrong, GCD, and LCM problems.",
+      "goal": "Turn a mathematical definition into steps and test important edge cases.",
+      "build": "A small number-property checker with clearly separated functions.",
+      "concepts": ["recursion-number-algorithms", "gcd-lcm"],
+      "examples": ["gcd-lcm"],
+      "challengeConcepts": ["recursion-number-algorithms", "gcd-lcm"],
+      "sourceDays": [8, 11],
+      "sections": ["Factorial and Fibonacci", "Prime and Armstrong checks", "Palindrome and digit logic", "GCD and LCM"],
+      "assignment": {
+        "title": "Build a number-property report",
+        "prompt": "Read a non-negative integer. Report whether it is prime, a palindrome, and an Armstrong number using separate helper functions where appropriate.",
+        "checklist": ["Each property has a clear rule.", "Small boundary values are handled.", "The output labels are consistent."],
+        "cheatSheet": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return abs(a)\nlcm = abs(a * b) // gcd(a, b) if a and b else 0"
+      }
+    },
+    {
+      "dayNumber": 23, "week": 5, "title": "Searching and Complexity",
+      "summary": "Compare linear and binary search, introduce growth rates, and use two pointers when appropriate.",
+      "goal": "Choose a search strategy based on input order and problem constraints.",
+      "build": "A search function that reports a found position or a clear not-found result.",
+      "concepts": ["searching-linear-binary", "algorithm-complexity"],
+      "examples": ["searching-linear-binary"],
+      "challengeConcepts": ["searching-linear-binary", "algorithm-complexity"],
+      "sourceDays": [11, 13],
+      "sections": ["Scan with linear search", "Use binary search on sorted data", "Introduce time complexity", "Recognize two-pointer patterns"],
+      "assignment": {
+        "title": "Compare two search methods",
+        "prompt": "Implement linear search and binary search for a sorted list. Return the first matching index or -1, and explain why binary search needs sorted input.",
+        "checklist": ["Both methods return the same result.", "Not-found input returns -1.", "The sorted-input requirement is stated."],
+        "cheatSheet": "Linear search: O(n)\nBinary search: O(log n), requires sorted input\nTwo pointers: move left/right indices using a clear invariant"
+      }
+    },
+    {
+      "dayNumber": 24, "week": 5, "title": "Sorting Algorithms",
+      "summary": "Trace bubble, selection, and insertion sort, then preview merge sort and quick sort.",
+      "goal": "Explain what a sorting pass does and compare simple and divide-and-conquer approaches.",
+      "build": "A traceable sort that returns values in nondecreasing order.",
+      "concepts": ["elementary-sorts", "merge-sort", "quick-sort"],
+      "examples": ["elementary-sorts"],
+      "challengeConcepts": ["elementary-sorts", "merge-sort", "quick-sort", "algorithm-complexity"],
+      "sourceDays": [13],
+      "sections": ["Bubble, selection, and insertion sort", "Trace swaps and insertion", "Merge sort by splitting and merging", "Quick sort and partitioning"],
+      "assignment": {
+        "title": "Trace a sorting pass",
+        "prompt": "Choose a short list with duplicates. Show the list after one pass of bubble sort, then write a function that returns a sorted copy.",
+        "checklist": ["The pass is traced accurately.", "The original list is preserved if required.", "Duplicate values remain present."],
+        "cheatSheet": "ordered = sorted(values)\nvalues.sort(key=key_function)\nStable sorting keeps equal-key items in their original relative order."
+      }
+    },
+    {
+      "dayNumber": 25, "week": 5, "title": "Modules, pip, and Virtual Environments",
+      "summary": "Import useful standard-library modules and manage project dependencies with pip and virtual environments.",
+      "goal": "Keep project dependencies isolated and choose an appropriate standard-library tool.",
+      "build": "A small script that uses a standard-library module and a documented local setup.",
+      "concepts": ["standard-library-toolkit", "pip-and-virtual-environments"],
+      "examples": ["standard-library-toolkit", "pip-and-virtual-environments"],
+      "challengeConcepts": ["standard-library-toolkit", "pip-and-virtual-environments"],
+      "sourceDays": [9],
+      "sections": ["Import a module", "Use math, random, and datetime", "Install a package with pip", "Create and activate a virtual environment"],
+      "assignment": {
+        "title": "Prepare a small Python project",
+        "prompt": "Create a short script that uses one standard-library module. Write the PowerShell commands to create and activate a virtual environment, install one package, and record the dependency.",
+        "checklist": ["The import is used for a real task.", "The environment is project-local.", "The setup commands are Windows PowerShell friendly."],
+        "cheatSheet": "python -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npython -m pip install PACKAGE\npython -m pip freeze > requirements.txt\nimport math"
+      }
+    },
+    {
+      "dayNumber": 26, "week": 5, "title": "Files, CSV/JSON, and Exceptions",
+      "summary": "Handle common exceptions and read or write text, CSV, and JSON files locally.",
+      "goal": "Choose a safe file format and handle expected errors explicitly.",
+      "build": "A small data report that can be run locally with a sample file.",
+      "concepts": ["errors-and-exceptions", "text-file-handling", "csv-and-json"],
+      "examples": ["errors-and-exceptions", "text-file-handling"],
+      "challengeConcepts": ["errors-and-exceptions", "text-file-handling", "csv-and-json"],
+      "sourceDays": [9, 10],
+      "sections": ["Handle expected exceptions", "Raise a clear error", "Read and write text safely", "Exchange structured data with CSV and JSON"],
+      "assignment": {
+        "title": "Create a local data summary",
+        "prompt": "Write a local-only program that reads a small CSV file, handles a missing file with a helpful message, and writes a JSON summary. Do not rely on a browser filesystem.",
+        "checklist": ["The file is opened with an explicit encoding.", "Expected exceptions are handled narrowly.", "JSON output is valid and readable."],
+        "cheatSheet": "with open(path, encoding='utf-8') as file:\n    text = file.read()\ntry:\n    value = int(raw)\nexcept ValueError:\n    print('Enter a whole number')\nimport csv, json"
+      }
+    },
+    {
+      "dayNumber": 27, "week": 6, "title": "OOP Basics: Classes and Inheritance",
+      "summary": "Group state and behavior in classes, create objects, and recognize simple inheritance.",
+      "goal": "Model a small real-world entity with a constructor and clear methods.",
+      "build": "A small class with validated state and a useful string representation.",
+      "concepts": ["classes-objects-encapsulation", "inheritance-and-polymorphism"],
+      "examples": ["classes-objects-encapsulation"],
+      "challengeConcepts": ["classes-objects-encapsulation", "inheritance-and-polymorphism"],
+      "sourceDays": [12],
+      "sections": ["Define a class and construct an object", "Write instance methods", "Encapsulate state with conventions", "Introduce inheritance and polymorphism"],
+      "assignment": {
+        "title": "Model a simple account",
+        "prompt": "Create an Account class with an owner and balance, a deposit method that rejects non-positive amounts, and a readable string representation.",
+        "checklist": ["__init__ sets the initial state.", "Methods validate updates.", "The object can be inspected clearly."],
+        "cheatSheet": "class Account:\n    def __init__(self, owner):\n        self.owner = owner\n        self.balance = 0\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError('amount must be positive')"
+      }
+    },
+    {
+      "dayNumber": 28, "week": 6, "title": "Logical Coding Practice",
+      "summary": "Combine math, string, and list reasoning in short problems with careful test cases.",
+      "goal": "Break a multi-step problem into small functions and test edge cases.",
+      "build": "A compact solution that combines a collection, a string rule, and a numeric check.",
+      "concepts": ["recursion-number-algorithms", "strings-methods-slicing-formatting", "lists-and-methods", "gcd-lcm"],
+      "examples": ["strings-methods-slicing-formatting"],
+      "challengeConcepts": ["recursion-number-algorithms", "strings-methods-slicing-formatting", "lists-and-methods", "gcd-lcm", "searching-linear-binary"],
+      "sourceDays": [8, 11, 14],
+      "sections": ["Restate the problem as inputs and outputs", "Break logic into small steps", "Choose a suitable data structure", "Test normal, boundary, and empty cases"],
+      "assignment": {
+        "title": "Solve and explain one mixed problem",
+        "prompt": "Choose a math, string, or list problem. Write a clear solution, then explain its input, output, main steps, and two edge cases.",
+        "checklist": ["The problem contract is explicit.", "The solution is broken into understandable steps.", "Two meaningful edge cases are tested."],
+        "cheatSheet": "Clarify input and output\nChoose a data structure\nWrite the simplest correct steps\nTest empty, boundary, and duplicate cases"
+      }
+    },
+    {
+      "dayNumber": 29, "week": 6, "title": "Checkpoint 3: Full Review and 50-Mark Mock",
+      "summary": "Review the complete learning path with mixed coding practice and a timed 50-mark mock test.",
+      "goal": "Check readiness across the course and make a focused final review plan.",
+      "build": "A mock-test result and a short list of topics to revisit before the final exam.",
+      "concepts": [],
+      "examples": ["classes-objects-encapsulation"],
+      "challengeConcepts": ["operators-expressions", "dictionaries", "functions-basics", "searching-linear-binary", "elementary-sorts", "errors-and-exceptions", "classes-objects-encapsulation"],
+      "sourceDays": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "sections": [],
+      "assignment": {
+        "title": "Make a final review plan",
+        "prompt": "Review your mock results and choose three topics to revisit. For each topic, write one small practice action and one test that would show improvement.",
+        "checklist": ["Three topics are selected from evidence.", "Each topic has one practice action.", "Each action has a measurable check."],
+        "cheatSheet": "Read the problem contract\nCheck types and boundaries\nUse functions to isolate logic\nTest visible examples and edge cases\nReview output formatting before submitting"
+      }
+    }
+  ]
+}

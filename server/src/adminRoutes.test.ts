@@ -1,6 +1,25 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { examQuestionSchema, isAdminRole, questionSchema, quizSchema, testCaseSchema } from "./adminValidation.js";
+import {
+  conceptSchema,
+  examQuestionSchema,
+  isAdminRole,
+  practiceProblemSchema,
+  practiceProblemUpdateSchema,
+  questionSchema,
+  quizSchema,
+  testCaseSchema,
+} from "./adminValidation.js";
+import { adminSessionResponse } from "./adminSession.js";
+
+test("admin session returns HTTP 200 with the correct role status", () => {
+  for (const [role, expected] of [["student", false], ["admin", true]] as const) {
+    assert.deepEqual(adminSessionResponse(role), {
+      status: 200,
+      body: { isAdmin: expected },
+    });
+  }
+});
 
 test("admin access accepts only the database-backed admin role", () => {
   assert.equal(isAdminRole("admin"), true);
@@ -45,7 +64,15 @@ test("admin exam question and test-case ownership are validated", () => {
     stdin: "",
     expected_stdout: "ok",
     position: 1,
-  }).success, true);
+  }).data?.is_visible, false);
+  assert.equal(testCaseSchema.safeParse({
+    coding_problem_id: "5b45a6f6-6b9f-4865-b735-02586a3ca73e",
+    exam_question_id: null,
+    stdin: "",
+    expected_stdout: "ok",
+    position: 1,
+    is_visible: true,
+  }).data?.is_visible, true);
   assert.equal(testCaseSchema.safeParse({
     coding_problem_id: null,
     exam_question_id: null,
@@ -53,4 +80,48 @@ test("admin exam question and test-case ownership are validated", () => {
     expected_stdout: "ok",
     position: 1,
   }).success, false);
+});
+
+test("concept and practice content enforce track, hints, and reference-solution requirements", () => {
+  const concept = {
+    slug: "python-basics",
+    title: "Python basics",
+    difficulty: "Beginner",
+    track: "core",
+    day_number: 1,
+    summary: "Start writing Python.",
+    explanation: "Python runs statements.",
+    analogy: "A script is a recipe.",
+    syntax_code: "print('Hi')",
+    syntax_notes: [{ part: "print", explanation: "Displays output." }],
+    common_mistakes: [],
+    published: false,
+    position: 1,
+  };
+  assert.equal(conceptSchema.safeParse(concept).success, true);
+  assert.equal(conceptSchema.safeParse({ ...concept, track: "beyond", day_number: 1 }).success, false);
+
+  const problem = {
+    slug: "print-a-greeting",
+    concept_id: "5b45a6f6-6b9f-4865-b735-02586a3ca73e",
+    track: "core",
+    day_number: 1,
+    title: "Print a greeting",
+    statement: "Print the given greeting.",
+    input_format: "One line of text.",
+    output_format: "The same text.",
+    constraints: "Input is non-empty.",
+    difficulty: "Easy",
+    starter_code: "",
+    hint_ladder: ["Read input.", "Print the value.", "Use print(input())."],
+    reference_solution: "print(input())",
+    published: false,
+    position: 1,
+  };
+  assert.equal(practiceProblemSchema.safeParse(problem).success, true);
+  assert.equal(practiceProblemSchema.safeParse({ ...problem, hint_ladder: ["Only one hint"] }).success, false);
+  assert.equal(practiceProblemSchema.safeParse({ ...problem, reference_solution: "" }).success, false);
+  const { reference_solution: _privateSolution, ...writeOnlyEditorRecord } = problem;
+  assert.equal(practiceProblemSchema.safeParse(writeOnlyEditorRecord).success, false);
+  assert.equal(practiceProblemUpdateSchema.safeParse(writeOnlyEditorRecord).success, true);
 });
