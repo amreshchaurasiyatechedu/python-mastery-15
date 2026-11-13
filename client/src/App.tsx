@@ -44,6 +44,7 @@ import TopicSidebar, { TopicBreadcrumbs, TopicPager, type LearningTopicGroup } f
 import TryItWorkspace, { type TryItExample } from "./TryItWorkspace";
 import ErrorBoundary from "./ErrorBoundary";
 import StudentAnalytics from "./StudentAnalytics";
+import DashboardProgressOverview from "./DashboardProgressOverview";
 import ResilientEditor from "./ResilientEditor";
 import PythonCodeBlock from "./PythonCodeBlock";
 import { getPythonMonacoTheme, registerPythonMonacoThemes, type AppTheme } from "./pythonCode";
@@ -1010,6 +1011,7 @@ function Dashboard({
   const [todayPlanLoading, setTodayPlanLoading] = useState(false);
   const [todayPlanError, setTodayPlanError] = useState("");
   const [todayPlanRetry, setTodayPlanRetry] = useState(0);
+  const [dashboardProgressRetry, setDashboardProgressRetry] = useState(0);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -1172,6 +1174,18 @@ function Dashboard({
             <ErrorBoundary componentName="dashboard quiz card" scope="card" onRetry={() => void load()}><StatCard icon="◎" label="Quiz average" value={stats.quizAveragePercent === null ? "—" : `${stats.quizAveragePercent}%`} numericValue={stats.quizAveragePercent ?? undefined} suffix="%" unit="" detail={stats.quizAttempts === 0 ? "No quiz attempts yet" : `${stats.quizAttempts} attempts`} tone="mint" /></ErrorBoundary>
             <ErrorBoundary componentName="dashboard learning-time card" scope="card" onRetry={() => void load()}><StatCard icon="◷" label="Learning time" value={formatLearningTime(stats.learningTimeSeconds)} unit="" detail="Visible app time across sessions" tone="blue" /></ErrorBoundary>
           </section>
+
+          <ErrorBoundary
+            componentName="dashboard progress overview"
+            scope="card"
+            onRetry={() => setDashboardProgressRetry((value) => value + 1)}
+          >
+            <DashboardProgressOverview
+              key={dashboardProgressRetry}
+              session={session}
+              onOpenAnalytics={onOpenAnalytics}
+            />
+          </ErrorBoundary>
 
           <ErrorBoundary componentName="dashboard private notes card" scope="card">
             <Suspense fallback={<div className="glass-card dashboard-notes-loading" role="status">Loading your notes…</div>}>
