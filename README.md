@@ -153,7 +153,8 @@ Versions below are the dependency ranges declared in the workspace manifests unl
 | Data and auth | [Supabase](https://supabase.com/docs), [Supabase JS](https://supabase.com/docs/reference/javascript/introduction), [PostgreSQL](https://www.postgresql.org/docs/) | Supabase JS `^2.57.4`; hosted database version is provider-managed | Auth, Postgres, RLS, and SQL functions |
 | Server code grading | [Judge0](https://ce.judge0.com/) compatible endpoint | Provider-configured | Hidden-test grading for course and exam submissions |
 | API utilities | [Zod](https://zod.dev/), [PDFKit](https://pdfkit.org/), `cors`, `dotenv` | `^4.1.11`, `^0.20.2`, `^2.8.5`, `^16.6.1` | Input validation, certificate PDFs, CORS, and environment loading |
-| Build and quality | [ESLint](https://eslint.org/docs/latest/), [Vitest](https://vitest.dev/), TypeScript, PostCSS, Node test runner | ESLint `^10.14.0`; Vitest `^5.1.0`; TypeScript `^5.9.3`; PostCSS `^8.5.6` | Static checks, frontend/API tests, and CSS processing |
+| Development orchestration | `concurrently` | `^9.2.1` | Runs the API and frontend together during development |
+| Build and quality | [ESLint](https://eslint.org/docs/latest/), [Vitest](https://vitest.dev/), [Testing Library](https://testing-library.com/docs/react-testing-library/intro/), jsdom, TypeScript, PostCSS, Node test runner | ESLint `^10.14.0`; Vitest `^5.1.0`; Testing Library `^16.3.3`; jsdom `^26.1.0`; TypeScript `^5.9.3`; PostCSS `^8.5.6` | Static checks, frontend/API tests, and CSS processing |
 
 ## Architecture
 
@@ -210,12 +211,12 @@ sequenceDiagram
     UI->>API: GET /api/exams/final/eligibility
     API->>DB: Verify all 29 days are complete
     DB-->>API: Eligibility and progress only
-    API-->>UI: Eligibility; no questions
+    API-->>UI: Eligibility, no questions
     Learner->>UI: Start eligible exam
     UI->>API: POST /api/exams/final/start
     API->>DB: Create one randomized, timed attempt
     DB-->>API: Assigned questions and expiry
-    API-->>UI: Prompts and choices; no answer keys
+    API-->>UI: Prompts and choices, no answer keys
     loop Answer changes and periodic backup
         UI->>API: Save answer for assigned question
         API->>DB: Persist answer for active attempt
@@ -289,6 +290,7 @@ python-mastery-15/
 │   ├── scripts/                    # Safe-to-rerun seed scripts
 │   └── .env.example
 ├── supabase/
+│   ├── config.toml                 # Local Supabase CLI configuration
 │   ├── migrations/                 # Ordered schema, RLS, and function changes
 │   └── seeds/                      # Curriculum, exam, concepts, Complete Course
 ├── docs/
@@ -302,6 +304,7 @@ python-mastery-15/
 ├── LICENSE
 ├── README.md
 ├── eslint.config.js
+├── .env.example                    # Legacy server/seed fallback template
 ├── package.json                    # npm workspaces and root commands
 └── package-lock.json
 ```
@@ -507,26 +510,26 @@ Additional workspace scripts are listed in the [client manifest](client/package.
 
 ## API Reference
 
-API endpoints are mounted under `/api`, except health and certificate verification. Protected routes require `Authorization: Bearer <supabase-access-token>` and JSON request bodies where applicable. Supabase Auth operations run through the browser SDK—there are no custom Express signup/login endpoints. See the detailed [API guide](docs/api.md) for request/response schemas, validation, and status codes.
+API endpoints are mounted under `/api`; liveness and database health checks use `/health` and `/health/db`. Protected routes require `Authorization: Bearer <supabase-access-token>` and JSON request bodies where applicable. Supabase Auth operations run through the browser SDK—there are no custom Express signup/login endpoints. See the detailed [API guide](docs/api.md) for request/response schemas, validation, and status codes.
 
 | Area | Endpoints | Purpose |
 |---|---|---|
 | Health | `GET /health`, `GET /health/db` | Liveness and database/schema readiness; the DB check returns missing schema requirements instead of a bare server error |
 | Auth | Supabase SDK: `signUp`, `signInWithPassword`, `signOut`, `resetPasswordForEmail`, `updateUser` | Signup, session, logout, password reset and recovery |
-| Roadmap and lessons | `GET /api/roadmap`, `/api/dashboard`, `/api/day/:dayNumber` | Published days, server-derived dashboard data, and unlocked lesson data; locked day returns `403` |
+| Roadmap and lessons | `GET /api/roadmap`, `GET /api/dashboard`, `GET /api/day/:dayNumber` | Published days, server-derived dashboard data, and unlocked lesson data; locked day returns `403` |
 | Learning time and analytics | `POST /api/learning-time/heartbeat`, `GET /api/analytics/progress` | Informational session tracking and owner-scoped progress aggregates |
 | Legacy calendar notes | `GET /api/calendar/notes`, `PUT /api/calendar/notes/:date`, `DELETE /api/calendar/notes/:date` | List or change the caller's private daily notes |
 | Tagged private notes | `GET /api/student-notes`, `/api/student-notes/search`, `/api/student-notes/upcoming`, `/api/student-notes/highlights`; `POST /api/student-notes`, `PUT/DELETE /api/student-notes/:id` | Calendar-month listing, search, Dashboard highlights, and owner-scoped note CRUD |
 | Day progress | `POST /api/progress/section`, `/api/progress/example`, `/api/progress/course-challenge`, `/api/progress/assignment` | Record required activities and return server-calculated completion |
-| Quizzes and tests | `GET /api/day/:dayNumber/assessments`, `POST /api/progress/quiz`, `/api/progress/quiz/answer` | Fetch answer-free assessments, submit server-graded answers, and request immediate course-quiz feedback |
-| Coding and projects | `POST /api/progress/coding`, `/api/practice/submissions`, `POST /api/mini-projects/:projectId/submissions`; `GET /api/practice/problems`, `/api/practice/problems/:id`, `/api/day/:dayNumber/mini-project` | Judge0-graded course/concept submissions, browser playground history, visible tests, and optional projects |
+| Quizzes and tests | `GET /api/day/:dayNumber/assessments`, `POST /api/progress/quiz`, `POST /api/progress/quiz/answer` | Fetch answer-free assessments, submit server-graded answers, and request immediate course-quiz feedback |
+| Coding and projects | `POST /api/progress/coding`, `POST /api/practice/submissions`, `POST /api/mini-projects/:projectId/submissions`; `GET /api/practice/problems`, `GET /api/practice/problems/:id`, `GET /api/day/:dayNumber/mini-project` | Judge0-graded course/concept submissions, browser playground history, visible tests, and optional projects |
 | Hints | `POST /api/coding/:problemId/hint` | Return an authorized hint after a fixed server-side XP debit |
-| Concepts and search | `GET /api/concepts`, `/api/concepts/:slug`, `/api/search` | Concept Library content, unlock state, and search across published learning content |
-| Rewards and revision | `GET /api/gamification`, `/api/leaderboard`, `/api/revision`; `POST /api/settings/leaderboard`, `/api/streak/freeze`, `/api/revision/:questionId/review` | Server-owned XP/badges, privacy-aware leaderboard, streak freeze, and spaced revision |
+| Concepts and search | `GET /api/concepts`, `GET /api/concepts/:slug`, `GET /api/search` | Concept Library content, unlock state, and search across published learning content |
+| Rewards and revision | `GET /api/gamification`, `GET /api/leaderboard`, `GET /api/revision`; `POST /api/settings/leaderboard`, `POST /api/streak/freeze`, `POST /api/revision/:questionId/review` | Server-owned XP/badges, privacy-aware leaderboard, streak freeze, and spaced revision |
 | Complete Course | `GET /api/complete-course/modules`, `/api/complete-course/modules/:slug`, `/api/complete-course/topics/:slug`; `POST /api/complete-course/topics/:slug/quiz`, `/api/complete-course/modules/:slug/test` | Separate track catalog and server-graded topic/module assessments |
 | Final exam | `GET /api/exams/final/eligibility`, `/api/exams/final/current`; `POST /api/exams/final/start`, `/api/exams/final/:attemptId/submit`; `PUT /api/exams/final/:attemptId/answers` | Eligibility, one-time start, autosave, expiry, server grading and final results |
 | Certificates | `GET /api/verify/:certificateId`, `/api/certificates/:certificateId/pdf` | Public verification and owner/admin PDF download |
-| Admin | `GET /api/admin/session`, `/analytics`, `/content`, `/students`, `/students/:userId/progress`, `/exam-results`; `POST /api/admin/students/:userId/reset`; content CRUD under `/api/admin/*` | Admin-only analytics, learner management, audited reset, results, and course-content management |
+| Admin | `GET /api/admin/session`, `GET /api/admin/analytics`, `GET /api/admin/content`, `GET /api/admin/students`, `GET /api/admin/students/:userId/progress`, `GET /api/admin/exam-results`; `POST /api/admin/students/:userId/reset`; content CRUD under `/api/admin/*` | Admin-only analytics, learner management, audited reset, results, and course-content management |
 
 Admin content CRUD covers lessons, sections, quizzes, questions, exam questions, coding problems, test cases, concepts, examples, concept-quiz questions, practice problems, and practice test cases. The reset operation is destructive; see [Security](#security) and [Database design](docs/database.md). Exact request and response schemas are in the [complete API guide](docs/api.md).
 
