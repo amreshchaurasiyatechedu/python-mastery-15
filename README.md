@@ -144,16 +144,16 @@ Versions below are the dependency ranges declared in the workspace manifests unl
 
 | Layer | Technology | Declared version | Purpose |
 |---|---|---:|---|
-| Frontend | [React](https://react.dev/learn), [TypeScript](https://www.typescriptlang.org/docs/), [Vite](https://vite.dev/guide/) | `^19.1.1`, `^5.9.3`, `^7.1.7` | Student and admin single-page application |
+| Frontend | [React](https://react.dev/learn), React DOM, [TypeScript](https://www.typescriptlang.org/docs/), [Vite](https://vite.dev/guide/) | `^19.1.1`, `^19.1.1`, `^5.9.3`, `^7.1.7` | Student and admin single-page application |
 | Styling and motion | [Tailwind CSS](https://tailwindcss.com/docs), [Framer Motion](https://motion.dev/docs/react) | `^3.4.17`, `^12.23.12` | Responsive styling and UI transitions |
-| Editor | [Monaco Editor](https://microsoft.github.io/monaco-editor/) and `@monaco-editor/react` | `^0.57.0`, `^4.7.0` | In-browser Python editing |
+| Icons and editor | [Lucide](https://lucide.dev/), [Monaco Editor](https://microsoft.github.io/monaco-editor/) and `@monaco-editor/react` | `^1.72.0`, `^0.57.0`, `^4.7.0` | Consistent interface icons and in-browser Python editing |
 | Browser Python | [Pyodide](https://pyodide.org/en/stable/) | `0.27.7` | Playground practice in a Web Worker |
 | Charts and 3D | [Recharts](https://recharts.org/en-US/), [React Three Fiber](https://r3f.docs.pmnd.rs/getting-started/introduction), [Three.js](https://threejs.org/docs/) | `^3.10.1`, `^9.3.0`, `^0.180.0` | Progress charts and selectively loaded 3D UI |
 | API | [Node.js](https://nodejs.org/docs/latest/api/), [Express](https://expressjs.com/), TypeScript | `20.19+` or `22.13+` supported by setup guidance; Express `^5.1.0` | Authenticated API, progress, content, and grading orchestration |
-| Data and auth | [Supabase](https://supabase.com/docs), [PostgreSQL](https://www.postgresql.org/docs/) | Supabase JS `^2.57.4`; hosted database version is provider-managed | Auth, Postgres, RLS, and SQL functions |
+| Data and auth | [Supabase](https://supabase.com/docs), [Supabase JS](https://supabase.com/docs/reference/javascript/introduction), [PostgreSQL](https://www.postgresql.org/docs/) | Supabase JS `^2.57.4`; hosted database version is provider-managed | Auth, Postgres, RLS, and SQL functions |
 | Server code grading | [Judge0](https://ce.judge0.com/) compatible endpoint | Provider-configured | Hidden-test grading for course and exam submissions |
-| Other API dependencies | [Zod](https://zod.dev/), [PDFKit](https://pdfkit.org/) | `^4.1.11`, `^0.20.2` | Input validation and certificate PDFs |
-| Quality tools | [ESLint](https://eslint.org/docs/latest/), [Vitest](https://vitest.dev/), Node test runner | ESLint `^10.14.0`; Vitest `^5.1.0` | Linting and client/API tests |
+| API utilities | [Zod](https://zod.dev/), [PDFKit](https://pdfkit.org/), `cors`, `dotenv` | `^4.1.11`, `^0.20.2`, `^2.8.5`, `^16.6.1` | Input validation, certificate PDFs, CORS, and environment loading |
+| Build and quality | [ESLint](https://eslint.org/docs/latest/), [Vitest](https://vitest.dev/), TypeScript, PostCSS, Node test runner | ESLint `^10.14.0`; Vitest `^5.1.0`; TypeScript `^5.9.3`; PostCSS `^8.5.6` | Static checks, frontend/API tests, and CSS processing |
 
 ## Architecture
 
@@ -516,15 +516,15 @@ API endpoints are mounted under `/api`, except health and certificate verificati
 | Roadmap and lessons | `GET /api/roadmap`, `/api/dashboard`, `/api/day/:dayNumber` | Published days, server-derived dashboard data, and unlocked lesson data; locked day returns `403` |
 | Learning time and analytics | `POST /api/learning-time/heartbeat`, `GET /api/analytics/progress` | Informational session tracking and owner-scoped progress aggregates |
 | Legacy calendar notes | `GET /api/calendar/notes`, `PUT /api/calendar/notes/:date`, `DELETE /api/calendar/notes/:date` | List or change the caller's private daily notes |
-| Tagged private notes | `GET /api/student-notes`, `/search`, `/upcoming`, `/highlights`; `POST /api/student-notes`, `PUT/DELETE /api/student-notes/:id` | Calendar-month listing, search, Dashboard highlights, and owner-scoped note CRUD |
-| Day progress | `POST /api/progress/section`, `/example`, `/course-challenge`, `/assignment` | Record required activities and return server-calculated completion |
+| Tagged private notes | `GET /api/student-notes`, `/api/student-notes/search`, `/api/student-notes/upcoming`, `/api/student-notes/highlights`; `POST /api/student-notes`, `PUT/DELETE /api/student-notes/:id` | Calendar-month listing, search, Dashboard highlights, and owner-scoped note CRUD |
+| Day progress | `POST /api/progress/section`, `/api/progress/example`, `/api/progress/course-challenge`, `/api/progress/assignment` | Record required activities and return server-calculated completion |
 | Quizzes and tests | `GET /api/day/:dayNumber/assessments`, `POST /api/progress/quiz`, `/api/progress/quiz/answer` | Fetch answer-free assessments, submit server-graded answers, and request immediate course-quiz feedback |
 | Coding and projects | `POST /api/progress/coding`, `/api/practice/submissions`, `POST /api/mini-projects/:projectId/submissions`; `GET /api/practice/problems`, `/api/practice/problems/:id`, `/api/day/:dayNumber/mini-project` | Judge0-graded course/concept submissions, browser playground history, visible tests, and optional projects |
 | Hints | `POST /api/coding/:problemId/hint` | Return an authorized hint after a fixed server-side XP debit |
 | Concepts and search | `GET /api/concepts`, `/api/concepts/:slug`, `/api/search` | Concept Library content, unlock state, and search across published learning content |
 | Rewards and revision | `GET /api/gamification`, `/api/leaderboard`, `/api/revision`; `POST /api/settings/leaderboard`, `/api/streak/freeze`, `/api/revision/:questionId/review` | Server-owned XP/badges, privacy-aware leaderboard, streak freeze, and spaced revision |
-| Complete Course | `GET /api/complete-course/modules`, `/modules/:slug`, `/api/complete-course/topics/:slug`; `POST /api/complete-course/topics/:slug/quiz`, `/modules/:slug/test` | Separate track catalog and server-graded topic/module assessments |
-| Final exam | `GET /api/exams/final/eligibility`, `/current`; `POST /api/exams/final/start`, `/:attemptId/submit`; `PUT /api/exams/final/:attemptId/answers` | Eligibility, one-time start, autosave, expiry, server grading and final results |
+| Complete Course | `GET /api/complete-course/modules`, `/api/complete-course/modules/:slug`, `/api/complete-course/topics/:slug`; `POST /api/complete-course/topics/:slug/quiz`, `/api/complete-course/modules/:slug/test` | Separate track catalog and server-graded topic/module assessments |
+| Final exam | `GET /api/exams/final/eligibility`, `/api/exams/final/current`; `POST /api/exams/final/start`, `/api/exams/final/:attemptId/submit`; `PUT /api/exams/final/:attemptId/answers` | Eligibility, one-time start, autosave, expiry, server grading and final results |
 | Certificates | `GET /api/verify/:certificateId`, `/api/certificates/:certificateId/pdf` | Public verification and owner/admin PDF download |
 | Admin | `GET /api/admin/session`, `/analytics`, `/content`, `/students`, `/students/:userId/progress`, `/exam-results`; `POST /api/admin/students/:userId/reset`; content CRUD under `/api/admin/*` | Admin-only analytics, learner management, audited reset, results, and course-content management |
 
@@ -647,6 +647,33 @@ The requested day is locked until the previous day reaches 100%. Finish all requ
 ### Live integration tests are skipped
 
 Configure the required `E2E_*` settings and `E2E_DEDICATED_SUPABASE_PROJECT=YES` for a disposable Supabase project and working grader. The suite creates and deletes test data.
+
+</details>
+
+### FAQ
+
+<details>
+<summary><strong>Frequently asked questions</strong></summary>
+
+**Is there a live demo?**
+
+No public deployment is configured in this repository. Run the application locally with your own Supabase project and grader.
+
+**Does the Complete Course unlock or complete Roadmap days?**
+
+No. It is a separate track and its progress does not affect core day completion, rewards, streaks, or exam eligibility.
+
+**Does running code in the playground count toward course completion?**
+
+No. Pyodide playground runs are practice only. Required coding challenges are graded by the API using the configured Judge0-compatible service.
+
+**Can I seed the content more than once?**
+
+The documented seed scripts validate and upsert content and are intended to be safe to rerun. They do not delete learner activity.
+
+**Where are the screenshots?**
+
+They have not been captured yet. The gallery lists planned paths, not existing image files.
 
 </details>
 
